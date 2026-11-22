@@ -71,8 +71,8 @@ function prepState() {
   P.rank = Array.isArray(P.rank) ? P.rank.filter((k) => P.progs.some((p) => p.k === k)) : [];
   if (P.remind == null) P.remind = true;
   // Preparing for CaRMS (med students, residents) and preparing for med school (pre-meds) are separate switches.
-  // CaRMS defaults off in years 1 and 2, and stays off for anyone who had switched the old CaRMS switch off.
-  if (P.carms == null) P.carms = P.applying === false && P.applyMoved !== 1 ? false : !/year (1|2)$/.test(P.stage || "");
+  // CaRMS prep is off until the member turns it on in Settings (new accounts start opted out).
+  if (P.carms == null) P.carms = false;
   if (P.medprep == null) P.medprep = true;
   P.applyMoved = 2;
   P.applying = P.stage !== "Pre-med" && P.carms; // CaRMS reminder emails follow this

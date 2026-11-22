@@ -178,7 +178,7 @@ const VIEWS = {
   signup: (why) => `<h2 id="accttitle">Create your account</h2><p class="acctnote">${why ? acctEsc(why) + " " : ""}Free. Your favorites, notes and tiers follow you to any device, and you can send feedback and corrections.</p>
     <form data-f="signup"><label class="acctf"><span>Email</span><input id="a_email" type="email" autocomplete="email" required></label>${pwField("a_pw", "Password (8+ characters)", "new-password")}
     <label class="acctcheck"><input id="a_terms" type="checkbox" required><span>I’m 16 or older and agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a>. I understand this site gives general information, not career, financial or legal advice.</span></label>
-    <label class="acctcheck"><input id="a_mail" type="checkbox"><span>Email me CaRMS deadline reminders and the Sunday newsletter with news for my favorite specialties. Optional; you can turn this off any time.</span></label>
+    <label class="acctcheck"><input id="a_mail" type="checkbox" checked><span>Email me the Sunday newsletter with news for my favorite specialties. You can turn this off any time.</span></label>
     <p class="accterr" role="alert"></p><button class="btn acctgo" type="submit">Create account</button></form>
     <p class="acctalt">Already have one? <button type="button" data-go="login">Log in</button></p>`,
   forgot: () => `<h2 id="accttitle">Reset your password</h2><p class="acctnote">We’ll email you a link. Open it on this device and browser.</p>
