@@ -159,6 +159,7 @@ function renderAccount() {
     news ? ["News", () => myNewsCard()] : null,
     ["Notifications", () => emailCard()],
     ["Settings", () => `${youCard()}${repCard}${secCard}`],
+    Acct.admin && typeof adminTab === "function" ? ["Admin", adminTab] : null,
   ].filter(Boolean);
   // The tab comes from the address (#account/news), so links, reloads and the back button all land on the right tab
   HUB_TAB = Math.max(0, TABS.map((t) => slugOf(t[0])).indexOf((location.hash.split("/")[1] || "").toLowerCase()));
@@ -194,6 +195,7 @@ function renderAccount() {
   if (main.querySelector(".medintab")) wireMed();
   main.querySelectorAll("[data-hub-logout]").forEach((lo) => (lo.onclick = () => acctLogout()));
   wireHub();
+  if (main.querySelector(".hubpanel [data-adm]")) adminMount();
   if (typeof addSiteFoot === "function") addSiteFoot();
 }
 

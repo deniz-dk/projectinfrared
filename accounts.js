@@ -314,6 +314,7 @@ async function submitAcct(kind, f) {
     if (kind === "login") {
       const { error } = await Acct.sb.auth.signInWithPassword({ email: v("a_email").trim(), password: v("a_pw") });
       if (error) throw error;
+      irTrack("login");
       acctDialog().close();
     } else if (kind === "signup") {
       if (v("a_pw").length < 8) throw new Error("Password should be at least 8 characters.");
@@ -322,6 +323,7 @@ async function submitAcct(kind, f) {
       const consent = { privacy_version: typeof PRIVACY_VERSION === "string" ? PRIVACY_VERSION : "", terms_version: typeof TERMS_VERSION === "string" ? TERMS_VERSION : "", privacy_accepted_at: new Date().toISOString(), email_ok: !!(document.getElementById("a_mail") || {}).checked, email_ok_at: new Date().toISOString() };
       const { data, error } = await Acct.sb.auth.signUp({ email, password: v("a_pw"), options: { emailRedirectTo: acctHome() + "?confirmed=1", data: consent } });
       if (error) throw error;
+      irTrack("signup");
       if (data.session) acctDialog().close();
       else openAcct("verify", email);
     } else if (kind === "verify") {
@@ -352,6 +354,7 @@ async function submitAcct(kind, f) {
       if (msg.length < 5) throw new Error("Add a little more detail.");
       const { error } = await Acct.sb.from("feedback").insert({ kind: v("a_kind"), page: v("a_page").slice(0, 200), message: msg.slice(0, 4000), email: Acct.user.email });
       if (error) throw error;
+      irTrack("feedback", v("a_kind"));
       openAcct("msg", ["Thanks, that’s sent", "Every report is read. Corrections usually show up in the next update."]);
     }
   } catch (e) {
@@ -360,11 +363,14 @@ async function submitAcct(kind, f) {
   }
 }
 async function acctLogout() {
+  irTrack("logout");
+  IRT.send(true);
   await Acct.sb.auth.signOut();
   acctAfterSignOut();
 }
 function acctAfterSignOut() {
   Acct.user = null;
+  Acct.admin = false;
   Acct.prefs = {};
   Acct.reports = [];
   // Clear this browser's copies so the next person on a shared computer doesn't see them.
@@ -448,7 +454,7 @@ function acctInit() {
     }
     if ((Acct.user && Acct.user.id) !== before) {
       // Supabase advises not awaiting other Supabase calls inside this callback
-      setTimeout(() => (Acct.user ? acctPull() : acctBar()), 0);
+      setTimeout(() => (Acct.user ? (acctPull(), typeof adminCheck === "function" && adminCheck()) : acctBar()), 0);
     }
   });
   Acct.sb.auth.getSession().then(({ data }) => {

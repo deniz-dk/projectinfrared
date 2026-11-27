@@ -15480,13 +15480,14 @@ function renderGuide(k) {
   }
 }
 /* PRIVACY-JS-START */
-const PRIVACY_VERSION = "2026-11-17";
+const PRIVACY_VERSION = "2026-11-27";
 const PRIVACY_EMAIL = "privacy@projectinfrared.org";
 function renderPrivacy() {
   const mail = `<a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>`;
   const sec = [
     ["who", "Who we are", `<p>Project Infrared (“we”, “us”) runs <b>projectinfrared.org</b>, a free guide to Canadian and Ontario medical specialties. We are based in Ontario, Canada. This policy explains what personal information we collect, why, who helps us handle it, and the choices you have. It follows Canada’s federal privacy law, the <i>Personal Information Protection and Electronic Documents Act</i> (PIPEDA).</p><p>Our Privacy Officer is responsible for how we handle personal information. You can reach them at ${mail}.</p>`],
-    ["collect", "What we collect", `<p><b>If you just browse.</b> You don’t need an account to read the site. We don’t use advertising, analytics or tracking cookies. Like any website, the services that deliver our pages (listed under <a href="#privacy/share">Who helps us run the site</a>) receive your IP address, browser type and the page requested, and may keep these in short-term server logs for security and reliability.</p>
+    ["collect", "What we collect", `<p><b>If you just browse.</b> You don’t need an account to read the site. We don’t use advertising or tracking cookies, and no outside analytics company sees your visits. Like any website, the services that deliver our pages (listed under <a href="#privacy/share">Who helps us run the site</a>) receive your IP address, browser type and the page requested, and may keep these in short-term server logs for security and reliability.</p>
+<p><b>How we count visits.</b> To learn which pages help people and what’s missing, the site records the pages you view, the tabs you open, what you type in the site search, source links you click, roughly how long you spend on a page, and your device type, browser, screen width, language, time zone and the website that sent you. Your browser keeps a random ID (in local storage, not a cookie) so we can tell new and returning visits apart. We don’t store your IP address with these records, and we never use them for advertising. If you’re signed in to an account, your visits are linked to it, including earlier visits from the same browser, so we can understand how members use the site. If your browser sends a Global Privacy Control signal, we don’t count your visits at all.</p>
 <p><b>If you create an account,</b> we store:</p>
 <ul class="b">
 <li><b>Your email address and password.</b> Your password is stored only as a secure one-way hash; we can’t see it.</li>
@@ -15505,19 +15506,20 @@ function renderPrivacy() {
 <li>send emails you need for your account: confirming your address, resetting your password and confirming email changes;</li>
 <li>send reminder emails you turn on in your settings, such as CaRMS deadline and interview reminders, each with a one-click unsubscribe link;</li>
 <li>read and answer your feedback and fix what you report;</li>
+<li>understand how the site is used, such as which pages people read, what they search for and what’s missing, so we can improve it;</li>
 <li>keep the site secure and working, and prevent abuse.</li>
 </ul>
 <p>We don’t sell or rent your personal information, we don’t show ads, and we don’t use your information to build advertising profiles. We won’t send you newsletters or other promotional emails unless you separately opt in, as required by Canada’s Anti-Spam Legislation (CASL). If we use your information for any new purpose, we’ll ask you first.</p>`],
     ["share", "Who helps us run the site", `<p>We use a small number of service providers. They handle information only to provide their service to us, under their own security and privacy commitments:</p>
 <ul class="b">
-<li><b>Supabase</b> stores account data (email, password hash, saved items, quiz results and feedback) and sends account emails, either itself or through an email delivery service.</li>
+<li><b>Supabase</b> stores account data (email, password hash, saved items, quiz results and feedback) and visit records and sends account emails, either itself or through an email delivery service.</li>
 <li><b>Netlify</b> and <b>Cloudflare</b> host the site and deliver its pages.</li>
 <li><b>Google Fonts</b> supplies the site’s fonts, and <b>jsDelivr</b> supplies the code library used for sign-in. Your browser connects to them directly, so they receive your IP address.</li>
 </ul>
 <p>Some of these providers store or process information outside Canada, including in the United States. While it is there, it may be accessible to courts, law enforcement and national security authorities of that country under its laws.</p>
 <p>We may also disclose personal information if the law requires it, to protect the safety or rights of people or the site, or as part of a sale or merger of the site, in which case this policy would continue to apply to your information.</p>`],
     ["keep", "How long we keep it", `<p>We keep your account information for as long as you have an account. You can delete your account at any time from <b>Profile → Account and security</b>. This permanently deletes your account, email address, display name, favorites, notes, top picks, tiers and quiz results right away.</p>
-<p>Feedback you sent may be kept after you delete your account so we can still fix the issue, but your email address and account link are removed from it. Copies may remain in our providers’ encrypted backups for a short period, usually up to 30 days, before they are overwritten.</p>`],
+<p>Feedback you sent may be kept after you delete your account so we can still fix the issue, but your email address and account link are removed from it. Visit records are kept for up to two years and then deleted; when you delete your account, they’re no longer linked to you. Copies may remain in our providers’ encrypted backups for a short period, usually up to 30 days, before they are overwritten.</p>`],
     ["rights", "Your choices and rights", `<p>You can:</p>
 <ul class="b">
 <li><b>See and change</b> most of your information yourself in your Profile, including your name, email, password, saved items and quiz results.</li>
@@ -15527,13 +15529,13 @@ function renderPrivacy() {
 <li><b>Make a complaint.</b> Email ${mail} first and we’ll try to resolve it. You can also contact the <a href="https://www.priv.gc.ca/en/report-a-concern/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada ↗</a>.</li>
 </ul>
 <p>We’ll reply to requests within 30 days and may need to confirm your identity first.</p>`],
-    ["security", "How we protect it", `<p>All connections to the site are encrypted (HTTPS). Passwords are hashed, never stored in plain text. Our database rules only let a signed-in account read and change its own information. Only the site’s team can read feedback, and we limit access to what’s needed. No system is perfectly secure, so please use a strong password you don’t use elsewhere. If a breach of security creates a real risk of significant harm to you, we’ll notify you and the Privacy Commissioner as the law requires.</p>`],
+    ["security", "How we protect it", `<p>All connections to the site are encrypted (HTTPS). Passwords are hashed, never stored in plain text. Our database rules only let a signed-in account read and change its own information. Only the site’s team can read feedback and visit records, and we limit access to what’s needed. No system is perfectly secure, so please use a strong password you don’t use elsewhere. If a breach of security creates a real risk of significant harm to you, we’ll notify you and the Privacy Commissioner as the law requires.</p>`],
     ["age", "Age", `<p>Project Infrared is meant for adults, mainly medical students and those thinking about medicine. You must be at least 16 to create an account. If you believe someone younger has created one, contact us and we’ll delete it.</p>`],
     ["changes", "Changes to this policy", `<p>If we change this policy, we’ll update the date below and post the new version here. If a change significantly affects how we use information you’ve already given us, we’ll tell you by email or on the site before it takes effect and, where required, ask for your consent again.</p>`],
     ["contact", "Contact", `<p>Questions, requests or concerns about privacy: ${mail}.</p>`],
   ];
   legalDoc("privacy", "Privacy Policy", "Privacy", PRIVACY_VERSION, "What we collect, why, and the choices you have.", [
-    "You can read the whole site without an account. No ads, no analytics, no tracking cookies.",
+    "You can read the whole site without an account. No ads and no tracking cookies. We count visits ourselves to improve the site; no outside analytics company sees them.",
     "With an account, we store your email, your saved items, your quiz results and any feedback you send, only to run your account.",
     "We never sell your information.",
     "You can delete your account and its data at any time from your Profile.",

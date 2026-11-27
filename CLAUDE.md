@@ -11,6 +11,11 @@ The site at projectinfrared.org is built by Netlify from `main`. A push to `main
 - When a data change alters what a specialty page says (ratings, seats, fees, income), add a page-change note so it appears on that page's News tab and in the Sunday newsletter. Post it to the news-publish function as an `updates` entry: `{"day":"YYYY-MM-DD","specs":["obgyn"],"kind":"data","title":"…","body":"…"}`. The URL and secret are in the weekly news task. Or give Nali the SQL insert for `public.site_updates`.
 - The Claude preview artifact (https://claude.ai/artifact/8abffwyV9Z8E99B7XLBTi8) shows `src/site.html` without accounts. Republish it after site changes if this session can.
 
+## Admin panel and visit counting
+- `track.js` counts page views, tabs, searches, favorites, outbound clicks and sign-ins on projectinfrared.org only (not on file:// or test browsers, not with Global Privacy Control). It posts to the Supabase function `track()`; the raw `events` table can't be read from the site.
+- `admin.js` / `admin.css` add an Admin tab to the profile for accounts listed in `public.admins` (currently Nali's). All data comes from `admin_*` database functions that refuse anyone else. Schema and functions: `emails/admin-panel.sql`. Never put the admin email in the repo.
+- Admins' browsers are left out of every statistic. Visit records are kept two years (the privacy policy says so); keep the policy in step if tracking changes.
+
 ## Weekly news
 Every Saturday at 2:35 a.m. Toronto time, a scheduled task publishes the week's news through the `news-publish` Supabase function. When news shows that site data is out of date, it opens a pull request here (branch `news-YYYY-MM-DD`) with the fix. The run messages Nali a plain-English rundown, and she approves by replying "approve" in that run's chat. The run then merges it. Never ask her to use GitHub herself. On merge, `.github/workflows/page-notes.yml` posts the notes found between `<!--notes-->` and `<!--/notes-->` in the PR description, using the repo secret NEWS_SECRET.
 
