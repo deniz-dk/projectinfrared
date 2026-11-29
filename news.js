@@ -75,7 +75,7 @@ function newsRefresh() {
 function newsCard(x, tag) {
   const url = nUrl(x.url), img = nUrl(x.image);
   return `<a class="ncard k-${nEsc(x.kind)}" href="${nEsc(url)}" target="_blank" rel="noopener">
-    ${img ? `<span class="nimg" aria-hidden="true"><img src="${nEsc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.cover" data-x></span>`.replace("data-x", `data-cover="${nEsc(nCover(x))}"`) : nCover(x)}
+    ${img ? `<span class="nimg" aria-hidden="true"><img src="${nEsc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.cover)this.parentNode.outerHTML=this.dataset.cover;else this.parentNode.remove()" data-x></span>`.replace("data-x", `data-cover="${nEsc(nCover(x))}"`) : nCover(x)}
     <span class="nbody"><span class="nmeta"><b class="nk k-${nEsc(x.kind)}">${NEWS_KIND[x.kind] || "News"}</b><span>${nDate(x.published)} · ${nEsc(x.source)}</span>${tag ? `<span class="ntag">${nEsc(tag)}</span>` : ""}</span>
     <b class="nt">${nEsc(x.title)}</b><span class="ns">${nEsc(x.summary)}</span></span></a>`;
 }

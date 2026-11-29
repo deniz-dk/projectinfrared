@@ -1405,6 +1405,55 @@ tr.tot td {
     min-width: 0;
   }
 }
+/* Phones: text-heavy tables become stacked rows instead of scrolling sideways */
+@media (max-width: 640px) {
+  table.stack { min-width: 0 !important; width: 100%; }
+  table.stack, table.stack tbody { display: block; }
+  table.stack tr:first-child:has(th) { display: none; }
+  table.stack tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); align-items: start; }
+  table.stack td { display: block; border: 0 !important; padding: 0 !important; min-width: 0 !important; white-space: normal !important; background: none; }
+  table.stack td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 600; }
+  table.stack td:nth-child(2) { grid-column: 2; grid-row: 1; justify-self: end; }
+  table.stack td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+  /* four columns (Canadian income streams): name and amount on top, access dots under, details last */
+  table.stack tr:has(> td:nth-child(4)) td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  table.stack tr:has(> td:nth-child(4)) td:nth-child(3) { grid-row: 3; }
+  table.stack tr:has(> td:nth-child(4)) td:nth-child(4) { grid-column: 2; grid-row: 1; justify-self: end; font-weight: 700; }
+  table.stack tr.grp { display: block; padding: 0; border: 0; }
+  table.stack tr.grp td { padding: 8px 10px !important; border-radius: 6px; background: var(--bg); }
+  table.stack tr.tot td:nth-child(1) { font-weight: 700; }
+  table.stack tr.tot td:last-child { grid-column: 2; grid-row: 1; justify-self: end; }
+}
+/* Phones: OHIP billing table as stacked rows (code and annual amount on top, service, then fee and volumes) */
+@media (max-width: 640px) {
+  table.stack6 { min-width: 0 !important; width: 100%; }
+  table.stack6, table.stack6 tbody { display: block; }
+  table.stack6 tr:first-child:has(th) { display: none; }
+  table.stack6 tr { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 3px 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); align-items: baseline; }
+  table.stack6 td { display: block; border: 0 !important; padding: 0 !important; min-width: 0 !important; white-space: normal !important; text-align: left !important; }
+  table.stack6 td:empty { display: none; }
+  table.stack6 td:nth-child(1) { grid-column: 1 / 4; grid-row: 1; font-weight: 700; }
+  table.stack6 td:nth-child(6) { grid-column: 4; grid-row: 1; justify-self: end; font-weight: 700; }
+  table.stack6 td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; font-size: 0.88rem; }
+  table.stack6 td:nth-child(3), table.stack6 td:nth-child(4), table.stack6 td:nth-child(5) { grid-row: 3; font-size: 0.78rem; color: var(--muted); }
+  table.stack6 td:nth-child(3):not(:empty)::before { content: "Fee $"; }
+  table.stack6 td:nth-child(4):not(:empty)::before { content: "Per week "; }
+  table.stack6 td:nth-child(5):not(:empty)::before { content: "Per year "; }
+  table.stack6 tr.tot td:nth-child(2) { grid-column: 1 / 4; grid-row: 1; font-weight: 700; font-size: inherit; }
+  table.stack6 tr.grp { display: block; padding: 0; border: 0; }
+  table.stack6 tr.grp td { padding: 8px 10px !important; border-radius: 6px; background: var(--bg); }
+}
+/* Phones: the ranking tables keep the specialty name pinned while the numbers scroll */
+@media (max-width: 640px) {
+  #cmptable th:nth-child(2), #cmptable td:nth-child(2) { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 6px 0 8px -6px rgba(0,0,0,.18); min-width: 128px; }
+  #cmptable th:first-child, #cmptable td:first-child { padding-right: 4px; }
+  table.tierlist td, table.tierlist th { padding-left: 6px; padding-right: 6px; }
+  .tierlist .tlx { margin-right: 2px; }
+}
+/* Tables that still scroll sideways on phones get a fade at the edge that has more to see */
+@media (max-width: 640px) {
+  .tw { background: linear-gradient(to right, var(--surface) 30%, transparent) left / 24px 100% no-repeat local, linear-gradient(to left, var(--surface) 30%, transparent) right / 24px 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.14), transparent) left / 10px 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.14), transparent) right / 10px 100% no-repeat scroll; }
+}
 .statrow {
   margin: 16px 0 10px;
 }
@@ -2834,6 +2883,9 @@ ul.qzmini{list-style:none;padding-left:0}
 @keyframes sshine { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .tierdots.tiers .on, b.stier { animation: none; } }
 .tierlist a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.tierlist .tlx { display: inline-block; min-width: 1.3em; font-weight: 800; margin-right: 4px; }
+.tierlist td { white-space: nowrap; }
+.tierlist td:nth-child(2) { white-space: normal; }
 .tierlist a:hover { color: var(--scrub); }
 .tierlist .mv.up { color: var(--scrub); font-weight: 700; }
 .tierlist .mv.dn { color: var(--muted); font-weight: 700; }
@@ -13816,7 +13868,7 @@ function streamsTable(m, colLabel) {
   if (pubT && privT)
     body += `<tr class="tot"><td colspan="3">Public income plus every add-on</td><td class="num">${fmt(pubT + privT)}</td></tr>`;
   const notes = [m.rows.length && !m.privOnly ? "Every public figure here matches the billing breakdown below line for line." : "", privI.length > 1 ? "Most physicians pursue only one or two of the add-ons." : ""].filter(Boolean).join(" ");
-  return `<div class="tw"><table class="streams"><tr><th>Income stream</th><th>Access</th><th>Details</th><th class="num"><span class="lgl">${colLabel} <span class="tag e">Estimate</span></span><span class="sml">Annual <span class="tag e">Est.</span></span></th></tr>${body}</table></div>${notes ? `\n <p class="note">${notes}</p>` : ""}`;
+  return `<div class="tw"><table class="streams stack"><tr><th>Income stream</th><th>Access</th><th>Details</th><th class="num"><span class="lgl">${colLabel} <span class="tag e">Estimate</span></span><span class="sml">Annual <span class="tag e">Est.</span></span></th></tr>${body}</table></div>${notes ? `\n <p class="note">${notes}</p>` : ""}`;
 }
 function billTable(sp, m, title) {
   if (m.privOnly)
@@ -13867,7 +13919,7 @@ function billTable(sp, m, title) {
   const key = m.sub ? m.sub : sp.id;
   const note = m.why ? "" : BILL[sp.id] && BILL[sp.id].note && !m.isSub ? BILL[sp.id].note : "";
   return `<h3>${title}</h3><p class="note">Fees are the 2026 OHIP Schedule of Benefits amounts <span class="tag s">Sourced</span>. Weekly volumes describe a busy full-time year over 46 weeks <span class="tag e">Estimate</span>. The itemized codes are the core of the work; the “other billing” line is the gap between them and the benchmark above, which is where visits, premiums and add-on codes not listed here land.${sc}</p>
- <div class="tw"><table class="billing"><tr><th>Code</th><th>Service</th><th class="num">2026 fee</th><th class="num">Per week</th><th class="num">Per year</th><th class="num">Annual</th></tr>${codeRows}<tr class="tot"><td></td><td>Itemized fee codes</td><td></td><td></td><td></td><td class="num">${fmt(tot)}</td></tr>${extraRows}<tr class="tot"><td></td><td>Public income total</td><td></td><td></td><td></td><td class="num">${fmt(pubTotal(m))}</td></tr></table></div>
+ <div class="tw"><table class="billing stack6"><tr><th>Code</th><th>Service</th><th class="num">2026 fee</th><th class="num">Per week</th><th class="num">Per year</th><th class="num">Annual</th></tr>${codeRows}<tr class="tot"><td></td><td>Itemized fee codes</td><td></td><td></td><td></td><td class="num">${fmt(tot)}</td></tr>${extraRows}<tr class="tot"><td></td><td>Public income total</td><td></td><td></td><td></td><td class="num">${fmt(pubTotal(m))}</td></tr></table></div>
  <p class="note">${note}</p>${srcList(["ohipfsm", "sob26"].concat(key === "em" ? ["edprem"] : []).concat(BILLSRC[key] || []))}`;
 }
 /* Income by weekly hours, scaled from a model's total */
@@ -14154,7 +14206,7 @@ function privateSection(sp, title) {
   const p = PRV[sp.id];
   if (!p) return "";
   return `<h3>${title || "Private and corporate work"}</h3><p>${p.intro}</p>
- <div class="tw"><table><tr><th>Route</th><th>How it works</th><th>Typical income</th></tr>${p.items.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]} <span class="tag e">Estimate</span></td></tr>`).join("")}</table></div>
+ <div class="tw"><table class="stack"><tr><th>Route</th><th>How it works</th><th>Typical income</th></tr>${p.items.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]} <span class="tag e">Estimate</span></td></tr>`).join("")}</table></div>
  <div class="callout"><b>The rules in Ontario:</b> insured services can’t be billed privately, so private income comes from uninsured services, patients OHIP doesn’t cover, corporate employers and facility ownership. Quebec allows physicians to opt out (1,064 had as of 2025), though new physicians there must first work five years in the public system.</div>
  ${srcList((PRVSRC[sp.id] || []).concat(["ramq", "bill83"]).filter((v, i, a) => a.indexOf(v) === i))}`;
 }
@@ -14229,9 +14281,9 @@ function usBreakdown(sp) {
  <p class="note">Averages for full-time US physicians in 2025. Doximity surveyed nearly 23,000 physicians working at least 40 hours a week; Medscape surveyed 5,916. US pay is a salary or practice income before tax, usually with malpractice insurance and benefits paid by the employer, so it compares most closely with Ontario gross after overhead. The ratio converts at about C$${FX} per US$. ${src("doxy26")} ${src("medscape26")}${u.amn ? " " + src("amn26") : ""}</p>
  <h3>Demand</h3><div class="statrow">${card(u.dem ? "No. " + u.dem : "Outside top 10", "Among the 10 most recruited US specialties, 2025", TS)}${card(u.loc ? "No. " + u.loc : "Outside top 10", "Among the 10 most in-demand US locum specialties, 2025", TS)}${card(mp, "Medicare 2027 proposed change for this specialty", TS)}</div>${srcList(["doxy26", "mpfs27"])}
  <h3>Where you can work</h3><p>${u.where} <span class="tag t">Typical</span></p>
- <h3>Streams of income</h3><div class="tw"><table class="streams"><tr><th>Stream</th><th>Availability ${TE}</th><th>Details</th></tr>${S}</table></div>
+ <h3>Streams of income</h3><div class="tw"><table class="streams stack"><tr><th>Stream</th><th>Availability ${TE}</th><th>Details</th></tr>${S}</table></div>
  <h3>Public and private work</h3><p>${u.payer} <span class="tag t">Typical</span></p><p class="note">The US has no single public payer. Medicare (federal, mostly over 65) pays from a national fee schedule; Medicaid (run by each state) usually pays less; commercial insurers negotiate their own rates, usually above Medicare; and physicians can bill patients directly. Ontario bans extra-billing for insured services, so none of these private options exist there for OHIP-covered care.</p>
- <h3>Legislation and changes</h3><div class="tw"><table class="laws"><tr><th>Change</th><th>Effect</th><th>Details</th></tr>${laws}</table></div>`;
+ <h3>Legislation and changes</h3><div class="tw"><table class="laws stack"><tr><th>Change</th><th>Effect</th><th>Details</th></tr>${laws}</table></div>`;
 }
 /* Income-stream rows shared by specialty and subspecialty US sections */
 function usStreams(name, r, own, cash, loc, sub) {
@@ -14298,9 +14350,9 @@ function subUsBreakdown(sp, x, i) {
  <h3>Medicare 2027</h3>${mp ? `<div class="statrow">${card(mp[0] == null ? "See note" : (mp[0] > 0 ? "+" : "") + mp[0] + "%", "Proposed Medicare change for this work", TS)}</div><p class="note">${mp[1]} ${src("mpfs27")}</p>` : `<div class="nodata"><b>No subspecialty-specific estimate.</b> The 2027 Medicare proposal doesn’t single out ${x.name}; only the general 1.68% conversion factor cut applies. ${src("mpfs27")}</div>`}
  <h3>Where you can work</h3><p>${u.where} <span class="tag t">Typical</span></p>
  <h3>US fellowship route</h3><p>${u.fel} <span class="tag t">Typical</span></p>${matchBlock(sp.id + "|" + i) || `<div class="nodata"><b>No match data.</b> No published match report gives positions and fill rates for ${x.name} fellowships.</div>`}
- <h3>Streams of income</h3><div class="tw"><table class="streams"><tr><th>Stream</th><th>Availability ${TE}</th><th>Details</th></tr>${usStreams(x.name, u.r, u.own || "Not documented for this subspecialty.", u.cash || "Not documented for this subspecialty.", null, true)}</table></div>
+ <h3>Streams of income</h3><div class="tw"><table class="streams stack"><tr><th>Stream</th><th>Availability ${TE}</th><th>Details</th></tr>${usStreams(x.name, u.r, u.own || "Not documented for this subspecialty.", u.cash || "Not documented for this subspecialty.", null, true)}</table></div>
  ${u.payer ? `<h3>Public and private work</h3><p>${u.payer} <span class="tag t">Typical</span></p>` : ""}
- ${laws.length ? `<h3>Legislation and changes</h3><div class="tw"><table class="laws"><tr><th>Change</th><th>Effect</th><th>Details</th></tr>${lawRows(laws)}</table></div>` : `<h3>Legislation and changes</h3><div class="nodata"><b>Nothing specific found.</b> No legislation or payment change in the sources reviewed targets ${x.name} specifically.</div>`}
+ ${laws.length ? `<h3>Legislation and changes</h3><div class="tw"><table class="laws stack"><tr><th>Change</th><th>Effect</th><th>Details</th></tr>${lawRows(laws)}</table></div>` : `<h3>Legislation and changes</h3><div class="nodata"><b>Nothing specific found.</b> No legislation or payment change in the sources reviewed targets ${x.name} specifically.</div>`}
  <p class="note">Visa, ECFMG and licensing rules are the same as for ${sp.name}; see <a href="#${sp.id}">the ${sp.name} US Option tab</a>.</p>`;
 }
 const CF27 = "CMS’s final 2027 fee schedule (November 4, 2026) cuts the Medicare conversion factor 2.31% for most physicians, to $32.63 from $33.40 ($32.95, down 1.83%, for qualifying APM participants), from January 1, 2027.";
@@ -16342,7 +16394,7 @@ function renderTiers() {
       order
         .map((s, k) => {
           const d = mine[s.id].t - base[s.id].t;
-          return `<tr><td class="mv">${k + 1}</td><td><a href="#${s.id}">${s.name}</a></td><td>${tierDots(mine[s.id].t)}</td><td>${tierDots(base[s.id].t)}</td>${changed ? `<td class="mv ${d > 0 ? "up" : d < 0 ? "dn" : ""}">${d > 0 ? "▲ " + d : d < 0 ? "▼ " + -d : ""}</td>` : ""}</tr>`;
+          return `<tr><td class="mv">${k + 1}</td><td><a href="#${s.id}">${s.name}</a></td><td><span class="tlx">${k < 5 ? "S" : "DCBA"[mine[s.id].t - 1] || "C"}</span>${tierDots(mine[s.id].t)}</td><td><span class="tlx">${tierLetter(base[s.id].t, s.id)}</span>${tierDots(base[s.id].t, s.id)}</td>${changed ? `<td class="mv ${d > 0 ? "up" : d < 0 ? "dn" : ""}">${d > 0 ? "▲ " + d : d < 0 ? "▼ " + -d : ""}</td>` : ""}</tr>`;
         })
         .join("") +
       "</tbody>";
