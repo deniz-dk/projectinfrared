@@ -56,7 +56,7 @@
 .admaxl{text-anchor:start}
 .admlegend{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 0;font-size:.78rem;color:var(--muted);align-items:center}
 .admlegend span{display:inline-block;width:12px;height:10px;margin-right:-8px;border-radius:2px}
-.lgb{background:var(--scrub)}.lgl{background:var(--sky);height:3px!important}.lgs{background:var(--good);border-radius:50%!important;width:10px!important}
+.admlegend .admlg-b{background:var(--scrub)}.admlegend .admlg-l{background:var(--sky);height:3px!important}.admlegend .admlg-s{background:var(--good);border-radius:50%!important;width:10px!important}
 .admheat{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:2px;font-size:.66rem;color:var(--muted)}
 .admheat b{font-weight:600;align-self:center;white-space:nowrap}
 .admheat i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--scrub) calc(var(--a) * 100%),var(--bg))}

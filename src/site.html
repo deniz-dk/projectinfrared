@@ -2326,6 +2326,11 @@ h1.withtier .tiername {
 .tbtn svg{width:15px;height:15px}
 .tbtn[aria-pressed="true"]{background:var(--scrub-soft);border-color:var(--scrub);color:var(--scrub);font-weight:600}
 .tbtn.done{border-color:var(--good);color:var(--good)}
+/* Selecting text uses the site's red, readable in both themes */
+::selection { background: color-mix(in srgb, var(--scrub) 30%, transparent); color: inherit; }
+/* Things you click or tap don't select their text when clicked quickly */
+button, [role="tab"], .path, .hastip, .tag, summary, .nfchip, .admnav, .chip, .pt, label { -webkit-user-select: none; user-select: none; }
+.tag.hastip { cursor: help; }
 .jg{border-bottom:1px dotted currentColor;cursor:help}
 .jg:focus-visible{outline:2px solid var(--scrub);outline-offset:2px;border-radius:2px}
 .vstools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:6px 0 14px}
@@ -12400,6 +12405,7 @@ function afterRender() {
   condenseNotes();
   addJargon();
   enhanceTips();
+  enhanceTags();
   wireDest();
   fixUnknown();
   document.querySelectorAll("#main .shiftcalc").forEach(runShiftCalc);
@@ -12448,6 +12454,39 @@ function hideTip() {
   if (TIPOWNER) TIPOWNER.classList.remove("open");
   TIPOWNER = null;
 }
+// Estimate / Forecast / Typical labels explain themselves on hover or tap, like the rating cards
+const TAG_TIPS = [
+  [/^est(imate|\.)$/i, "Our estimate, not a published figure. It’s built from the sources on this page (fee codes, typical volumes and comparable specialties), so treat it as a ballpark."],
+  [/adjusted/i, "A published figure from an earlier year, brought forward to today with the fee increases Ontario has given since then."],
+  [/applicant reports/i, "What applicants have reported in forums and surveys, not official numbers."],
+  [/^forecast$/i, "Our reading of where this is heading, based on current policy, workforce and technology trends. Nobody can guarantee it."],
+  [/^typical$/i, "A typical picture, not an exact figure. Hospitals, programs and individual practices vary."],
+  [/alternative model/i, "A different way of earning the same income, shown for comparison. It isn’t added to the total."],
+  [/^automated$/i, "Counted automatically from publication databases rather than checked by hand, so it can miss or misattribute papers."],
+];
+function enhanceTags() {
+  document.querySelectorAll("#main .tag.e, #main .tag.f, #main .tag.t").forEach((el) => {
+    if (el.dataset.tiphtml) return;
+    const txt = el.textContent.trim();
+    const hit = TAG_TIPS.find(([re]) => re.test(txt));
+    if (!hit) return;
+    el.classList.add("hastip");
+    el.setAttribute("tabindex", "0");
+    el.dataset.tipw = "260";
+    el.dataset.tiphtml = `<span class="tiptitle">${acctEscTag(txt)}</span>${hit[1]}`;
+    el.addEventListener("mouseenter", () => {
+      if (matchMedia("(hover:hover)").matches) showTip(el);
+    });
+    el.addEventListener("mouseleave", () => {
+      if (!el.classList.contains("open")) hideTip();
+    });
+    el.addEventListener("focus", () => showTip(el));
+    el.addEventListener("blur", () => {
+      if (!el.classList.contains("open")) hideTip();
+    });
+  });
+}
+const acctEscTag = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 function enhanceTips() {
   const TIERW = TIER_F.map(([n, c], i) => [n, activeW()[i], c]).filter((t) => t[1] > 0);
   const TIERSUM = TIERW.reduce((a, t) => a + t[1], 0) || 1;

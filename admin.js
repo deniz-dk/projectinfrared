@@ -78,7 +78,7 @@ function admDaily(daily, keys) {
     .join("");
   return `<svg viewBox="0 0 ${W} ${H + 6}" class="admchart" role="img" aria-label="Views and visitors per day">
     <text x="${P}" y="12" class="admax admaxl">${admN(maxV)} views</text>${bars}<polyline points="${line}" class="admline"/>${sign}${labels}</svg>
-    <p class="admlegend"><span class="lgb"></span>Page views <span class="lgl"></span>Visitors <span class="lgs"></span>Sign-ups</p>`;
+    <p class="admlegend"><span class="admlg-b"></span>Page views <span class="admlg-l"></span>Visitors <span class="admlg-s"></span>Sign-ups</p>`;
 }
 function admHeat(hours) {
   const g = {};
