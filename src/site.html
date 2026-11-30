@@ -1531,15 +1531,18 @@ tr.tot td {
   position: relative;
   z-index: 1;
 }
+/* Layer order, lowest first: page content (0-3), raised card (3), tooltip (25), sticky tab bar (30),
+   phone menu bar (50), safe-area strip (55), side drawer button (60), side drawer (70), dialogs (browser top layer).
+   Anything on the page stays under the sticky bars. */
 .hastip.open,
 .hastip:focus-visible,
 .hastip:hover {
-  z-index: 40;
+  z-index: 3;
 }
 .tipbox {
   display: none;
   position: fixed;
-  z-index: 45;
+  z-index: 25;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
@@ -12492,7 +12495,10 @@ window.addEventListener(
     placeTip(TIPOWNER);
     // Once the card has scrolled up behind the top menu, close its tooltip and lower the card
     const nav = document.querySelector(".mobile-nav"),
-      top = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().bottom : 0;
+      pw = document.querySelector("#main .pathwrap.stuck");
+    let top = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().bottom : 0;
+    // ...or behind the stuck tab bar
+    if (pw) top = Math.max(top, pw.getBoundingClientRect().bottom);
     if (TIPOWNER.getBoundingClientRect().bottom < top) {
       const el = TIPOWNER;
       hideTip();
