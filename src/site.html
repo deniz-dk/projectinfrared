@@ -7496,6 +7496,7 @@ const SRC = {
   fsmbitp: ["FSMB: States with enacted licensure pathways for internationally trained physicians (October 2026)","https://production.fsmb.org/siteassets/advocacy/policies/states-with-enacted-and-proposed-additional-img-licensure-pathways-key-issue-chart.pdf"],
   ohipfsm: ["OHIP Physician Fee Schedule Master, effective October 1, 2026","https://ontario.ca/files/2026-10/moh-ohip-fee-schedule-master-text-2026-10-02.txt"],
   carms: ["CaRMS 2026 R-1 match data","https://www.carms.ca/pdfs/2026-R-1-match-data-overview.pdf"],
+  fsrm26: ["CaRMS 2026 Fall Subspecialty Residency Match, Table 3: matched applicants by first-choice discipline and quota","https://www.carms.ca/wp-content/uploads/2026/11/fsrm3e.xlsx"],
   cihi: ["CIHI 2023–24 payments, via MD Financial","https://invested.mdm.ca/how-much-do-doctors-make-in-canada/"],
   rel: [
     "OHIP bulletin 260307 (2026 relativity)",
@@ -7843,6 +7844,30 @@ const SPEC_SRC = {
 /* Residency-structure source per specialty. */
 const YSRC = {neuropath:"rcnp",im:"cbdim",em:"cbdem",pmr:"cbdpmr",radiology:"cbdrad"};
 /* Internal medicine subspecialties (entered through the CaRMS Medicine Subspecialty Match). */
+/* CaRMS 2026 Fall Subspecialty Residency Match (FSRM, formerly the Medicine Subspecialty Match), first iteration, Table 3.
+   q = total quota after reversion, f = applicants who ranked the discipline first, filled = quota filled in the first iteration. */
+const FSRM = {
+  cardiology: { d: "Adult Cardiology", q: 72, f: 87, filled: 68 },
+  gi: { d: "Adult Gastroenterology", q: 51, f: 63, filled: 50 },
+  respirology: { d: "Adult Respirology", q: 51, f: 49, filled: 46 },
+  nephrology: { d: "Adult Nephrology", q: 31, f: 17, filled: 17 },
+  endo: { d: "Adult Endocrinology and Metabolism", q: 30, f: 31, filled: 25 },
+  rheum: { d: "Adult Rheumatology", q: 35, f: 29, filled: 29 },
+  heme: { d: "Hematology", q: 36, f: 34, filled: 33 },
+  medonc: { d: "Medical Oncology", q: 46, f: 33, filled: 34 },
+  id: { d: "Adult Infectious Diseases", q: 20, f: 16, filled: 16, note: "The joint Infectious Diseases and Medical Microbiology program had 16 more seats, 12 first-choice applicants and 10 filled." },
+  geri: { d: "Geriatric Medicine", q: 33, f: 23, filled: 25 },
+  allergy: { d: "Adult Clinical Immunology and Allergy", q: 19, f: 16, filled: 13 },
+  critcare: { d: "Adult Critical Care Medicine", q: 50, f: 47, filled: 40 },
+  palliative: { d: "Adult Palliative Medicine (Royal College route)", q: 10, f: 3, filled: 3, note: "This is the two-year Royal College route only; the one-year family medicine route matches separately." },
+  pain: { d: "Pain Medicine", q: 9, f: 7, filled: 7 },
+  occmed: { d: "Occupational Medicine (Royal College route)", q: 4, f: 1, filled: 0 },
+};
+const fsrmLine = (id) => {
+  const x = FSRM[id], r = fsrmRatio(id);
+  return `In the 2026 subspecialty match (CaRMS FSRM), ${x.d} had ${x.q} seats and ${x.f} applicants who ranked it first: ${fmtRatio(r)} seats per first-choice applicant, ${r < 1 ? "so more people wanted it than there were seats" : r < 1.3 ? "roughly one seat each" : "more seats than first-choice applicants"}. ${x.filled} of ${x.q} seats filled in the first round.${x.note ? " " + x.note : ""}`;
+};
+const fsrmRatio = (id) => (FSRM[id] ? Math.round((100 * FSRM[id].q) / FSRM[id].f) / 100 : null);
 const IM_SUBS = ["cardiology","gi","respirology","nephrology","endo","rheum","heme","medonc","id","geri","allergy"];
 /* Icons for rating cards and comparison pages. */
 const ICON = {
@@ -12583,6 +12608,7 @@ function trDims(sp, x) {
   if (sub && SUBX[sk] && SUBX[sk].seats) add("Entry odds", 15, 50, true); // published training positions, no applicant counts
   else if (sub) add("Entry odds", 15, compLvl(x.comp) >= 2 ? 38 : 34, false);
   else if (RES && sp.ratio != null) add("Match odds", 15, 95, true);
+  else if (FSRM[id]) add("Match odds", 15, 92, true); // published seats and first-choice applicants (subspecialty match)
   else if (IMS) add("Entry odds", 15, 68, true);
   else add("Entry odds", 15, 40, false);
   // Job market
@@ -12827,12 +12853,15 @@ function statRow(sp) {
     sp.pos != null
       ? `<div class="stat"><b>${sp.pos}</b><span>2026 national seats <span class="tag s">Sourced</span></span></div>
   <div class="stat"><b>${fmtRatio(sp.ratio)}</b><span>Seats per first-choice applicant ${sp.ratio ? '<span class="tag s">Sourced</span>' : ""}</span></div>`
-      : entryCards(sp)
+      : FSRM[sp.id]
+        ? `<div class="stat"><b>${FSRM[sp.id].q}</b><span>2026 subspecialty match seats <span class="tag s">Sourced</span></span></div>
+  <div class="stat"><b>${fmtRatio(fsrmRatio(sp.id))}</b><span>Seats per first-choice applicant <span class="tag s">Sourced</span></span></div>`
+        : entryCards(sp)
   }
   ${incomeCard(sp)}
   
   <div class="stat"><b>${typeof sp.rel === "number" || /\d/.test(sp.rel) ? fmtRel(sp.rel) + "%" : "Base rate"}</b><span>${typeof sp.rel === "number" ? "Ontario 2026 fee increase" : /\d/.test(sp.rel) ? (sp.id === "fm" ? "Ontario 2026 fee increase, by payment model" : "Ontario 2026 fee increase, depending on base specialty") : "2026 fee increase follows each physician’s base specialty"} ${typeof sp.rel === "number" || /\d/.test(sp.rel) ? '<span class="tag s">Sourced</span>' : ""}</span></div></div>
-  <div class="srcrow">${srcList([sp.pos ? "carms" : null, ONT[sp.id] ? "cihi2425" : null, typeof sp.rel === "number" || /\d/.test(sp.rel) ? "rel" : null].filter(Boolean))}${trCard(trSpec(sp))}</div>`;
+  <div class="srcrow">${srcList([sp.pos ? "carms" : FSRM[sp.id] ? "fsrm26" : null, ONT[sp.id] ? "cihi2425" : null, typeof sp.rel === "number" || /\d/.test(sp.rel) ? "rel" : null].filter(Boolean))}${trCard(trSpec(sp))}</div>`;
 }
 function entryCards(sp) {
   const n = RESIDENCIES.filter((r) => (PATHS2[r] || []).some((e) => e.t === "p" && e.id === sp.id)).length;
@@ -13270,9 +13299,9 @@ function gettingIn(sp, H) {
       id === "em"
         ? `<div class="callout">An alternative 2 + 1 route through family medicine also exists. See <a href="#sub-fm-${window.FMEM_IDX}">Emergency Medicine (CCFP-EM)</a>.</div>`
         : "";
-    return `${head}${alt}${progCards(id, sp.name)}${kvList((sp.getIn || []).concat(["Letters of reference: " + a.l], reports))}${srcList(sp.pos ? ["carms"] : [])}${pubDegBoxes(sp, appProfile(sp))}`;
+    return `${head}${alt}${progCards(id, sp.name)}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], ["Letters of reference: " + a.l], reports))}${srcList(sp.pos ? ["carms"] : FSRM[id] ? ["fsrm26"] : [])}${pubDegBoxes(sp, appProfile(sp))}`;
   }
-  if (!ENTRYCOMP[id]) return `${head}${kvList((sp.getIn || []).concat(reports))}`;
+  if (!ENTRYCOMP[id]) return `${head}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], reports))}${FSRM[id] ? srcList(["fsrm26"]) : ""}`;
   const isIM = IM_SUBS.includes(id);
   const f = fellowProfile(
     isIM ? sp : { id, name: sp.name },
@@ -13282,7 +13311,7 @@ function gettingIn(sp, H) {
       : "Entered after a base residency, through a Royal College subspecialty match, an Area of Focused Competence application, or a family medicine enhanced-skills match. See each residency page for which base specialties qualify.",
   );
   const est = `Typical totals by application: about ${f.pubs} publications and ${f.items} research items, including abstracts and posters <span class="tag e">Estimate</span>`;
-  return `${head}${progCards(id, sp.name)}${kvList((sp.getIn || []).concat(["Route: " + f.route, "Letters of reference: " + f.letters], reports))}${pubDegBoxes(sp, f, est)}`;
+  return `${head}${progCards(id, sp.name)}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], ["Route: " + f.route, "Letters of reference: " + f.letters], reports))}${FSRM[id] ? srcList(["fsrm26"]) : ""}${pubDegBoxes(sp, f, est)}`;
 }
 /* Residency tab (and the body of a residency page) */
 function residencyBody(sp, H) {
