@@ -389,11 +389,14 @@ th {
   margin: 26px 0 0;
   position: sticky;
   top: calc(env(safe-area-inset-top, 0px) + var(--navh, 0px));
-  z-index: 30;
+  /* In place, the tab bar sits under tooltips (25) so a "What's this?" box can open over it;
+     once stuck to the top, it rises above them so scrolled content passes underneath */
+  z-index: 20;
   background: var(--bg);
   transition: box-shadow 0.15s;
 }
 .pathwrap.stuck {
+  z-index: 30;
   box-shadow: 0 8px 14px -10px rgba(0, 0, 0, 0.45);
 }
 .path button {
@@ -1489,7 +1492,7 @@ tr.tot td {
   position: relative;
   z-index: 1;
 }
-/* Layer order, lowest first: page content (0-3), raised card (3), tooltip (25), sticky tab bar (30),
+/* Layer order, lowest first: page content (0-3), raised card (3), tab bar in place (20), tooltip (25), tab bar once stuck (30),
    phone menu bar (50), safe-area strip (55), side drawer button (60), side drawer (70), dialogs (browser top layer).
    Anything on the page stays under the sticky bars. */
 .hastip.open,
