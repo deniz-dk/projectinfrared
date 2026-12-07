@@ -165,131 +165,76 @@ async function weekData() {
 // specialty, or the parent specialty of a starred subspecialty.
 const touches = (specs: string[], f: string) => specs.some((s) => s === f || baseOf(s) === f || s === baseOf(f));
 
-// Infrared colours in layered cards: one big card per section, smaller cards for each story inside it.
-// Light is the default; the <style> block switches to the dark ("night") palette when the reader's device
-// is in dark mode. Classes carry the colours so dark mode can override them.
-const C = {
-  bg: "#fbeff1", card: "#ffffff", cardLine: "#f3d3d8", story: "#fff7f8", storyLine: "#f6dce0",
-  upd: "#fde8eb", updLine: "#f4bfc7", btn: "#fde8eb",
-  ink: "#1e0e12", mute: "#3d2429", dim: "#6b4a50", red: "#c8102e", link: "#b00d29",
-};
-const GRAD = "background-color:#c8102e;background-image:linear-gradient(125deg,#8e0b20 0%,#c8102e 50%,#ff4a5c 100%)";
-const F = "font-family:Inter,'Public Sans',Helvetica,Arial,sans-serif";
-const HEAD = "font-family:'Space Grotesk',Inter,Helvetica,Arial,sans-serif;font-weight:700";
-// Topic pills: [label, light background, light text, dark background, dark text]
-const KIND: Record<string, [string, string, string, string, string]> = {
-  policy: ["Policy", "#fde1e5", "#9a0b24", "#4a1720", "#ffb3bb"],
-  match: ["Match", "#fde1e5", "#9a0b24", "#4a1720", "#ffb3bb"],
-  pay: ["Pay", "#e3f5ec", "#17643f", "#16382a", "#9be6c6"],
-  business: ["Business & tax", "#e3f5ec", "#17643f", "#16382a", "#9be6c6"],
-  jobs: ["Jobs", "#fff1d6", "#7a4b00", "#3f2e10", "#ffd88a"],
-  opportunity: ["Opportunity", "#f2e3f7", "#6d1f86", "#3d1a4a", "#e9b8ff"],
-  research: ["Research", "#ffe4d6", "#8e3a0b", "#4a2a14", "#ffc79a"],
-  tech: ["Technology", "#e2ecff", "#1f3f99", "#1c2c4d", "#b8ccff"],
-  politics: ["Politics", "#efe6ff", "#4b2a99", "#2e2150", "#cdb8ff"],
-  trend: ["Trend", "#ffe0ef", "#8c1252", "#4a1734", "#ffb3d6"],
-  news: ["News", "#f2e3f7", "#6d1f86", "#3d1a4a", "#e9b8ff"],
+const sum1 = (t: string, n = 120) => (t.length > n ? t.slice(0, t.lastIndexOf(" ", n)).replace(/[,;:]$/, "") + "…" : t);
+// Same layout as Project UltraViolet's Sunday email: a dark header band, a white body, and one card per story
+// with a coloured band (the site's news-card colour for its topic) carrying the source. Light only, like uV.
+const FONT = "Helvetica,Arial,sans-serif";
+const INK = "#1a1214", MUTE = "#4e4448", DIM = "#8a7f83", LINE = "#ece4e6", RED = "#c8102e", BG = "#f6f3f4";
+const BRAND = "linear-gradient(90deg,#c8102e,#ff4a5c)";
+// Topic: [label, dark end, light end] (the site's news-card colours)
+const KIND: Record<string, [string, string, string]> = {
+  policy: ["Policy", "#1b3f61", "#2b5c8a"],
+  match: ["Match", "#8e0b20", "#c8102e"],
+  pay: ["Pay", "#1f5a38", "#2e7d4f"],
+  business: ["Business & tax", "#155f3e", "#1f8a5b"],
+  jobs: ["Jobs", "#7a5107", "#a8700a"],
+  opportunity: ["Opportunity", "#4a3390", "#6a4bc4"],
+  research: ["Research", "#156363", "#1f8a8a"],
+  tech: ["Technology", "#1d5aa3", "#2b7bd9"],
+  politics: ["Politics", "#563590", "#7a4cc2"],
+  trend: ["Trend", "#a3360b", "#d9480f"],
+  news: ["News", "#43464c", "#5e6168"],
 };
 const kindOf = (k: string) => (KIND[k] ? k : "news");
-const STYLE = `<style>
-:root{color-scheme:light dark;supported-color-schemes:light dark}
-body,.x-bg{background:${C.bg}!important}
-a{color:${C.link}}
-@media (prefers-color-scheme:dark){
-  body,.x-bg{background:#12080a!important}
-  .x-card{background:#1f1013!important;border-color:#3a1d22!important}
-  .x-story{background:#2b161a!important;border-color:#2b161a!important}
-  .x-upd{background:#3a121a!important;border-color:#7a1a2a!important}
-  .x-btn2{background:#34191e!important}
-  .x-ink{color:#fbf2f3!important}
-  .x-mute{color:#e6d3d6!important}
-  .x-dim{color:#cdb3b7!important}
-  .x-line{border-color:#3f2227!important}
-  .x-red{color:#ff7a88!important}
-  .x-head{background-image:linear-gradient(125deg,#5e0715 0%,#a50e26 55%,#e8364a 100%)!important}
-${Object.entries(KIND).map(([k, v]) => `  .x-k-${k}{background:${v[3]}!important;color:${v[4]}!important}`).join("\n")}
-}
-[data-ogsc] .x-card{background:#1f1013!important;border-color:#3a1d22!important}
-[data-ogsc] .x-story{background:#2b161a!important}
-[data-ogsc] .x-upd{background:#3a121a!important}
-[data-ogsc] .x-ink{color:#fbf2f3!important}
-[data-ogsc] .x-mute{color:#e6d3d6!important}
-[data-ogsc] .x-dim{color:#cdb3b7!important}
-.body{margin:0}
-u + .body .gm-s{background:#000;mix-blend-mode:screen}
-u + .body .gm-d{background:#000;mix-blend-mode:difference}
-@media (max-width:480px){.x-pad{padding-left:14px!important;padding-right:14px!important}.x-in{padding-left:14px!important;padding-right:14px!important}.x-h1{font-size:26px!important}}
-</style>`;
+const safeUrl = (u: string) => (/^https:\/\//i.test(u || "") ? u : SITE + "/#account/news");
 
-const sum1 = (t: string, n = 120) => (t.length > n ? t.slice(0, t.lastIndexOf(" ", n)).replace(/[,;:]$/, "") + "…" : t);
-// Initials for the gradient tile shown when an article has no image of its own
-function initials(src: string) {
-  if (/project infrared/i.test(src)) return "iR";
-  const first = src.split(/[\s/]+/)[0] || "";
-  if (/^[A-Z0-9]{2,5}$/.test(first)) return first;
-  const caps = src.split(/[\s/()-]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("");
-  return (caps || src.slice(0, 2)).slice(0, 3).toUpperCase();
+// One card: coloured band with the source, then topic label, headline, our summary and a link
+function cardHtml(band: [string, string], bandText: string, label: string, labelColor: string, meta: string, title: string, body: string, href: string, linkText: string) {
+  const url = esc(safeUrl(href));
+  return `<tr><td style="padding:0 0 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${LINE};border-radius:14px;overflow:hidden;background:#ffffff">
+<tr><td style="background:${band[0]};background-image:linear-gradient(135deg,${band[0]},${band[1]});padding:14px 18px"><span style="font:800 11px/1.2 ${FONT};letter-spacing:1.4px;text-transform:uppercase;color:#ffffff">${esc(bandText)}</span></td></tr>
+<tr><td style="padding:14px 18px 16px"><p style="margin:0 0 6px;font:800 11px ${FONT};letter-spacing:1.3px;text-transform:uppercase;color:${labelColor}">${esc(label)}${meta ? `<span style="color:${DIM};font-weight:600;letter-spacing:0;text-transform:none"> · ${esc(meta)}</span>` : ""}</p>
+<a href="${url}" style="font:700 17px/1.3 ${FONT};color:${INK};text-decoration:none">${esc(title)}</a>
+<p style="margin:8px 0 10px;font:15px/1.5 ${FONT};color:${MUTE}">${esc(body)}</p>
+<a href="${url}" style="font:700 14px ${FONT};color:${RED};text-decoration:none">${linkText}</a></td></tr></table></td></tr>`;
 }
-const pill = (k: string, text?: string) => {
-  const v = KIND[kindOf(k)];
-  return `<span class="x-k-${kindOf(k)}" style="display:inline-block;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;background:${v[1]};color:${v[2]}">${esc(text || v[0])}</span>`;
-};
-const footRow = (source: string, href: string, label = "Read →", line = C.storyLine) =>
-  `<tr><td colspan="2" class="x-line x-dim" style="padding-top:9px;border-top:1px solid ${line};font-size:12px;line-height:1.4;color:${C.dim}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="x-dim" style="font-size:12px;color:${C.dim}">Source: ${esc(source)}</td><td align="right" style="font-size:12px;white-space:nowrap"><a href="${href}" class="x-red" style="color:${C.link};font-weight:600;text-decoration:none">${label}</a></td></tr></table></td></tr>`;
-
-// One story card. wide = show the article image as a strip on top (used for the lead story only).
-function storyHtml(x: News, tag?: string, wide = false) {
-  const url = esc(x.url);
-  const meta = `${pill(x.kind)}<span class="x-dim" style="font-size:12px;color:${C.dim}">&nbsp; ${esc(shortDate(x.published))}${tag ? ` · ${esc(tag)}` : ""}</span>`;
-  const text = `<p style="margin:0 0 6px">${meta}</p>
-<a href="${url}" class="x-ink" style="display:block;font-size:16px;line-height:1.3;font-weight:600;color:${C.ink};text-decoration:none">${esc(x.title)}</a>
-<p class="x-mute" style="margin:6px 0 10px;font-size:14px;line-height:1.5;color:${C.mute}">${esc(sum1(x.summary))}</p>`;
-  if (wide && x.image) {
-    return `<tr><td style="padding:0 0 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="x-story" style="background:${C.story};border:1px solid ${C.storyLine};border-radius:14px;overflow:hidden">
-<tr><td style="padding:0;line-height:0"><a href="${url}"><img src="${esc(x.image)}" width="520" alt="" style="display:block;width:100%;max-width:100%;height:132px;object-fit:cover;border:0;border-radius:14px 14px 0 0"></a></td></tr>
-<tr><td style="padding:14px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td colspan="2">${text}</td></tr>${footRow(x.source, url)}</table></td></tr></table></td></tr>`;
-  }
-  const thumb = x.image
-    ? `<a href="${url}"><img src="${esc(x.image)}" width="72" height="72" alt="" style="display:block;width:72px;height:72px;object-fit:cover;border-radius:10px;border:0"></a>`
-    : `<table role="presentation" width="72" height="72" cellpadding="0" cellspacing="0"><tr><td align="center" valign="middle" style="width:72px;height:72px;border-radius:10px;${GRAD};font-size:13px;font-weight:700;color:#ffffff">${esc(initials(x.source))}</td></tr></table>`;
-  return `<tr><td style="padding:0 0 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="x-story" style="background:${C.story};border:1px solid ${C.storyLine};border-radius:14px">
-<tr><td style="padding:14px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td valign="top">${text}</td><td width="72" valign="top" style="padding-left:14px">${thumb}</td></tr>${footRow(x.source, url)}</table></td></tr></table></td></tr>`;
+function storyHtml(x: News, tag?: string) {
+  const [label, c1, c2] = KIND[kindOf(x.kind)];
+  return cardHtml([c1, c2], x.source, label, c1, [shortDate(x.published), tag].filter(Boolean).join(" · "), x.title, sum1(x.summary, 220), x.url, "Read it →");
 }
-// A page-change or site-news card: same shape as a story, tinted, with a red tag
 function changesHtml(list: Upd[], label = "Page update", href = `${SITE}/#home`) {
-  return list.map((c) => `<tr><td style="padding:0 0 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="x-upd" style="background:${C.upd};border:1px solid ${C.updLine};border-radius:14px">
-<tr><td style="padding:14px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td colspan="2">
-<p style="margin:0 0 6px"><span style="display:inline-block;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;background:${C.red};color:#ffffff">${esc(label)}</span><span class="x-dim" style="font-size:12px;color:${C.dim}">&nbsp; ${esc(shortDate(c.day))}</span></p>
-<p class="x-ink" style="margin:0;font-size:16px;line-height:1.3;font-weight:600;color:${C.ink}">${esc(c.title)}</p>
-<p class="x-mute" style="margin:6px 0 10px;font-size:14px;line-height:1.5;color:${C.mute}">${esc(sum1(c.body, 170))}</p></td></tr>${footRow("Project Infrared", href, "See the page →", C.updLine)}</table></td></tr></table></td></tr>`).join("");
+  return list.map((c) => cardHtml(["#8e0b20", "#ff4a5c"], "Project Infrared", label, RED, shortDate(c.day), c.title, sum1(c.body, 220), href, "See the page →")).join("");
 }
-// One big section card: heading row, inner cards, and a button
+// Section label (uppercase, grey) with an optional count, its cards, and an optional "more" link
 function sectionCard(title: string, count: string, inner: string, btnHref?: string, btnText?: string) {
-  const btn = btnHref ? `<tr><td class="x-btn2" align="center" style="background:${C.btn};border-radius:10px"><a href="${btnHref}" class="x-red" style="display:block;padding:11px 14px;font-size:13px;font-weight:600;color:${C.link};text-decoration:none">${btnText}</a></td></tr>` : "";
-  return `<tr><td class="x-pad" style="padding:0 16px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="x-card" style="background:${C.card};border:1px solid ${C.cardLine};border-radius:20px">
-<tr><td class="x-in" style="padding:20px 20px 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="x-ink" style="${HEAD};font-size:20px;line-height:1.2;color:${C.ink}">${esc(title)}</td>${count ? `<td align="right" valign="bottom" class="x-dim" style="font-size:12px;color:${C.dim};white-space:nowrap;padding-left:8px">${esc(count)}</td>` : ""}</tr></table></td></tr>
-${inner}${btn}</table></td></tr></table></td></tr>`;
+  return `<tr><td style="padding:18px 0 10px"><p style="margin:0;font:800 12px ${FONT};letter-spacing:1.6px;text-transform:uppercase;color:${DIM}">${esc(title)}${count ? `<span style="font-weight:600;letter-spacing:0;text-transform:none"> · ${esc(count)}</span>` : ""}</p></td></tr>
+${inner}${btnHref ? `<tr><td style="padding:0 0 8px"><a href="${btnHref}" style="font:700 14px ${FONT};color:${RED};text-decoration:none">${esc(btnText || "")} →</a></td></tr>` : ""}`;
 }
-const smallCard = (inner: string) => `<tr><td class="x-pad" style="padding:0 16px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="x-card" style="background:${C.card};border:1px solid ${C.cardLine};border-radius:16px"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.5">${inner}</td></tr></table></td></tr>`;
+const smallCard = (inner: string) => `<tr><td style="padding:16px 0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf2f4;border:1px solid #f6d5db;border-radius:14px"><tr><td style="padding:14px 18px;font:14px/1.5 ${FONT};color:${MUTE}">${inner}</td></tr></table></td></tr>`;
 
 function weeklyHtml(o: { name: string; dateLine: string; summary: string; favBlocks: string; top: News[]; site: Upd[]; deadline: string; noFavs: boolean; unsub: string }) {
-  const hi = (s: string) => `<span class="gm-s" style="display:block"><span class="gm-d" style="display:block">${s}</span></span>`;
-  const leadIdx = o.top.findIndex((x) => !!x.image);
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">${STYLE}</head>
-<body class="x-bg body" style="margin:0;padding:0;background:${C.bg}">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="x-bg" style="background:${C.bg};padding:20px 0"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;${F};color:${C.ink}">
-<tr><td class="x-pad" style="padding:0 16px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="x-head" style="${GRAD};border-radius:20px"><tr><td style="padding:24px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td><table role="presentation" cellpadding="0" cellspacing="0"><tr><td><img src="${SITE}/icon-192.png" width="30" height="30" alt="" style="display:block;border:0;border-radius:8px"></td><td style="padding-left:10px;font-size:13px;font-weight:600;color:#ffffff">${hi("Project Infrared")}</td></tr></table></td><td align="right" style="font-size:12px;color:#ffe3e6">${hi(esc(o.dateLine))}</td></tr></table>
-<h1 class="x-h1" style="margin:16px 0 8px;${HEAD};font-size:30px;line-height:1.1;color:#ffffff">${hi(o.name ? `${esc(o.name)}, here’s your week` : "Your week in Canadian medicine")}</h1>
-<p style="margin:0;font-size:14px;line-height:1.5;color:#ffecee">${hi(esc(o.summary))}</p></td></tr></table></td></tr>
-${o.deadline ? smallCard(`<p class="x-red" style="margin:0 0 2px;font-size:12px;font-weight:600;color:${C.link}">CaRMS deadline</p><p class="x-ink" style="margin:0 0 10px;font-size:15px;color:${C.ink}">${o.deadline}</p><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:${C.red}"><a href="${SITE}/#account/residency" style="display:inline-block;padding:10px 14px;font-size:13px;font-weight:600;color:#ffffff;text-decoration:none">Residency prep</a></td></tr></table>`) : ""}
-${o.noFavs ? smallCard(`<b class="x-ink" style="color:${C.ink}">Make this newsletter yours.</b> <span class="x-mute" style="color:${C.mute}">Star the specialties you follow and each Sunday you’ll get their news and page changes here.</span> <a href="${SITE}/#home" class="x-red" style="color:${C.link};font-weight:600;text-decoration:none">Browse specialties →</a>`) : ""}
+  const title = o.name ? `${o.name}, here’s your week` : "Your week in Canadian medicine";
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>The Sunday</title></head><body style="margin:0;padding:0;background:${BG}">
+<div style="display:none;max-height:0;overflow:hidden">${esc(o.summary)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BG};padding:28px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+<tr><td style="background:#14070a;background-image:linear-gradient(135deg,#3a0a14,#12070a);border-radius:18px 18px 0 0;padding:24px 26px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td><img src="${SITE}/icon-192.png" width="38" height="38" alt="" style="display:block;border:0;border-radius:10px"></td><td style="padding-left:12px;font:800 18px ${FONT};letter-spacing:.6px;text-transform:uppercase;color:#ffffff">Project Infrared</td></tr></table>
+<p style="margin:20px 0 4px;font:800 12px ${FONT};letter-spacing:1.8px;text-transform:uppercase;color:#ff9aa6">The Sunday · ${esc(o.dateLine)}</p>
+<h1 style="margin:0;font:800 26px/1.15 ${FONT};color:#ffffff">${esc(title)}</h1>
+<p style="margin:12px 0 0;font:15px/1.55 ${FONT};color:#ffd0d6">${esc(o.summary)}</p></td></tr>
+<tr><td style="background:#ffffff;padding:8px 22px 6px;border-left:1px solid ${LINE};border-right:1px solid ${LINE}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+${o.deadline ? smallCard(`<p style="margin:0 0 2px;font:800 11px ${FONT};letter-spacing:1.3px;text-transform:uppercase;color:${RED}">CaRMS deadline</p><p style="margin:0 0 8px;font:15px/1.5 ${FONT};color:${INK}">${o.deadline}</p><a href="${SITE}/#account/residency" style="font:700 14px ${FONT};color:${RED};text-decoration:none">Residency prep →</a>`) : ""}
+${o.noFavs ? smallCard(`<b style="color:${INK}">Make this newsletter yours.</b> Star the specialties you follow and each Sunday you’ll get their news and page changes here. <a href="${SITE}/#home" style="color:${RED};font-weight:700;text-decoration:none">Browse specialties →</a>`) : ""}
 ${o.favBlocks}
-${o.top.length ? sectionCard("Across Canada", "For everyone", o.top.map((x, i) => storyHtml(x, x.specs.length ? short(x.specs[0]) : "", i === leadIdx)).join(""), `${SITE}/#account/news`, "All this week’s stories in My News") : ""}
+${o.top.length ? sectionCard("Across Canada", "for everyone", o.top.map((x) => storyHtml(x, x.specs.length ? short(x.specs[0]) : "")).join("")) : ""}
 ${o.site.length ? sectionCard("On Project Infrared", "", changesHtml(o.site, "Site news", SITE)) : ""}
-<tr><td class="x-pad" style="padding:4px 24px 8px" align="center"><p class="x-dim" style="margin:0;font-size:12px;line-height:1.6;color:${C.dim}">You’re getting this because the Sunday newsletter is on in your Project Infrared settings. Summaries are ours; each card links to its source.<br><a href="${o.unsub}" class="x-dim" style="color:${C.dim}">Unsubscribe from the newsletter</a> · <a href="${o.unsub.replace("t=weekly", "t=all")}" class="x-dim" style="color:${C.dim}">Stop all emails</a> · <a href="${SITE}/#account/notifications" class="x-dim" style="color:${C.dim}">Email settings</a><br>Project Infrared · London, Ontario, Canada</p></td></tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 22px"><tr><td style="border-radius:10px;background:${RED};background-image:${BRAND}"><a href="${SITE}/#account/news" style="display:inline-block;padding:13px 22px;font:700 15px ${FONT};color:#ffffff;text-decoration:none;border-radius:10px">Open My News</a></td></tr></table></td></tr>
+<tr><td style="background:#ffffff;border:1px solid ${LINE};border-top:0;border-radius:0 0 18px 18px;padding:0 22px 24px"><p style="margin:0;padding-top:16px;border-top:1px solid #f3eef0;font:12px/1.6 ${FONT};color:${DIM}">
+You’re getting this because the Sunday newsletter is on in your Project Infrared settings. Summaries are ours; each card links to its source.<br>
+<a href="${o.unsub}" style="color:${DIM}">Unsubscribe</a> · <a href="${o.unsub.replace("t=weekly", "t=all")}" style="color:${DIM}">Stop all emails</a> · <a href="${SITE}/#account/notifications" style="color:${DIM}">Email settings</a> · <a href="${SITE}" style="color:${DIM}">projectinfrared.org</a><br>Project Infrared · London, Ontario, Canada</p></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -344,7 +289,7 @@ function buildWeekly(r: Row, W: { news: News[]; upd: Upd[] }) {
     }
   }
   const unsub = `${SELF}?u=${r.email_token}&t=weekly`;
-  const dateLine = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const dateLine = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto", month: "long", day: "numeric", year: "numeric" });
   const html = weeklyHtml({ name: (r.username || "").trim(), dateLine, summary, favBlocks: blocks, top, site, deadline, noFavs: !allFavs.length, unsub });
   const subject = "Project Infrared · The Sunday";
   return { html, subject, unsub };
