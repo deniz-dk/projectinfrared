@@ -201,6 +201,7 @@ const VIEWS = {
     <form data-f="confirmlink"><p class="accterr" role="alert"></p><button class="btn acctgo" type="submit">Confirm my email</button></form>`,
   invite: () => acctPerks(true),
   msg: (t) => `<h2 id="accttitle">${t[0]}</h2><p class="acctnote">${t[1]}</p><button type="button" class="btn acctgo" data-close>OK</button>`,
+  unsub: (t) => `<h2 id="accttitle">Unsubscribe?</h2><p class="acctnote">${ACCT_UNSUB[t]}</p><button type="button" class="btn acctgo" data-unsub>Confirm unsubscribe</button><button type="button" class="tbtn" data-close>Cancel</button>`,
 };
 /* Left panel of the sign-up dialog: what an account unlocks */
 function acctPerks(invite) {
@@ -222,6 +223,27 @@ function acctPerks(invite) {
     <ul class="perklist">${P.map(([i, t, d]) => `<li><span class="perkico">${hsvg(i)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>
     ${invite ? `<div class="perkcta"><button type="button" class="perkgo" data-go="signup">Create a free account</button><button type="button" class="perklater" data-close>Maybe later</button><p class="perkfine">Free, takes 30 seconds. Already have one? <button type="button" data-go="login">Log in</button></p></div>` : ""}
   </div>`;
+}
+/* Unsubscribe links in emails open the site with ?unsub=<token>&t=<type>; the member confirms here. */
+const ACCT_UNSUB = {
+  remind: "This stops CaRMS deadline reminders.",
+  weekly: "This stops the Sunday newsletter.",
+  news: "This stops site news emails.",
+  all: "This stops every email from Project Infrared, apart from account emails like password resets.",
+};
+function acctUnsub(u, t) {
+  openAcct("unsub", t);
+  const b = acctDialog().querySelector("[data-unsub]");
+  if (!b) return;
+  b.onclick = async () => {
+    b.disabled = true;
+    let ok = false;
+    try {
+      const r = await fetch(`${ACCT_CFG.url}/functions/v1/notify?u=${encodeURIComponent(u)}&t=${encodeURIComponent(t)}`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: "confirm=1" });
+      ok = r.ok;
+    } catch (e) {}
+    openAcct("msg", ok ? ["You’re unsubscribed", "You can turn emails back on any time in your settings."] : ["That link didn’t work", "It didn’t match an account. You can change your emails in your settings."]);
+  };
 }
 function openAcct(view, arg) {
   if ((view === "feedback" || view === "password") && !Acct.user && arg !== "reset") {
@@ -334,7 +356,7 @@ async function submitAcct(kind, f) {
       openAcct("msg", ["You’re in", "Your email is confirmed and you’re signed in. Save specialties with the star button and they’ll follow you to any device."]);
     } else if (kind === "confirmlink") {
       const q = new URLSearchParams(location.search);
-      const { error } = await Acct.sb.auth.verifyOtp({ token_hash: q.get("token_hash"), type: q.get("type") || "signup" });
+      const { error } = await Acct.sb.auth.verifyOtp({ token_hash: q.get("token_hash"), type: ["signup", "email", "recovery", "email_change", "invite", "magiclink"].includes(q.get("type")) ? q.get("type") : "signup" });
       try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
       if (error) return openAcct("msg", ["That link didn’t work", "It has expired or was already used. Try logging in: if your email is confirmed, you’re all set. If not, sign up again with the same email to get a new code."]);
       openAcct("msg", ["You’re in", "Your email is confirmed and you’re signed in. Save specialties with the star button and they’ll follow you to any device."]);
@@ -439,6 +461,8 @@ function acctInit() {
   const tokenHash = q.get("token_hash");
   const flag = tokenHash ? null : q.get("reset") ? "reset" : q.get("confirmed") ? "confirmed" : null;
   const urlErr = q.get("error_description") || new URLSearchParams(location.hash.slice(1)).get("error_description");
+  const unsubU = /^[0-9a-f-]{36}$/i.test(q.get("unsub") || "") ? q.get("unsub") : null;
+  const unsubT = ACCT_UNSUB[q.get("t")] ? q.get("t") : "remind";
   let handled = false;
   const cleanUrl = () => {
     try { history.replaceState(null, "", location.pathname + (location.hash && !/error|access_token/.test(location.hash) ? location.hash : "")); } catch (e) {}
@@ -466,8 +490,10 @@ function acctInit() {
     if (tokenHash) {
       if (Acct.user) { cleanUrl(); openAcct("msg", ["You’re signed in", "Your email is already confirmed."]); }
       else openAcct("confirmlink");
+    } else if (unsubU) {
+      acctUnsub(unsubU, unsubT);
     } else if (urlErr) {
-      openAcct("msg", ["That link didn’t work", acctEsc(urlErr.replace(/\+/g, " ")) + ". Links expire after an hour and work once; request a new one if you need to."]);
+      openAcct("msg", ["That link didn’t work", "It has expired or was already used. Links expire after an hour and work once; request a new one if you need to."]); // fixed text: the URL can be crafted by anyone
     } else if (flag === "reset" && !handled) {
       if (Acct.user) openAcct("password", "reset");
       else openAcct("msg", ["Open the link in the same browser", "For security, reset links only work in the browser where you asked for them. Request a new link here."]);
@@ -479,7 +505,7 @@ function acctInit() {
           : ["Email confirmed", "Your account is ready. Log in to start saving favorites."],
       );
     }
-    if (flag || urlErr) cleanUrl();
+    if (flag || urlErr || unsubU) cleanUrl();
   });
   // Dashboard route, and the save-comparison button on the compare page
   const _render = render;

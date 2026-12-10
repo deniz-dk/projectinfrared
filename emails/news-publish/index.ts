@@ -22,9 +22,17 @@ const https = (v: unknown) => {
 const day = (v: unknown) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v)) ? v : "");
 const keys = (v: unknown) => (Array.isArray(v) ? [...new Set(v.filter((k) => typeof k === "string" && KEY.test(k)))].slice(0, 12) : []);
 
+// Constant-time string compare for the publish secret
+function safeEq(a: string, b: string) {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return d === 0;
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("POST only", { status: 405 });
-  if (!SECRET || req.headers.get("x-news-secret") !== SECRET) return new Response("forbidden", { status: 403 });
+  if (!SECRET || !safeEq(req.headers.get("x-news-secret") || "", SECRET)) return new Response("forbidden", { status: 403 });
   const body = await req.json().catch(() => null);
   if (!body) return new Response("bad json", { status: 400 });
   const skipped: string[] = [];

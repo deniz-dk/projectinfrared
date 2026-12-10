@@ -54,7 +54,7 @@ const MED_SCHOOLS = [
     tests: "MCAT within five years of the deadline. Casper required. Minimum cumulative GPA 3.0 to apply.", int: "Virtual MMI and panel, January to March.", who: "Canadian citizens and permanent residents.", url: "https://meds.queensu.ca/academics/undergraduate/prospective-students",
     ev: [{ k: "int", t: "Interviews (virtual MMI and panel)", when: "Jan–Mar 2027", d: "2027-02-01" }] },
   { id: "ottawa", name: "University of Ottawa", short: "Ottawa", prov: "on", city: "Ottawa · English or French stream", sys: "OMSAS", seats: 183, m: "n", c: false,
-    tests: "No MCAT. No Casper.", int: "Panel interview, February to March. About 600 invited.", who: "Canadian citizens, permanent residents and Convention refugees. 95% of seats for Ontario applicants.", url: "https://med.uottawa.ca/undergraduate/admissions",
+    tests: "No MCAT. No Casper. All applicants complete an asynchronous MMI on Acuity Insights in the fall.", int: "Panel interview, February to March. About 600 invited.", who: "Canadian citizens, permanent residents and Convention refugees. 95% of seats for Ontario applicants.", url: "https://med.uottawa.ca/undergraduate/admissions",
     ev: [{ k: "int", t: "Interviews (panel)", when: "Feb–Mar 2027", d: "2027-02-15" }] },
   { id: "nosm", name: "NOSM University", short: "NOSM", prov: "on", city: "Sudbury and Thunder Bay", sys: "OMSAS", seats: 88, m: "n", c: false,
     tests: "No MCAT. No Casper. Francophone stream needs spoken French.", int: "Virtual asynchronous MMI and a live panel, late February to early March.", who: "Canadian citizens and permanent residents. Favours Northern Ontario, rural, Indigenous and Francophone applicants.", url: "https://www.nosm.ca/education/md-program/admissions/",

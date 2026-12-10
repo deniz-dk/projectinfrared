@@ -5,6 +5,8 @@ name: Post page-change notes
 on:
   pull_request:
     types: [closed]
+# The job only reads the event and calls the news-publish function: it needs no repository access.
+permissions: {}
 jobs:
   notes:
     if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'news-')

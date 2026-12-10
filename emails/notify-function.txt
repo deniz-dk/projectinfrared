@@ -4,7 +4,8 @@
 //  - Interview reminders: the day before any interview date they entered in Residency prep
 //  - The Sunday newsletter (on Sundays, Toronto time): news and page changes for each member's favorites,
 //    top stories from across Canada, and site news for those who want it
-// Also handles one-click unsubscribe links (GET ?u=<token>&t=remind|weekly|news).
+// Also handles unsubscribe links: GET ?u=<token>&t=remind|weekly|news|all redirects to the site to confirm;
+// POST (the site's confirm button, or a mail app's one-click unsubscribe) turns that email off.
 // Test: POST {"preview_to":"you@example.com"} with the secret sends that account this week's newsletter now (not logged).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
@@ -14,6 +15,7 @@ const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const RESEND = Deno.env.get("RESEND_API_KEY")!;
 const CRON = Deno.env.get("CRON_SECRET")!;
 const SELF = Deno.env.get("SUPABASE_URL")! + "/functions/v1/notify";
+const CORS = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", Vary: "Origin" };
 
 // Keep in step with PREP_TL in the site (prep.js). Dated steps only.
 const TL: Record<string, { id: string; t: string; n: string; d: string }[]> = {
@@ -21,13 +23,15 @@ const TL: Record<string, { id: string; t: string; n: string; d: string }[]> = {
     { id: "refs", t: "Reference letters due", n: "Referees submit in CaRMS Online by 9 p.m. ET.", d: "2026-11-25" },
     { id: "file", t: "File review opens", n: "Programs start reading applications.", d: "2026-11-26" },
     { id: "int", t: "National interview period starts", n: "Runs to February 7. Most interviews are virtual.", d: "2027-01-16" },
-    { id: "rol", t: "Rank order lists due", n: "Check CaRMS Online for your exact deadline.", d: "2027-02-11" },
+    { id: "rol", t: "Rank order lists due", n: "Applicants submit by 3 p.m. ET. This deadline is firm.", d: "2027-02-18" },
     { id: "match", t: "Match day", n: "Results in CaRMS Online at noon ET.", d: "2027-03-02" },
   ],
   "2028": [
     { id: "open", t: "Applications open", n: "CaRMS Online opens for the 2028 match.", d: "2027-09-08" },
     { id: "refs", t: "Reference letters due", n: "Referees submit in CaRMS Online by 9 p.m. ET.", d: "2027-11-24" },
     { id: "file", t: "File review opens", n: "Programs start reading applications.", d: "2027-11-25" },
+    { id: "int", t: "National interview period starts", n: "Runs to February 6. Most interviews are virtual.", d: "2028-01-15" },
+    { id: "match", t: "Match day", n: "Results in CaRMS Online at noon ET.", d: "2028-03-01" },
   ],
 };
 
@@ -36,8 +40,12 @@ const torontoToday = () => new Date(new Date().toLocaleString("en-US", { timeZon
 const daysUntil = (iso: string) => Math.round((new Date(iso + "T00:00:00").getTime() - torontoToday().getTime()) / 864e5);
 const nice = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" });
 
-function page(title: string, msg: string) {
-  return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><body style="margin:0;background:#f4f4f5;font-family:Helvetica,Arial,sans-serif;color:#141416"><div style="max-width:460px;margin:60px auto;background:#fff;border:1px solid #dddde1;border-radius:16px;padding:28px"><p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#c8102e">Project Infrared</p><h1 style="margin:0 0 12px;font-size:24px">${title}</h1><p style="margin:0 0 20px;line-height:1.5;color:#3d4047">${msg}</p><a href="${SITE}/#account" style="display:inline-block;background:#c8102e;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px">Email settings</a></div></body>`, { headers: { "content-type": "text/html; charset=utf-8" } });
+// Constant-time string compare for the schedule secret
+function safeEq(a: string, b: string) {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return d === 0;
 }
 
 function email(heading: string, kicker: string, items: { t: string; when: string; n: string }[], unsub: string) {
@@ -208,7 +216,7 @@ function changesHtml(list: Upd[], label = "Page update", href = `${SITE}/#home`)
 // Section label (uppercase, grey) with an optional count, its cards, and an optional "more" link
 function sectionCard(title: string, count: string, inner: string, btnHref?: string, btnText?: string) {
   return `<tr><td style="padding:18px 0 10px"><p style="margin:0;font:800 12px ${FONT};letter-spacing:1.6px;text-transform:uppercase;color:${DIM}">${esc(title)}${count ? `<span style="font-weight:600;letter-spacing:0;text-transform:none"> · ${esc(count)}</span>` : ""}</p></td></tr>
-${inner}${btnHref ? `<tr><td style="padding:0 0 8px"><a href="${btnHref}" style="font:700 14px ${FONT};color:${RED};text-decoration:none">${esc(btnText || "")} →</a></td></tr>` : ""}`;
+${inner}${btnHref ? `<tr><td style="padding:0 0 8px"><a href="${esc(btnHref)}" style="font:700 14px ${FONT};color:${RED};text-decoration:none">${esc(btnText || "")} →</a></td></tr>` : ""}`;
 }
 const smallCard = (inner: string) => `<tr><td style="padding:16px 0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf2f4;border:1px solid #f6d5db;border-radius:14px"><tr><td style="padding:14px 18px;font:14px/1.5 ${FONT};color:${MUTE}">${inner}</td></tr></table></td></tr>`;
 
@@ -245,7 +253,7 @@ function buildWeekly(r: Row, W: { news: News[]; upd: Upd[] }) {
   const wantT: string[] = Array.isArray(N.topics) ? N.topics : [];
   const wantS: string[] = Array.isArray(N.specs) ? N.specs : [];
   const okKind = (k: string) => !wantT.length || wantT.includes(k);
-  const allFavs = (Array.isArray(r.shortlist) ? r.shortlist : []).filter((k) => !Object.keys(NAMES).length || NAMES[k]);
+  const allFavs = (Array.isArray(r.shortlist) ? r.shortlist : []).filter((k) => typeof k === "string" && /^[a-z0-9-]{1,40}$/.test(k) && (!Object.keys(NAMES).length || NAMES[k]));
   const favs = wantS.filter((k) => k !== "_all").length ? allFavs.filter((k) => wantS.includes(k)) : wantS.length ? [] : allFavs;
   W = { news: W.news.filter((x) => okKind(x.kind)), upd: W.upd };
   const used = new Set<string>();
@@ -337,12 +345,18 @@ Deno.serve(async (req) => {
   const u = url.searchParams.get("u");
   if (u) {
     const t = UNSUB_MSG[url.searchParams.get("t") || ""] ? url.searchParams.get("t")! : "remind";
-    const ok = /^[0-9a-f-]{36}$/i.test(u) && (await unsubscribe(u, t));
-    if (req.method === "POST") return new Response(ok ? "ok" : "not found", { status: ok ? 200 : 404 });
-    return ok ? page("You’re unsubscribed", UNSUB_MSG[t][1] + " You can turn it back on any time in your settings.") : page("Link not recognised", "This unsubscribe link didn’t match an account. You can change your emails in your settings.");
+    const okU = /^[0-9a-f-]{36}$/i.test(u);
+    // A plain GET (a click, or a mail scanner opening the link) changes nothing. It sends the member to the
+    // site, which asks them to confirm and then POSTs back here. (Supabase shows HTML from functions on
+    // *.supabase.co as plain text, so the confirmation has to live on the site.)
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+    if (req.method !== "POST") return Response.redirect(okU ? `${SITE}/?unsub=${u}&t=${t}` : `${SITE}/#account/notifications`, 302);
+    const ok = okU && (await unsubscribe(u, t));
+    // Mail apps' one-click button (List-Unsubscribe-Post) and the site's confirm button both POST.
+    return new Response(ok ? "ok" : "not found", { status: ok ? 200 : 404, headers: CORS });
   }
   // Sending: only the schedule (which knows the secret) can trigger it
-  if (req.headers.get("x-cron-secret") !== CRON) return new Response("forbidden", { status: 403 });
+  if (!CRON || !safeEq(req.headers.get("x-cron-secret") || "", CRON)) return new Response("forbidden", { status: 403 });
   const body = await req.json().catch(() => ({}));
   const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
   try {

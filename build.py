@@ -5,7 +5,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 SRC = HERE / 'src' / 'site.html'  # the whole site (also published as the Claude preview artifact)
 CFG = {'__SUPABASE_URL__': 'https://bazqlqgoqamqofgzoioq.supabase.co',
        '__SUPABASE_KEY__': 'sb_publishable_Mz5qAsulfYLQQdzHXCTSyA_Yc0WUge4'}  # publishable key: safe to ship
-LIB = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js" crossorigin="anonymous"></script>'
+# Subresource Integrity for the pinned supabase-js file. Fill in once, from a trusted network:
+#   curl -s https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js | openssl dgst -sha384 -binary | openssl base64 -A
+# and paste the result after "sha384-". Change it whenever the version above changes. Empty = no integrity attribute.
+SRI = ''
+LIB = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js"' + (f' integrity="sha384-{SRI}"' if SRI else '') + ' crossorigin="anonymous"></script>'
 s = SRC.read_text(encoding='utf-8')
 def rep(a, b):
     global s
@@ -13,7 +17,7 @@ def rep(a, b):
     s = s.replace(a, b)
 js = (HERE / 'track.js').read_text(encoding='utf-8') + '\n' + (HERE / 'accounts.js').read_text(encoding='utf-8') + '\n' + (HERE / 'accounts-hub.js').read_text(encoding='utf-8') + '\n' + (HERE / 'admin.js').read_text(encoding='utf-8') + '\n' + (HERE / 'prep.js').read_text(encoding='utf-8') + '\n' + (HERE / 'medprep.js').read_text(encoding='utf-8') + '\nacctInit();\n' + (HERE / 'news.js').read_text(encoding='utf-8') + '\n' + (HERE / 'medschools.js').read_text(encoding='utf-8') + '\n'
 for k, v in CFG.items(): js = js.replace(k, v)
-rep('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="manifest" href="/site.webmanifest">\n<link rel="preconnect" href="https://fonts.googleapis.com">')
+rep('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="canonical" href="https://projectinfrared.org/">\n<link rel="manifest" href="/site.webmanifest">\n<link rel="preconnect" href="https://fonts.googleapis.com">')
 rep('</style>\n</head>', (HERE / 'accounts.css').read_text(encoding='utf-8') + (HERE / 'prep.css').read_text(encoding='utf-8') + (HERE / 'medprep.css').read_text(encoding='utf-8') + (HERE / 'news.css').read_text(encoding='utf-8') + (HERE / 'admin.css').read_text(encoding='utf-8') + '</style>\n' + LIB + '\n</head>')
 rep('setNavH();\nalignHours();\nsetIncomeStars();\nbuildNav();\nrender();',
     'setNavH();\nalignHours();\nsetIncomeStars();\nbuildNav();\nrender();\n' + js)
@@ -22,7 +26,21 @@ rep('Your weights are saved in this browser only.', 'Log in and your weights are
 out = HERE / 'deploy'
 out.mkdir(exist_ok=True)
 (out / 'index.html').write_text(s, encoding='utf-8')
-(out / '_headers').write_text('/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n')
+# Content-Security-Policy starts as Report-Only: open the site, use accounts, news and the admin panel, and check the
+# browser console for "Content-Security-Policy" reports. When none appear, rename the header to Content-Security-Policy.
+SB = CFG['__SUPABASE_URL__']
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' " + SB + " " + SB.replace('https://', 'wss://') + "; "
+       "manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
+(out / '_headers').write_text('/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n'
+    '  Strict-Transport-Security: max-age=31536000; includeSubDomains\n'
+    '  Cross-Origin-Opener-Policy: same-origin-allow-popups\n'
+    '  Content-Security-Policy-Report-Only: ' + CSP + '\n'
+    '/names.json\n  Cache-Control: public, max-age=300\n')
+# Search engines: the site is one page with #routes, so the sitemap lists the home page only
+(out / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://projectinfrared.org/sitemap.xml\n')
+(out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://projectinfrared.org/</loc></url></urlset>\n')
 import shutil, json
 for n in ['og-image.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-64.png']:
     shutil.copy(HERE / 'brand' / n, out / n)
