@@ -7875,6 +7875,10 @@ const SRC = {
   piauto: [
     "Project Infrared analysis: official program rosters and OpenAlex publication records",
     "https://openalex.org/"
+  ],
+  pires: [
+    "Project Infrared research: publicly named first-year residents matched to PubMed and OpenAlex records",
+    "https://pubmed.ncbi.nlm.nih.gov/"
   ]
 };
 /* Extra money-tab sources per specialty. */
@@ -10669,7 +10673,7 @@ const LETB = {
   med: "Three letters, ideally including a physician in the fellowship area who supervised you clinically.",
   prim: "Two or three letters from physicians who supervised you, ideally including one in the area."
 };
-/* Verified matched-resident research profiles (per program and year; auto = Project Infrared roster count). */
+/* Verified matched-resident research profiles (per program and year; auto = Project Infrared automated roster count; basis "found" = Project Infrared hand-checked research, averaged over residents with a paper found). */
 const MRD = [
   {
     spec: "orthopedics",
@@ -10912,7 +10916,7 @@ const MRD = [
     url: "https://residencymatch.ca/mcmaster/mcmaster-otolaryngology-2026"
   },
   {
-    spec: "urology",
+    spec: "pedsneuro",
     school: "McMaster",
     year: 2026,
     n: 2,
@@ -11513,34 +11517,6 @@ const MRD = [
   },
   {
     spec: "ent",
-    school: "Toronto",
-    year: 2026,
-    n: 6,
-    pubs: 4.17,
-    lead: 1,
-    lead_def: "first or second",
-    rel: 0.83,
-    adj: 0,
-    other: 3.33,
-    url: "https://otolaryngology.utoronto.ca/our-residents",
-    auto: true
-  },
-  {
-    spec: "ent",
-    school: "Western",
-    year: 2026,
-    n: 3,
-    pubs: 2.67,
-    lead: 1.33,
-    lead_def: "first or second",
-    rel: 0,
-    adj: 0,
-    other: 2.67,
-    url: "https://www.schulich.uwo.ca/otolaryngology/people/residents.html",
-    auto: true
-  },
-  {
-    spec: "ent",
     school: "McGill",
     year: 2026,
     n: 3,
@@ -11568,34 +11544,6 @@ const MRD = [
     auto: true
   },
   {
-    spec: "em",
-    school: "Toronto",
-    year: 2026,
-    n: 7,
-    pubs: 3.43,
-    lead: 1.86,
-    lead_def: "first or second",
-    rel: 1.43,
-    adj: 0,
-    other: 2,
-    url: "https://deptmedicine.utoronto.ca/em-resident-student-profiles",
-    auto: true
-  },
-  {
-    spec: "em",
-    school: "UBC",
-    year: 2026,
-    n: 8,
-    pubs: 2.25,
-    lead: 1.38,
-    lead_def: "first or second",
-    rel: 0.38,
-    adj: 0,
-    other: 1.88,
-    url: "https://med-fom-em-residency.sites.olt.ubc.ca/meet-our-residents/",
-    auto: true
-  },
-  {
     spec: "radonc",
     school: "Toronto",
     year: 2025,
@@ -11610,18 +11558,763 @@ const MRD = [
     auto: true
   },
   {
+    spec: "radiology",
+    school: "Toronto",
+    year: 2026,
+    n: 10,
+    pubs: 7.2,
+    lead: 5.3,
+    lead_def: "first or second",
+    rel: 3.9,
+    adj: 0.3,
+    other: 3.0,
+    apps: "51 to 200",
+    invite: "26 to 50%",
+    url: "https://residencymatch.ca/university-of-toronto/university-of-toronto-radiology-2026"
+  },
+  {
+    spec: "ophthalmology",
+    school: "Queen's",
+    year: 2026,
+    n: 2,
+    pubs: 6,
+    lead: 6,
+    lead_def: "first or second",
+    rel: 5,
+    adj: 0,
+    other: 1,
+    apps: "60 to 80",
+    invite: "22 to 40%",
+    url: "https://residencymatch.ca/queens/queens-university-ophthalmology-2026"
+  },
+  {
+    spec: "orthopedics",
+    school: "Western",
+    year: 2026,
+    n: 6,
+    pubs: 3.0,
+    lead: 2.8,
+    lead_def: "first or second",
+    rel: 0.7,
+    adj: 0,
+    other: 2.3,
+    apps: "51 to 200",
+    invite: "51 to 75%",
+    url: "https://residencymatch.ca/western/western-university-orthopedic-surgery-2026-research-profiles"
+  },
+  {
+    spec: "ent",
+    school: "Western",
+    year: 2026,
+    n: 4,
+    pubs: 3.25,
+    lead: 2.5,
+    lead_def: "first or second",
+    rel: 0.5,
+    adj: 0,
+    other: 2.75,
+    apps: "0 to 50",
+    invite: "51 to 75%",
+    url: "https://residencymatch.ca/western/western-university-otolaryngology-2026"
+  },
+  {
+    spec: "obgyn",
+    school: "Western",
+    year: 2026,
+    n: 6,
+    pubs: 1.3,
+    lead: 0.8,
+    lead_def: "first or second",
+    rel: 0.3,
+    adj: 0,
+    other: 1.0,
+    apps: "51 to 200",
+    invite: "51 to 75%",
+    url: "https://residencymatch.ca/western/western-university-obstetrics-and-gynecology-2026"
+  },
+  {
+    spec: "im",
+    school: "Western",
+    year: 2026,
+    n: 10,
+    pubs: 2.9,
+    lead: 1.2,
+    lead_def: "first or second",
+    rel: 0.6,
+    adj: 0,
+    other: 2.3,
+    apps: "401 to 600",
+    invite: "26 to 50%",
+    url: "https://residencymatch.ca/western/western-university-internal-medicine-2026-match",
+    note: "10 of 38 residents profiled so far"
+  },
+  {
+    spec: "psych",
+    school: "McMaster",
+    year: 2026,
+    n: 11,
+    pubs: 1.3,
+    lead: 0.7,
+    lead_def: "first or second",
+    rel: 0.6,
+    adj: 0.1,
+    other: 0.5,
+    apps: "51 to 200",
+    url: "https://residencymatch.ca/mcmaster/mcmaster-university-psychiatry-2026"
+  },
+  {
+    spec: "psych",
+    school: "Alberta",
+    year: 2026,
+    n: 12,
+    pubs: 1.8,
+    lead: 1.3,
+    lead_def: "first or second",
+    rel: 0.3,
+    adj: 0.1,
+    other: 1.3,
+    apps: "51 to 200",
+    invite: "26 to 50%",
+    url: "https://residencymatch.ca/uofa/university-of-alberta-psychiatry-2026"
+  },
+  {
+    spec: "ent",
+    school: "Alberta",
+    year: 2026,
+    n: 3,
+    pubs: 4.7,
+    lead: 2.3,
+    lead_def: "first or second",
+    rel: 0.7,
+    adj: 0,
+    other: 4.0,
+    apps: "0 to 50",
+    invite: "51 to 75%",
+    url: "https://residencymatch.ca/uofa/university-of-alberta-otolaryngology-2026"
+  },
+  {
+    spec: "urology",
+    school: "Alberta",
+    year: 2026,
+    n: 3,
+    pubs: 2.7,
+    lead: 2.0,
+    lead_def: "first or second",
+    rel: 0,
+    adj: 0.7,
+    other: 2.0,
+    apps: "25 to 45",
+    invite: "51 to 75%",
+    url: "https://residencymatch.ca/uofa/university-of-alberta-urology-2026"
+  },
+  {
+    spec: "anesthesia",
+    school: "McGill",
+    year: 2026,
+    n: 8,
+    pubs: 2.4,
+    lead: 1.0,
+    lead_def: "first or second",
+    rel: 0.6,
+    adj: 0.3,
+    other: 1.5,
+    apps: "51 to 200",
+    invite: "26 to 50%",
+    url: "https://residencymatch.ca/mcgill/mcgill-university-anesthesia-2026"
+  },
+  {
+    spec: "pmr",
+    school: "UBC",
+    year: 2026,
+    n: 3,
+    pubs: 3.7,
+    lead: 3.3,
+    lead_def: "first or second",
+    rel: 0.3,
+    adj: 0.7,
+    other: 2.7,
+    apps: "0 to 50",
+    invite: "76 to 100%",
+    url: "https://residencymatch.ca/ubc/university-of-british-columbia-physical-medicine-and-rehabilitation-2026"
+  },
+  {
+    spec: "urology",
+    school: "Laval",
+    year: 2026,
+    n: 2,
+    pubs: 0,
+    lead: 0,
+    lead_def: "first or second",
+    rel: 0,
+    adj: 0,
+    other: 0,
+    apps: "15 to 25",
+    invite: "76 to 100%",
+    url: "https://residencymatch.ca/laval/universite-laval-urology-2026"
+  },
+  {
+    spec: "plastics",
+    school: "Saskatchewan",
+    year: 2026,
+    n: 3,
+    pubs: 8.3,
+    lead: 3.7,
+    lead_def: "first or second",
+    rel: 0,
+    adj: 1.0,
+    other: 7.3,
+    apps: "0 to 50",
+    invite: "0 to 25%",
+    url: "https://residencymatch.ca/uofs/university-of-saskatchewan-plastic-surgery-2026",
+    note: "First cohort of a new program"
+  },
+  {
+    spec: "vascular",
+    school: "Calgary",
+    year: 2026,
+    n: 2,
+    pubs: 2.0,
+    lead: 0.5,
+    lead_def: "first or second",
+    rel: 0,
+    adj: 0,
+    other: 2.0,
+    url: "https://residencymatch.ca/calgary/university-of-calgary-vascular-surgery-2026"
+  },
+  {
+    spec: "radiology",
+    school: "Manitoba",
+    year: 2026,
+    n: 6,
+    pubs: 2.8,
+    lead: 1.0,
+    lead_def: "first or second",
+    rel: 0.3,
+    adj: 0,
+    other: 2.5,
+    apps: "51 to 200",
+    invite: "51 to 75%",
+    url: "https://residencymatch.ca/umanitoba/university-of-manitoba-radiology-2026-research-profiles"
+  },
+  {
+    spec: "orthopedics",
+    school: "Memorial",
+    year: 2026,
+    n: 3,
+    pubs: 0.7,
+    lead: 0.3,
+    lead_def: "first or second",
+    rel: 0.3,
+    adj: 0,
+    other: 0.3,
+    apps: "51 to 200",
+    invite: "76 to 100%",
+    url: "https://residencymatch.ca/mun/memorial-university-orthopedic-surgery-2026-research-profiles"
+  },
+  {
+    spec: "anesthesia",
+    school: "Alberta",
+    year: 2026,
+    n: 10,
+    found: 5,
+    pubs: 5.8,
+    lead: 1.2,
+    lead_def: "first",
+    rel: 2.6,
+    adj: 0,
+    other: 3.2,
+    basis: "found",
+    note: "Median 3; a few residents with many papers raise the average",
+    url: "https://www.ualberta.ca/en/anesthesiology-pain-medicine/programs/postgraduate-program/current-residents.html",
+    src: "pires"
+  },
+  {
+    spec: "anesthesia",
+    school: "Calgary",
+    year: 2026,
+    n: 8,
+    found: 7,
+    pubs: 8.57,
+    lead: 2.57,
+    lead_def: "first",
+    rel: 1.29,
+    adj: 0,
+    other: 7.29,
+    basis: "found",
+    url: "https://cumming.ucalgary.ca/departments/anesthesiology/education/postgraduate-opportunities/anesthesiology-program",
+    src: "pires"
+  },
+  {
+    spec: "anesthesia",
+    school: "McMaster",
+    year: 2025,
+    n: 4,
+    found: 3,
+    pubs: 1.0,
+    lead: 0.33,
+    lead_def: "first",
+    rel: 0.67,
+    adj: 0,
+    other: 0.33,
+    basis: "found",
+    url: "https://www.anesthesiacurriculum.com/copy-of-meet-the-team",
+    src: "pires"
+  },
+  {
+    spec: "anesthesia",
+    school: "Queen's",
+    year: 2025,
+    n: 5,
+    found: 4,
+    pubs: 2.25,
+    lead: 1.25,
+    lead_def: "first",
+    rel: 1.0,
+    adj: 0,
+    other: 1.25,
+    basis: "found",
+    url: "https://anesthesiology.queensu.ca/source/Anesthesiology/Research%20Day/Research%20Day%202026/Four%20-%20Pager%20-%20RRD%20-2026.pdf",
+    src: "pires"
+  },
+  {
+    spec: "anesthesia",
+    school: "Western",
+    year: 2024,
+    n: 9,
+    found: 4,
+    pubs: 1.0,
+    lead: 0.0,
+    lead_def: "first",
+    rel: 0.0,
+    adj: 0,
+    other: 1.0,
+    basis: "found",
+    url: "https://sites.google.com/view/cbdwesternanes/western-anesthesia-residents-2024",
+    src: "pires"
+  },
+  {
+    spec: "em",
+    school: "Toronto",
+    year: 2026,
+    n: 14,
+    found: 12,
+    pubs: 5.58,
+    lead: 1.75,
+    lead_def: "first",
+    rel: 1.0,
+    adj: 0,
+    other: 4.58,
+    basis: "found",
+    note: "Median 3; a few residents with many papers raise the average",
+    url: "https://deptmedicine.utoronto.ca/em-resident-student-profiles",
+    src: "pires"
+  },
+  {
+    spec: "em",
+    school: "UBC",
+    year: 2026,
+    n: 18,
+    found: 12,
+    pubs: 3.67,
+    lead: 1.75,
+    lead_def: "first",
+    rel: 0.92,
+    adj: 0,
+    other: 2.75,
+    basis: "found",
+    url: "https://emergency.med.ubc.ca/2026/09/15/meet-our-2026-incoming-residents/",
+    src: "pires"
+  },
+  {
+    spec: "ent",
+    school: "Toronto",
+    year: 2026,
+    n: 7,
+    found: 6,
+    pubs: 5.17,
+    lead: 0.83,
+    lead_def: "first",
+    rel: 0.67,
+    adj: 0,
+    other: 4.5,
+    basis: "found",
+    url: "https://otolaryngology.utoronto.ca/our-residents",
+    src: "pires"
+  },
+  {
+    spec: "gensurg",
+    school: "Calgary",
+    year: 2026,
+    n: 6,
+    found: 5,
+    pubs: 5.2,
+    lead: 1.0,
+    lead_def: "first",
+    rel: 1.0,
+    adj: 0,
+    other: 4.2,
+    basis: "found",
+    note: "Entry year inferred from the roster",
+    url: "https://uofcgeneralsurgery.ca/residents-1",
+    src: "pires"
+  },
+  {
+    spec: "gensurg",
+    school: "McGill",
+    year: 2026,
+    n: 9,
+    found: 7,
+    pubs: 4.14,
+    lead: 1.14,
+    lead_def: "first",
+    rel: 2.0,
+    adj: 0,
+    other: 2.14,
+    basis: "found",
+    note: "Entry year inferred from the roster",
+    url: "https://www.mcgill.ca/generalsurgery/current-residents",
+    src: "pires"
+  },
+  {
+    spec: "gensurg",
+    school: "Saskatchewan",
+    year: 2026,
+    n: 6,
+    found: 6,
+    pubs: 2.67,
+    lead: 0.5,
+    lead_def: "first",
+    rel: 0.83,
+    adj: 0,
+    other: 1.83,
+    basis: "found",
+    url: "https://medicine.usask.ca/documents/surgery/os/skalpel-34.pdf",
+    src: "pires"
+  },
+  {
+    spec: "gensurg",
+    school: "UBC",
+    year: 2026,
+    n: 10,
+    found: 5,
+    pubs: 16.0,
+    lead: 6.0,
+    lead_def: "first",
+    rel: 1.6,
+    adj: 0,
+    other: 14.4,
+    basis: "found",
+    note: "Median 2; a few residents with many papers raise the average. Entry year inferred from the roster",
+    url: "https://med-fom-surgery.sites.olt.ubc.ca/education/postgraduate-education/residents/?preview=true",
+    src: "pires"
+  },
+  {
+    spec: "im",
+    school: "Dalhousie (Halifax)",
+    year: 2026,
+    n: 16,
+    found: 11,
+    pubs: 3.73,
+    lead: 1.18,
+    lead_def: "first",
+    rel: 1.36,
+    adj: 0,
+    other: 2.36,
+    basis: "found",
+    url: "https://medicine.dal.ca/departments/department-sites/medicine/news-events/2026/07/17/meet_our_new_resident_cohort.html",
+    src: "pires"
+  },
+  {
+    spec: "im",
+    school: "Queen's",
+    year: 2025,
+    n: 16,
+    found: 7,
+    pubs: 3.0,
+    lead: 0.86,
+    lead_def: "first",
+    rel: 1.86,
+    adj: 0,
+    other: 1.14,
+    basis: "found",
+    url: "https://deptmed.queensu.ca/source/palliative-care/25-26%20Schedules/Block%205%20Resident%20Schedule%20-%20Palliative%20Care%2025-26.pdf",
+    src: "pires"
+  },
+  {
+    spec: "neurology",
+    school: "Dalhousie",
+    year: 2026,
+    n: 3,
+    found: 3,
+    pubs: 1.67,
+    lead: 0.67,
+    lead_def: "first",
+    rel: 0.67,
+    adj: 0,
+    other: 1.0,
+    basis: "found",
+    url: "https://medicine.dal.ca/departments/department-sites/medicine/news-events/2026/07/17/meet_our_new_resident_cohort.html",
+    src: "pires"
+  },
+  {
+    spec: "neurology",
+    school: "Toronto",
+    year: 2026,
+    n: 10,
+    found: 7,
+    pubs: 4.14,
+    lead: 1.71,
+    lead_def: "first",
+    rel: 1.57,
+    adj: 0,
+    other: 2.57,
+    basis: "found",
+    url: "https://deptmedicine.utoronto.ca/neurology-resident-alumni-list-0",
+    src: "pires"
+  },
+  {
+    spec: "neurosurgery",
+    school: "Alberta",
+    year: 2026,
+    n: 3,
+    found: 3,
+    pubs: 14.33,
+    lead: 4.33,
+    lead_def: "first",
+    rel: 4.67,
+    adj: 0,
+    other: 9.67,
+    basis: "found",
+    url: "https://www.uoftnsxrookiecamp2026.ca/meet-the-rookies-2026",
+    src: "pires"
+  },
+  {
+    spec: "neurosurgery",
+    school: "Toronto",
+    year: 2026,
+    n: 7,
+    found: 6,
+    pubs: 11.67,
+    lead: 2.17,
+    lead_def: "first",
+    rel: 10.17,
+    adj: 0,
+    other: 1.5,
+    basis: "found",
+    url: "https://www.uoftnsxrookiecamp2026.ca/meet-the-rookies-2026",
+    src: "pires"
+  },
+  {
+    spec: "neurosurgery",
+    school: "Western",
+    year: 2026,
+    n: 3,
+    found: 3,
+    pubs: 3.33,
+    lead: 1.33,
+    lead_def: "first",
+    rel: 1.33,
+    adj: 0,
+    other: 2.0,
+    basis: "found",
+    url: "https://www.uoftnsxrookiecamp2026.ca/meet-the-rookies-2026",
+    src: "pires"
+  },
+  {
+    spec: "obgyn",
+    school: "Alberta",
+    year: 2026,
+    n: 9,
+    found: 6,
+    pubs: 4.5,
+    lead: 2.0,
+    lead_def: "first",
+    rel: 0.17,
+    adj: 0,
+    other: 4.33,
+    basis: "found",
+    note: "Includes a resident with earlier medical practice abroad. Median 2.5; a few residents with many papers raise the average",
+    url: "https://www.ualberta.ca/en/obstetrics-gynecology/people/residents-and-fellows.html",
+    src: "pires"
+  },
+  {
+    spec: "pathology",
+    school: "Alberta",
+    year: 2026,
+    n: 4,
+    found: 3,
+    pubs: 2.33,
+    lead: 1.33,
+    lead_def: "first",
+    rel: 1.0,
+    adj: 0,
+    other: 1.33,
+    basis: "found",
+    url: "https://www.ualberta.ca/en/laboratory-medicine-and-pathology/programs/postgraduate-medical-education---residency-programs/diagnostic-and-molecular-pathology-and-diagnostic-and-clinical-pathology/residents.html",
+    src: "pires"
+  },
+  {
+    spec: "pathology",
+    school: "Toronto",
+    year: 2026,
+    n: 8,
+    found: 7,
+    pubs: 6.29,
+    lead: 1.86,
+    lead_def: "first",
+    rel: 4.57,
+    adj: 0,
+    other: 1.71,
+    basis: "found",
+    note: "Median 4; a few residents with many papers raise the average",
+    url: "https://lmp.utoronto.ca/news/welcome-our-new-postgraduates-2026",
+    src: "pires"
+  },
+  {
+    spec: "pmr",
+    school: "Calgary",
+    year: 2025,
+    n: 3,
+    found: 3,
+    pubs: 3.0,
+    lead: 0.0,
+    lead_def: "first",
+    rel: 0.33,
+    adj: 0,
+    other: 2.67,
+    basis: "found",
+    url: "https://cumming.ucalgary.ca/sites/default/files/teams/122/education/PMR/PM%26R%20Residents%202025-2026B%20COLOUR.pdf",
+    src: "pires"
+  },
+  {
     spec: "radonc",
     school: "Toronto",
     year: 2026,
-    n: 3,
-    pubs: 6,
-    lead: 3.33,
-    lead_def: "first or second",
-    rel: 1.67,
+    n: 6,
+    found: 6,
+    pubs: 12.33,
+    lead: 2.83,
+    lead_def: "first",
+    rel: 7.0,
     adj: 0,
-    other: 4.33,
-    url: "https://radonc.utoronto.ca/news/welcome-our-new-radiation-oncology-residents-pgy1-2025#y2026",
-    auto: true
+    other: 5.33,
+    basis: "found",
+    note: "Includes a resident with an earlier radiation oncology residency abroad",
+    url: "https://radonc.utoronto.ca/news/welcome-our-new-radiation-oncology-residents-pgy1-2026",
+    src: "pires"
+  },
+  {
+    spec: "cardiacsurg",
+    school: "6 smaller programs (pooled)",
+    year: "2024–2026",
+    n: 6,
+    found: 5,
+    pubs: 7.4,
+    lead: 2.4,
+    lead_def: "first",
+    rel: 3.2,
+    adj: 0,
+    other: 4.2,
+    basis: "found",
+    pooled: ["McGill", "McMaster", "Ottawa", "Toronto", "UBC", "Western"],
+    src: "pires"
+  },
+  {
+    spec: "em",
+    school: "McMaster, Western (pooled)",
+    year: "2024–2025",
+    n: 6,
+    found: 3,
+    pubs: 3.0,
+    lead: 0.0,
+    lead_def: "first",
+    rel: 1.0,
+    adj: 0,
+    other: 2.0,
+    basis: "found",
+    pooled: ["McMaster", "Western"],
+    src: "pires"
+  },
+  {
+    spec: "neurology",
+    school: "McMaster, Ottawa, Queen's (pooled)",
+    year: "2024–2025",
+    n: 6,
+    found: 4,
+    pubs: 2.0,
+    lead: 0.75,
+    lead_def: "first",
+    rel: 1.25,
+    adj: 0,
+    other: 0.75,
+    basis: "found",
+    pooled: ["McMaster", "Ottawa", "Queen's"],
+    src: "pires"
+  },
+  {
+    spec: "neurosurgery",
+    school: "10 smaller programs (pooled)",
+    year: "2025–2026",
+    n: 17,
+    found: 13,
+    pubs: 7.92,
+    lead: 3.31,
+    lead_def: "first",
+    rel: 4.92,
+    adj: 0,
+    other: 3.0,
+    basis: "found",
+    pooled: ["Calgary", "Dalhousie", "Laval", "Manitoba", "McGill", "Montréal", "Ottawa", "Saskatchewan", "Sherbrooke", "UBC"],
+    src: "pires"
+  },
+  {
+    spec: "obgyn",
+    school: "Dalhousie, McMaster, Montréal (pooled)",
+    year: "2025–2026",
+    n: 12,
+    found: 5,
+    pubs: 2.6,
+    lead: 0.2,
+    lead_def: "first",
+    rel: 0.6,
+    adj: 0,
+    other: 2.0,
+    basis: "found",
+    pooled: ["Dalhousie", "McMaster", "Montréal"],
+    note: "Median 1; a few residents with many papers raise the average",
+    src: "pires"
+  },
+  {
+    spec: "peds",
+    school: "Ottawa, TMU, Toronto (pooled)",
+    year: "2024–2026",
+    n: 6,
+    found: 3,
+    pubs: 1.33,
+    lead: 0.67,
+    lead_def: "first",
+    rel: 0.33,
+    adj: 0,
+    other: 1.0,
+    basis: "found",
+    pooled: ["Ottawa", "TMU", "Toronto"],
+    src: "pires"
+  },
+  {
+    spec: "psych",
+    school: "5 smaller programs (pooled)",
+    year: "2024–2026",
+    n: 7,
+    found: 4,
+    pubs: 2.5,
+    lead: 0.75,
+    lead_def: "first",
+    rel: 1.5,
+    adj: 0,
+    other: 1.0,
+    basis: "found",
+    pooled: ["McMaster", "NOSM", "TMU", "Toronto", "Western"],
+    src: "pires"
   }
 ];
 /* Residents needed before matched-resident averages are treated as a benchmark. */
@@ -13567,55 +14260,84 @@ function progSection(id, name, H, isFellow) {
   if (t) return t + '<hr class="sep">';
   return `<${H}>Program breakdown</${H}>${NODATA(isFellow ? `Positions in ${name} are offered directly by programs rather than through the CaRMS R-1 match, so there are no published program descriptions with application or interview statistics.` : `${name} isn’t entered through the CaRMS R-1 match, so its programs don’t publish R-1 program descriptions with application or interview statistics.`)}<hr class="sep">`;
 }
-/* Verified matched-resident research data (Residency Match Canada, plus Project Infrared's automated roster counts) */
+/* Verified matched-resident research data. Two kinds of rows:
+   - whole-cohort rows (Residency Match Canada, and Project Infrared's automated roster counts): averages over every resident, including residents with no papers;
+   - rows with basis "found" (Project Infrared's hand-checked roster research): averages over residents with at least one confirmed paper. Residents with no confirmed paper are left out, not counted as zero, so these averages run higher. */
 function mrdFor(id) {
   return MRD.filter((r) => r.spec === id);
 }
+const mrdK = (r) => (r.basis === "found" ? r.found : r.n);
 function mrdAgg(rows) {
-  const n = rows.reduce((a, r) => a + r.n, 0);
-  const w = (k) => rows.reduce((a, r) => a + (r[k] || 0) * r.n, 0) / n;
+  const k = rows.reduce((a, r) => a + mrdK(r), 0);
+  const w = (f) => (k ? rows.reduce((a, r) => a + (r[f] || 0) * mrdK(r), 0) / k : 0);
   const relRows = rows.filter((r) => r.rel != null),
-    nr = relRows.reduce((a, r) => a + r.n, 0);
+    kr = relRows.reduce((a, r) => a + mrdK(r), 0),
+    relPubs = relRows.reduce((a, r) => a + r.pubs * mrdK(r), 0);
   return {
-    n,
+    n: rows.reduce((a, r) => a + r.n, 0),
+    k,
     programs: new Set(rows.map((r) => r.school)).size,
     cohorts: rows.length,
     pubs: w("pubs"),
     lead: w("lead"),
     adj: w("adj"),
     other: w("other"),
-    rel: nr ? relRows.reduce((a, r) => a + r.rel * r.n, 0) / nr : 0,
-    relShare: nr >= 5 ? relRows.reduce((a, r) => a + r.rel * r.n, 0) / relRows.reduce((a, r) => a + r.pubs * r.n, 0) : undefined,
+    rel: kr ? relRows.reduce((a, r) => a + r.rel * mrdK(r), 0) / kr : 0,
+    relShare: kr >= 5 && relPubs ? relRows.reduce((a, r) => a + r.rel * mrdK(r), 0) / relPubs : undefined,
   };
 }
+const mrdSplit = (rows) => {
+  const whole = rows.filter((r) => r.basis !== "found"),
+    found = rows.filter((r) => r.basis === "found");
+  const useWhole = whole.length && (!found.length || mrdAgg(whole).k >= mrdAgg(found).k);
+  return { whole, found, main: useWhole ? whole : found, other: useWhole ? found : whole, isFound: !useWhole };
+};
 const mrdStrong = (id) => {
   const r = mrdFor(id);
   if (!r.length) return false;
-  const g = mrdAgg(r);
-  return (g.programs || r.length) >= 2 && g.n >= MRD_MIN;
+  const g = mrdAgg(mrdSplit(r).main);
+  return (g.programs || r.length) >= 2 && g.k >= MRD_MIN;
 };
 function mrdSection(id, name, H, isFellow) {
   const rows = mrdFor(id);
   if (!rows.length)
     return `<${H} id="mrd">Matched-resident research data</${H}>${NODATA(`No verified, anonymized research profiles of ${isFellow ? "matched fellows" : "matched residents"} have been published for ${name} yet, so no confirmed publication counts are shown.`)}`;
-  const a = mrdAgg(rows),
+  const sp = mrdSplit(rows),
+    a = mrdAgg(sp.main),
+    ao = sp.other.length ? mrdAgg(sp.other) : null,
+    allA = mrdAgg(rows),
     f = (v) => (Math.round(v * 10) / 10).toString(),
-    small = a.n < MRD_MIN || rows.length < 2,
+    small = a.k < MRD_MIN || sp.main.length < 2,
     auto = rows.some((r) => r.auto);
+  const who = (r) => (r.basis === "found" ? `${r.found} of ${r.n}` : r.n);
+  const label = (r) => {
+    const t = `${r.school} ${r.year}`;
+    return (r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${t}</a>` : t) + (r.auto ? ' <span class="tag t">Automated</span>' : "") + (r.basis === "found" ? ' <span class="tag t">Paper found</span>' : "") + (r.pooled ? `<br><small>${r.pooled.join(", ")}</small>` : "") + (r.note ? `<br><small>${r.note}</small>` : "");
+  };
   const tbl = rows
     .map(
       (r) =>
-        `<tr><td><a href="${r.url}" target="_blank" rel="noopener">${r.school} ${r.year}</a>${r.auto ? ' <span class="tag t">Automated</span>' : ""}</td><td class="num">${r.n}</td><td class="num">${f(r.pubs)}</td><td class="num">${f(r.lead)}</td><td class="num">${f(r.rel)}</td><td class="num">${f(r.adj + r.other)}</td></tr>`,
+        `<tr><td>${label(r)}</td><td class="num">${who(r)}</td><td class="num">${f(r.pubs)}</td><td class="num">${f(r.lead)}</td><td class="num">${f(r.rel)}</td><td class="num">${f(r.adj + r.other)}</td></tr>`,
     )
     .join("");
   const share =
     a.relShare === undefined
       ? `<div class="stat"><b>${UNK}</b><span>Share relevant to ${name} (too few hand-checked profiles)</span></div>`
       : `<div class="stat"><b>${Math.round(a.relShare * 100)}%</b><span>Share relevant to ${name} <span class="tag s">Sourced</span></span></div>`;
-  return `<${H} id="mrd">${a.programs === 1 ? "Matched-resident research data (one program profiled so far)" : "Matched-resident research data"}</${H}>
- <div class="statrow"><div class="stat"><b>${f(a.pubs)}</b><span>Average confirmed publications${small ? " (small sample)" : ""} <span class="tag s">Sourced</span></span></div>${share}<div class="stat"><b>${a.pubs ? Math.round((a.lead / a.pubs) * 100) : 0}%</b><span>Share in a lead author position <span class="tag s">Sourced</span></span></div></div>
+  const headLabel = sp.isFound ? "Average confirmed publications, among residents with at least one paper found" : "Average confirmed publications";
+  const leadLabel = sp.isFound ? "Share as first author" : "Share in a lead author position";
+  const extra = ao
+    ? sp.isFound
+      ? `<div class="stat"><b>${f(ao.pubs)}</b><span>Whole-cohort average, every resident counted (${ao.n} residents) <span class="tag s">Sourced</span></span></div>`
+      : `<div class="stat"><b>${f(ao.pubs)}</b><span>Average among residents with a paper found, in the cohorts marked “paper found” (${ao.k} residents) <span class="tag s">Sourced</span></span></div>`
+    : "";
+  const foundNote = sp.found.length
+    ? ` Rows marked “paper found” come from Project Infrared’s hand-checked research: publicly named first-year residents were matched to PubMed and OpenAlex records published before July 1 of their entry year, using name plus school, degree, coauthor or profile evidence. Full journal articles, reviews, case reports and protocols count; abstracts, letters, editorials and preprints don’t. Lead author means first-listed author only. Averages cover only residents with at least one confirmed paper (“5 of 8” means 5 of the 8 named residents). A resident with no paper found is left out rather than counted as zero, because a missed match is not proof of no papers, so these averages run higher than whole-cohort ones. Counts are lower bounds. Rosters with fewer than three residents with a paper found are pooled. Some entry years are inferred from rosters, and a few residents had earlier training abroad. ${src("pires")}`
+    : "";
+  return `<${H} id="mrd">${allA.programs === 1 ? "Matched-resident research data (one program profiled so far)" : "Matched-resident research data"}</${H}>
+ <div class="statrow"><div class="stat"><b>${f(a.pubs)}</b><span>${headLabel}${small ? " (small sample)" : ""} <span class="tag s">Sourced</span></span></div>${share}<div class="stat"><b>${a.pubs ? Math.round((a.lead / a.pubs) * 100) : 0}%</b><span>${leadLabel} <span class="tag s">Sourced</span></span></div>${extra}</div>
  <div class="tw"><table><tr><th>Program</th><th class="num">Residents</th><th class="num">Confirmed pubs</th><th class="num">Lead author</th><th class="num">${name}-relevant</th><th class="num">Other fields</th></tr>${tbl}</table></div>
- <p class="note">Averages per resident for ${a.n} matched residents across ${a.programs} program${a.programs > 1 ? "s" : ""}${a.cohorts > a.programs ? ` (${a.cohorts} cohorts)` : ""}${small ? "; with so few residents this is an example rather than a benchmark" : ""}. Counts include only publications independently verified against PubMed, journal or ORCID records; posters, abstracts and unverifiable items are excluded, so totals run below what applicants list on a CaRMS file. Lead author means first (or first or second, depending on the profile). No individual is identified.${auto ? ` Rows marked “automated” come from Project Infrared’s own count: each program’s official resident roster, matched to OpenAlex publication records before match day; residents with ambiguous name matches, or with more than 25 papers that can’t be confirmed as theirs, are excluded, and relevance is classified from each paper’s topic and journal. ${src("piauto")}` : ""}</p>${srcList(["rmc"])}`;
+ <p class="note">${!sp.isFound ? `Whole-cohort averages per resident for ${a.n} matched residents across ${a.programs} program${a.programs > 1 ? "s" : ""}${a.cohorts > a.programs ? ` (${a.cohorts} cohorts)` : ""}${small ? "; with so few residents this is an example rather than a benchmark" : ""}. Counts include only publications independently verified against PubMed, journal or ORCID records; posters, abstracts and unverifiable items are excluded, so totals run below what applicants list on a CaRMS file. Lead author means first (or first or second, depending on the profile).` : `The headline average covers ${a.k} residents with a paper found, out of ${a.n} named residents in ${a.programs} program group${a.programs > 1 ? "s" : ""}${small ? "; with so few residents this is an example rather than a benchmark" : ""}.${ao ? " Whole-cohort rows from Residency Match Canada count every resident, including those with no papers, and are averaged separately." : ""}`} No individual is identified.${foundNote}${auto ? ` Rows marked “automated” come from Project Infrared’s own count: each program’s official resident roster, matched to OpenAlex publication records before match day; residents with ambiguous name matches, or with more than 25 papers that can’t be confirmed as theirs, are excluded, and relevance is classified from each paper’s topic and journal. ${src("piauto")}` : ""}</p>${srcList(sp.whole.some((r) => !r.auto) ? ["rmc"] : [])}`;
 }
 
 /* ============================================================
