@@ -24,7 +24,7 @@ Trends: when several stories over a few weeks point the same way (more privatiza
 ## Common requests from Nali
 - **"Run the news" / "news check":** start the scheduled task "Project Infrared news check" now (list the scheduled tasks to find it, then fire it). It searches, publishes and opens a pull request for page fixes. If scheduled tasks aren't available, do the same steps by hand: the task's instructions are its prompt.
 - **"Push it live" / "merge it":** review the open `news-*` pull request, then merge it with the REST API: `gh api -X PUT repos/deniz-dk/projectinfrared/pulls/<n>/merge -f merge_method=squash`. GraphQL commands like `gh pr create`, `gh pr list` and `gh pr merge` are blocked here; use `gh api repos/deniz-dk/projectinfrared/pulls…` instead.
-- **"Send me the newsletter" / preview:** POST `{"preview_to":"<his account email>"}` to `https://bazqlqgoqamqofgzoioq.supabase.co/functions/v1/notify` with header `x-cron-secret`. Ask Nali for the secret, or ask him to run it, if this chat doesn't have it. It sends only to that account and isn't logged, so Sunday's email still goes out.
+- **"Send me the newsletter" / preview:** POST `{"preview_to":"<his account email>"}` to `https://bazqlqgoqamqofgzoioq.supabase.co/functions/v1/notify` with header `x-cron-secret`. The secret is in Supabase Vault as `notify_cron_secret` (read it with SQL from `vault.decrypted_secrets`, never copy it anywhere); the daily job and the function both read it from there (`setup9-vault-secret.sql`). It sends only to that account and isn't logged, so Sunday's email still goes out.
 - **Site changes:** edit, run `python3 build.py`, check the page, commit, push to `main`. Netlify deploys it.
 
 ## Rules

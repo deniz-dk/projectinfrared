@@ -1,5 +1,5 @@
 -- Project Infrared: run the "notify" email function every morning at 8:00 a.m. Toronto time (13:00 UTC).
--- BEFORE RUNNING: replace PASTE_YOUR_CRON_SECRET below with the same secret you saved as CRON_SECRET.
+-- Superseded by setup9-vault-secret.sql, which keeps the secret in Vault. Run that file instead.
 select cron.unschedule('notify-daily') where exists (select 1 from cron.job where jobname = 'notify-daily');
 select cron.schedule(
   'notify-daily',

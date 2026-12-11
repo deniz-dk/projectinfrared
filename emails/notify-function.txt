@@ -13,7 +13,16 @@ const SITE = "https://projectinfrared.org";
 const FROM = "Project Infrared <noreply@projectinfrared.org>";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const RESEND = Deno.env.get("RESEND_API_KEY")!;
-const CRON = Deno.env.get("CRON_SECRET")!;
+// The schedule secret lives in Supabase Vault (name "notify_cron_secret"). The daily job reads it from there, and so
+// does this function, through public.notify_cron_secret(), which only the service role can call. To rotate it, change
+// the value in Vault; warm copies of this function pick it up within 10 minutes.
+let CRON = "", CRON_AT = 0;
+async function cronSecret() {
+  if (CRON && Date.now() - CRON_AT < 6e5) return CRON;
+  const { data, error } = await sb.rpc("notify_cron_secret");
+  if (!error && typeof data === "string" && data.length >= 32) { CRON = data; CRON_AT = Date.now(); }
+  return CRON;
+}
 const SELF = Deno.env.get("SUPABASE_URL")! + "/functions/v1/notify";
 const CORS = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", Vary: "Origin" };
 
@@ -356,7 +365,8 @@ Deno.serve(async (req) => {
     return new Response(ok ? "ok" : "not found", { status: ok ? 200 : 404, headers: CORS });
   }
   // Sending: only the schedule (which knows the secret) can trigger it
-  if (!CRON || !safeEq(req.headers.get("x-cron-secret") || "", CRON)) return new Response("forbidden", { status: 403 });
+  const secret = await cronSecret();
+  if (!secret || !safeEq(req.headers.get("x-cron-secret") || "", secret)) return new Response("forbidden", { status: 403 });
   const body = await req.json().catch(() => ({}));
   const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
   try {
