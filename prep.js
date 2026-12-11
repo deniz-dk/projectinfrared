@@ -72,16 +72,15 @@ function prepState() {
   P.progs = Array.isArray(P.progs) ? P.progs.filter((p) => prepProg(p.k)) : [];
   P.rank = Array.isArray(P.rank) ? P.rank.filter((k) => P.progs.some((p) => p.k === k)) : [];
   if (P.remind == null) P.remind = true;
-  // Preparing for CaRMS (med students, residents) and preparing for med school (pre-meds) are separate switches.
   // CaRMS prep is off until the member turns it on in Settings (new accounts start opted out).
+  // Pre-meds get no prep tab here: medical school applications are on Project UltraViolet.
   if (P.carms == null) P.carms = false;
-  if (P.medprep == null) P.medprep = true;
   P.applyMoved = 2;
   P.applying = P.stage !== "Pre-med" && P.carms; // CaRMS reminder emails follow this
   return P;
 }
 const isPremed = () => prepState().stage === "Pre-med";
-const prepOn = () => (isPremed() ? prepState().medprep : prepState().carms); // show the prep tab and card?
+const prepOn = () => !isPremed() && prepState().carms; // show the prep tab and card?
 function prepSave() {
   acctPush();
 }

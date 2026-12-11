@@ -13510,6 +13510,7 @@ function render() {
   else if (id === "terms") renderTerms();
   else if (id === "explore") renderExplore();
   else if (id.startsWith("field-") && fieldOf(id.slice(6))) renderField(id.slice(6));
+  else if (id.startsWith("school-")) renderSchoolMoved();
   else {
     const sp = S.find((s) => s.id === id);
     if (sp) renderSpec(sp);
@@ -16978,6 +16979,13 @@ ${sec.map((s, i) => `<section class="pvsec" id="pv-${s[0]}"><h2>${i + 1}. ${s[1]
   }));
 }
 const TERMS_VERSION = "2026-11-17";
+// Medical school pages moved to Project UltraViolet; old #school-<id> links land here
+function renderSchoolMoved() {
+  $("#main").innerHTML = `<p class="crumb"><a href="#home">Home</a> / Medical schools</p>
+  <div class="spechead"><h1>Medical school guides have moved</h1></div>
+  <p class="lede">Admissions, deadlines, costs and city guides for every Canadian medical school now live on our sister site, <a href="https://projectuv.com" target="_blank" rel="noopener">Project UltraViolet ↗</a>. Project Infrared covers what comes after: specialties, CaRMS and practice.</p>
+  <p><a class="btn" href="https://projectuv.com" target="_blank" rel="noopener">Go to Project UltraViolet ↗</a> <a href="#home">Back to Project Infrared</a></p>`;
+}
 function renderTerms() {
   const mail = `<a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>`;
   const sec = [
@@ -17854,18 +17862,15 @@ const NICO = {
 const SEC_ICO = { overview: "info", residency: "school", training: "book", jobs: "brief", income: "money", "us option": "globe", subspecialties: "branch" };
 const secIco = (t) => SEC_ICO[String(t).trim().toLowerCase()] || "dot";
 const nico = (k, cls = "") => `<svg class="nico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${NICO[k] || ""}</svg>`;
-// On the hosted site the account and med-school modules are added after the first render(), so until they have
-// loaded their names exist but can't be read yet; the try blocks treat that as "not loaded".
+// On the hosted site the account module is added after the first render(), so until it has
+// loaded its names exist but can't be read yet; the try block treats that as "not loaded".
 const hosted = () => { try { return typeof Acct !== "undefined" && !!Acct.on; } catch (e) { return false; } };
-const schoolList = () => { try { return typeof MED_SCHOOLS !== "undefined" && typeof MSD !== "undefined" ? MED_SCHOOLS.filter((s) => MSD[s.id]) : []; } catch (e) { return []; } };
 const subCount = (s) => (s.subs || []).length;
 const lenTxt = (s) => (typeof s.len === "number" ? s.len + " yr residency" : s.len ? String(s.len) : "");
 
-/* ---------- the Explore menu's categories: the five fields (and med schools on the hosted site). Tools have their own button. ---------- */
+/* ---------- the Explore menu's categories: the five fields. Tools have their own button. ---------- */
 function megaCats() {
-  const cats = GROUPS.map((g) => ({ id: fieldId(g), title: g, sub: `${fieldSpecs(g).length} specialties` }));
-  if (schoolList().length) cats.push({ id: "schools", title: "Medical schools", sub: `${schoolList().length} schools` });
-  return cats;
+  return GROUPS.map((g) => ({ id: fieldId(g), title: g, sub: `${fieldSpecs(g).length} specialties` }));
 }
 function guideLinks() {
   return {
@@ -17881,11 +17886,6 @@ function megaRight(id) {
     const sp = fieldSpecs(g);
     return `<a class="mhead" href="#field-${id}"><b>${gEsc(g)}</b><span>See the field ${nico("chev")}</span></a>
       <div class="mlist">${sp.map((s) => `<a class="mitem" href="#${s.id}"><span class="mname"><b>${gEsc(s.name)}</b>${tierDots(tierOf(s.id), s.id)}</span><span class="mmeta">${[lenTxt(s), subCount(s) ? subCount(s) + " subspecialt" + (subCount(s) === 1 ? "y" : "ies") : ""].filter(Boolean).join(" · ")}</span></a>`).join("")}</div>`;
-  }
-  if (id === "schools") {
-    const L = schoolList();
-    return `<a class="mhead" href="#account/med-school"><b>Medical schools</b><span>Your med school prep ${nico("chev")}</span></a>
-      <div class="mlist">${L.map((s) => `<a class="mitem" href="#school-${s.id}"><span class="mname"><b>${gEsc(s.name)}</b></span><span class="mmeta">${gEsc(s.city)} · ${s.seats} seats</span></a>`).join("")}</div>`;
   }
   return guidesHTML();
 }
@@ -17905,7 +17905,6 @@ function megaDefault() {
   const sp = navSpec(id);
   if (sp) return fieldId(sp.group);
   if (id.startsWith("field-") && fieldOf(id.slice(6))) return id.slice(6);
-  if (id.startsWith("school-")) return "schools";
   return fieldId(GROUPS[0]);
 }
 // On a phone, Explore is one list: every specialty under its field, with chips at the top to jump between fields
@@ -17916,8 +17915,6 @@ function megaPhone() {
     const id = fieldId(g), sp = fieldSpecs(g);
     return sec(id, g, `${sp.length} · See the field`, `#field-${id}`, sp.map((s) => `<a class="mpitem" href="#${s.id}"${s.id === here ? ' aria-current="page"' : ""}><b>${gEsc(s.name)}</b>${tierDots(tierOf(s.id), s.id)}</a>`).join(""));
   });
-  const L = schoolList();
-  if (L.length) fields.push(sec("schools", "Medical schools", `${L.length} · Your prep`, "#account/med-school", L.map((s) => `<a class="mpitem" href="#school-${s.id}"${"school-" + s.id === here ? ' aria-current="page"' : ""}><b>${gEsc(s.name)}</b><small>${gEsc(s.city)}</small></a>`).join("")));
   return `<div class="mphone"><nav class="mpjump" aria-label="Jump to a field">${megaCats().map((c) => `<button type="button" data-jump="${c.id}">${gEsc(c.title)}</button>`).join("")}</nav>
     <div class="mpscroll">${fields.join("")}<a class="mpall" href="#explore">Every specialty, with filters and sorting ${nico("chev")}</a></div></div>`;
 }
@@ -18041,7 +18038,6 @@ function findIndex() {
   const G = guideLinks();
   [["#quiz", "Specialty match quiz", "Your top five specialties and why"], ...G.tools].forEach(([h, t, d]) => out.push({ k: "Tool", t, ctx: d, h }));
   G.ranks.forEach(([h, t]) => out.push({ k: "Ranking", t, ctx: "Every specialty ranked", h }));
-  schoolList().forEach((s) => out.push({ k: "School", t: s.name, ctx: s.city, h: "#school-" + s.id }));
   return out;
 }
 let FSEL = 0;

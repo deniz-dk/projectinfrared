@@ -151,12 +151,11 @@ function renderAccount() {
   const legacy = Acct.legacy ? `<div class="hubwarn"><b>One setup step left:</b> run <code>setup2-account-hub.sql</code> in Supabase to turn on usernames, top picks, notes, quiz results and report tracking. Your favorites and tiers already save.</div>` : "";
 
   // --- tabs, like the specialty pages
-  // What you're preparing for decides the prep tab: pre-meds get Med school prep, everyone else gets Residency (CaRMS)
-  const premed = isPremed();
+  // The Residency (CaRMS) tab. Pre-meds don't get one: medical school applications are on Project UltraViolet.
   const news = typeof myNewsCard === "function";
   const TABS = [
-    ["Overview", () => `${prepOn() ? (premed ? medCard() : prepCard()) : ""}${topCard}${quizCard}${slCard}${tierCard}${news ? myNewsCard(3) : ""}`],
-    prepOn() ? (premed ? ["Med school", () => medSchoolCards()] : ["Residency", () => residencyCards()]) : null,
+    ["Overview", () => `${prepOn() ? prepCard() : ""}${topCard}${quizCard}${slCard}${tierCard}${news ? myNewsCard(3) : ""}`],
+    prepOn() ? ["Residency", () => residencyCards()] : null,
     news ? ["News", () => myNewsCard()] : null,
     ["Notifications", () => emailCard()],
     ["Settings", () => `${youCard()}${repCard}${secCard}`],
@@ -193,7 +192,6 @@ function renderAccount() {
   );
   wireSettings(main);
   if (main.querySelector(".prepintab")) wirePrep(prepState());
-  if (main.querySelector(".medintab")) wireMed();
   main.querySelectorAll("[data-hub-logout]").forEach((lo) => (lo.onclick = () => acctLogout()));
   wireHub();
   if (main.querySelector(".hubpanel [data-adm]")) adminMount();
@@ -405,7 +403,7 @@ function prepCard() {
   return `<a class="hubcard hubwide hubprep" href="#account/residency" data-gotab="residency"><span class="hpl"><span class="prepkick">Residency prep · ${P.year} match</span><b>${next ? next.t : "Plan your match"}</b><small>${next ? prepFmt(next.d, { weekday: "short", month: "short", day: "numeric" }) + " · " : ""}${n} program${n === 1 ? "" : "s"} tracked</small></span>${next ? `<span class="hpc"><b>${days <= 0 ? "Today" : days}</b><small>${days <= 0 ? "" : days === 1 ? "day" : "days"}</small></span>` : ""}<span class="btn hpgo">Open →</span></a>`;
 }
 
-/* Settings: where you are in training (this picks the Residency or Med school tab) and which emails you get */
+/* Settings: where you are in training (the Residency tab is for med students and residents) and which emails you get */
 const STAGES = ["Pre-med", "Medical school, year 1", "Medical school, year 2", "Medical school, year 3", "Medical school, year 4", "Resident", "Other"];
 // Email consent: nothing is sent unless the member turned email on (at sign-up or here).
 function emailOn() {
@@ -421,7 +419,7 @@ function youCard() {
   <div class="setgrid"><div class="setcol">
     <label class="setfield"><span>Where you are</span><select data-set="stage"><option value="">Choose</option>${STAGES.map((x) => `<option${P.stage === x ? " selected" : ""}>${x}</option>`).join("")}</select></label></div>
   <div class="setcol">${isPremed()
-    ? hubSw("medprep", P.medprep, "Preparing for med school", "Shows the Med school tab: Canadian school deadlines, your school list and checklist")
+    ? `<p class="hubsub">Applying to medical school? Deadlines, admissions and school guides are on our sister site, <a href="https://projectuv.com" target="_blank" rel="noopener">Project UltraViolet ↗</a></p>`
     : `${hubSw("carms", P.carms, "Preparing for CaRMS", "Shows the Residency tab: match timeline, countdown, programs and rank list")}${P.carms ? `<label class="setfield"><span>Match year</span><select data-set="year">${Object.keys(PREP_TL).map((y) => `<option value="${y}"${+y === P.year ? " selected" : ""}>${y} R-1</option>`).join("")}</select></label>` : ""}`}</div></div></section>`;
 }
 function emailCard() {
@@ -469,7 +467,7 @@ function wireSettings(main) {
       const k = el.dataset.set, v = el.type === "checkbox" ? el.checked : el.value;
       if (k === "stage") {
         P.stage = v;
-      } else if (k === "carms" || k === "medprep") P[k] = v;
+      } else if (k === "carms") P[k] = v;
       else if (k === "year") P.year = +v;
       else if (k === "remind") P.remind = v;
       else if (k === "email") {
