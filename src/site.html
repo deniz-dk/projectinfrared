@@ -3130,7 +3130,14 @@ body.has-ctx main { margin: 0; }
 .tbfav { padding: 0 12px; border: 1px solid rgba(255, 92, 142, 0.5); background: none; color: #ff8fae; }
 .tbfav[hidden] { display: none; }
 .tbfav small { font-weight: 700; font-size: 0.86rem; }
-.tblogin { padding: 0 16px 0 12px; border: 0; color: #fff; background: var(--red-fill); box-shadow: var(--red-glow); }
+.tblogin { padding: 0 14px 0 12px; border: 1px solid rgba(255, 255, 255, 0.22); color: #ececef; background: none; }
+.tbsignup { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 0; border-radius: 10px; font: 700 0.95rem var(--sans); color: #fff; text-decoration: none; white-space: nowrap; cursor: pointer; background: var(--red-fill); box-shadow: var(--red-glow); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.tbsignup:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#tbacct { gap: 8px; }
+.tbfav.empty { border-color: rgba(255, 255, 255, 0.22); color: #ececef; }
+.tbfav.empty svg path { fill: none; }
+.tbfav.empty small { display: none; }
+.popempty { margin: 6px 8px 0; font-weight: 700; }
 .tbme { max-width: 220px; gap: 9px; border: 0; background: none; padding: 0 10px 0 3px; }
 .tbname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tbme .tbcaret { width: 14px; height: 14px; opacity: 0.8; }
@@ -3141,7 +3148,8 @@ body.has-ctx main { margin: 0; }
 @media (hover: hover) {
   .tbbtn:hover, .tbfav:hover { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); }
   .tbsearch:hover { border-color: rgba(255, 92, 142, 0.75); color: #fff; }
-  .tblogin:hover { transform: scale(1.04); box-shadow: var(--red-glow-up); }
+  .tblogin:hover { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); }
+  .tbsignup:hover { transform: scale(1.04); box-shadow: var(--red-glow-up); }
   .tbbrand:hover { transform: scale(1.04); filter: drop-shadow(0 0 10px rgba(236, 47, 108, 0.45)); }
   .tbme:hover .tbini { transform: scale(1.07); }
   .tbme:hover { background: rgba(255, 255, 255, 0.08); }
@@ -3321,6 +3329,8 @@ html.menu-open { overflow: hidden; }
   .tbbrand span { font-size: 1.02rem; }
   .tbbrand .logo { width: 30px; height: 30px; }
   .tblogin { height: 36px; width: 36px; }
+  .tbsignup { height: 34px; padding: 0 11px; font-size: 0.84rem; }
+  #tbacct { gap: 4px; }
   .tbl, .tbr, .tbend { gap: 2px; }
   .pop { position: fixed; left: 10px; right: 10px; top: calc(env(safe-area-inset-top, 0px) + 62px); width: auto; }
   /* Explore becomes a full-screen sheet you drill into: fields first, then that field's specialties */
@@ -3349,6 +3359,7 @@ html.menu-open { overflow: hidden; }
   .fcard { padding: 14px; }
 }
 @media (max-width: 480px) { .tbbrand span { display: none; } }
+@media (max-width: 370px) { .tbsignup { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mitem:hover, .cxcard:hover, .tblogin:hover, .tbbrand:hover { transform: none; } }
 @media print { .topbar, .ctx, .finder { display: none !important; } }
 /* Home: why Infrared, the numbers, free account */
@@ -18006,8 +18017,9 @@ function showFavBtn() {
   const b = $("#favbtn");
   if (!b) return;
   const n = shortlist().length;
-  b.hidden = !n;
-  b.querySelector("small").textContent = n;
+  b.hidden = false;
+  b.classList.toggle("empty", !n);
+  b.querySelector("small").textContent = n || "";
   b.setAttribute("aria-label", `Your favorites (${n})`);
 }
 function openFavs() {
@@ -18015,7 +18027,7 @@ function openFavs() {
   closeGuides();
   closeAcctMenu();
   const p = $("#favpop"), L = shortlist();
-  p.innerHTML = `<p class="poplab">Favorites</p>${L.map((k) => { const x = slLabel(k); return x ? `<a class="popitem" href="${favHref(k)}"><span><b>${gEsc(x.name)}</b>${x.parent ? `<small>${gEsc(x.parent)}</small>` : ""}</span>${x.tier ? tierDots(x.tier, k) : ""}</a>` : ""; }).join("")}<p class="popnote">Star any specialty or subspecialty to keep it here.</p>`;
+  p.innerHTML = `<p class="poplab">Favorites</p>${L.map((k) => { const x = slLabel(k); return x ? `<a class="popitem" href="${favHref(k)}"><span><b>${gEsc(x.name)}</b>${x.parent ? `<small>${gEsc(x.parent)}</small>` : ""}</span>${x.tier ? tierDots(x.tier, k) : ""}</a>` : ""; }).join("")}${L.length ? "" : `<p class="popempty">No favorites yet</p>`}<p class="popnote">Star any specialty or subspecialty to keep it here.</p>`;
   p.hidden = false;
   $("#favbtn").setAttribute("aria-expanded", "true");
 }
@@ -18062,10 +18074,10 @@ function topAcct() {
   if (typeof homeJoinShow === "function") homeJoinShow();
   const w = $("#tbacct");
   if (!w) return;
-  const lin = `<button type="button" class="tblogin" id="loginbtn" aria-label="Log in">${nico("user")}<span>Log in</span></button>`;
-  // The Claude preview has no accounts, so its Log in button opens the real site
+  const lin = `<button type="button" class="tblogin" id="loginbtn" aria-label="Log in" title="Log in">${nico("user")}<span>Log in</span></button><button type="button" class="tbsignup" id="signupbtn" title="Create a free account">Sign up</button>`;
+  // The Claude preview has no accounts, so its account buttons open the real site
   if (!hosted()) {
-    w.innerHTML = lin.replace('<button type="button"', '<a href="https://projectinfrared.org/#account" target="_blank" rel="noopener"').replace("</button>", "</a>");
+    w.innerHTML = lin.replace(/<button type="button"/g, '<a href="https://projectinfrared.org/#account" target="_blank" rel="noopener"').replace(/<\/button>/g, "</a>");
     return;
   }
   const u = Acct.user;
@@ -18074,7 +18086,10 @@ function topAcct() {
     ? `<button type="button" class="tbme" id="mebtn" aria-expanded="false" aria-controls="mepop" aria-label="Your account, ${gEsc(name)}"><span class="tbini">${gEsc(name[0].toUpperCase())}</span><span class="tbname">${gEsc(name)}</span>${nico("caret", "tbcaret")}</button>`
     : lin;
   if (u) $("#mebtn").onclick = (e) => { e.stopPropagation(); $("#mepop").hidden ? openAcctMenu() : closeAcctMenu(); };
-  else $("#loginbtn").onclick = () => openAcct("login");
+  else {
+    $("#loginbtn").onclick = () => openAcct("login");
+    $("#signupbtn").onclick = () => openAcct("signup");
+  }
 }
 function openAcctMenu() {
   closeMega();
