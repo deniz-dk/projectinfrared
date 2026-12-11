@@ -1,6 +1,6 @@
 -- Admin tools need two-step sign-in.
--- DO NOT RUN until the admin account has two-step sign-in turned on (Settings > Two-step sign-in)
--- and has logged out and back in with a code. Running it earlier locks the admin panel.
+-- Run on Dec 11, 2026 after the admin account turned on two-step sign-in (verified authenticator factor).
+-- If the admin ever loses the authenticator app, run the Undo below in the SQL editor first.
 --
 -- What it does: is_admin() only answers true when this browser's login went through the
 -- authenticator-app code (aal2). Every admin_* function and track()'s "leave admins out of the
