@@ -3110,7 +3110,9 @@ body.has-ctx main { margin: 0; }
 .topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ir-grad); opacity: 0.9; pointer-events: none; }
 .tbin { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 1400px; margin: 0 auto; height: 62px; padding: 0 clamp(12px, 3vw, 32px); }
 .tbl, .tbr { display: flex; align-items: center; gap: 8px; }
-.tbr { justify-content: flex-end; }
+/* Guides and tools sits just right of the logo; favorites and your account sit at the far right */
+.tbr { justify-content: space-between; }
+.tbend { display: flex; align-items: center; gap: 8px; }
 .nico { width: 18px; height: 18px; flex: none; }
 .tbbtn, .tbsearch, .tbfav, .tblogin, .tbme { display: inline-flex; align-items: center; gap: 8px; height: 40px; border-radius: 10px; font: 600 0.95rem var(--sans); color: #ececef; text-decoration: none; cursor: pointer; transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
 .tbbtn { border: 0; background: none; padding: 0 12px; }
@@ -3126,10 +3128,13 @@ body.has-ctx main { margin: 0; }
 .tbfav { padding: 0 12px; border: 1px solid rgba(255, 92, 142, 0.5); background: none; color: #ff8fae; }
 .tbfav[hidden] { display: none; }
 .tbfav small { font-weight: 700; font-size: 0.86rem; }
-.tblogin { padding: 0 16px; border: 0; color: #fff; background: var(--red-fill); box-shadow: var(--red-glow); }
-.tbme { width: 40px; justify-content: center; border: 0; background: none; padding: 0; }
+.tblogin { padding: 0 16px 0 12px; border: 0; color: #fff; background: var(--red-fill); box-shadow: var(--red-glow); }
+.tbme { max-width: 220px; gap: 9px; border: 0; background: none; padding: 0 10px 0 3px; }
+.tbname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbme .tbcaret { width: 14px; height: 14px; opacity: 0.8; }
+.tbme[aria-expanded="true"] { background: rgba(255, 255, 255, 0.08); }
 .tbini { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red-fill); color: #fff; font: 800 0.98rem var(--sans); box-shadow: 0 0 0 2px #0d0d0f, 0 0 0 3.5px rgba(255, 92, 142, 0.7); }
-#tbacct[hidden] { display: none; }
+#tbacct { display: flex; }
 .tbbtn:focus-visible, .tbsearch:focus-visible, .tbfav:focus-visible, .tbme:focus-visible, .tblogin:focus-visible { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); outline: none; }
 @media (hover: hover) {
   .tbbtn:hover, .tbfav:hover { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); }
@@ -3137,6 +3142,7 @@ body.has-ctx main { margin: 0; }
   .tblogin:hover { transform: scale(1.04); box-shadow: var(--red-glow-up); }
   .tbbrand:hover { transform: scale(1.04); filter: drop-shadow(0 0 10px rgba(236, 47, 108, 0.45)); }
   .tbme:hover .tbini { transform: scale(1.07); }
+  .tbme:hover { background: rgba(255, 255, 255, 0.08); }
 }
 .tbini { transition: transform 0.18s ease; }
 
@@ -3144,6 +3150,9 @@ body.has-ctx main { margin: 0; }
 .tbpop { position: relative; display: flex; }
 .pop { position: absolute; right: 0; top: calc(100% + 10px); z-index: 2; width: 300px; max-height: min(70vh, 520px); overflow-y: auto; padding: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.5); }
 .pop[hidden] { display: none; }
+/* the Guides menu opens under its button, toward the middle of the page */
+.gpop { width: min(640px, calc(100vw - 24px)); max-height: min(76vh, 600px); padding: 14px 16px 16px; }
+.gpop .mhead { padding-top: 2px; }
 @media (prefers-reduced-motion: no-preference) { .pop:not([hidden]) { animation: navDrop 0.16s ease; } }
 @keyframes navDrop { from { opacity: 0; transform: translateY(-6px); } }
 .poplab { margin: 4px 8px 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -3289,34 +3298,27 @@ html.menu-open { overflow: hidden; }
 .fnosub { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); }
 @media (hover: hover) { .fcard:hover { border-color: rgba(200, 16, 46, 0.45); box-shadow: 0 10px 26px -18px rgba(200, 16, 46, 0.7); } }
 
-/* home: one tile per field */
-.ftiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 36px; }
-.ftile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 176px; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
-.ftile::before { content: ""; position: absolute; right: -44px; top: -44px; width: 150px; height: 150px; border-radius: 50%; border: 16px solid transparent; background: var(--ir-grad) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.3; }
-.ftile .fnum { font: 800 0.78rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--scrub); }
-.ftile b { font: 800 1.65rem/1.02 var(--serif); font-stretch: 70%; text-transform: uppercase; max-width: 88%; }
-.ftile em { font-style: normal; font-size: 0.85rem; color: var(--muted); }
-.ftile .fpills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 6px; }
-.ftile .fpills span { font-size: 0.76rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
-.ftile.raised, .ftile:focus-visible { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); transform: translateY(-2px); border-color: transparent; outline: none; }
-.ftile.raised .fnum, .ftile.raised em, .ftile:focus-visible .fnum, .ftile:focus-visible em { color: rgba(255, 255, 255, 0.85); }
-@media (hover: hover) {
-  .ftile:hover { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); transform: translateY(-2px); border-color: transparent; }
-  .ftile:hover .fnum, .ftile:hover em { color: rgba(255, 255, 255, 0.85); }
-  .ftile:hover .fpills span { border-color: rgba(255, 255, 255, 0.4); }
-}
 
+/* ---------- narrower screens: the top bar's buttons shrink to their icons ---------- */
+@media (max-width: 1180px) {
+  .tbbtn span, .tbbtn .tbcaret, .tbsearch span, .tbsearch kbd, .tbname, .tbme .tbcaret, .tblogin span { display: none; }
+  .tbbtn { width: 40px; padding: 0; justify-content: center; }
+  .tbsearch { width: 40px; padding: 0; justify-content: center; }
+  .tblogin { width: 40px; padding: 0; justify-content: center; }
+  .tbme { padding: 0; width: 40px; justify-content: center; }
+  .gpop { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 70px); left: 12px; right: 12px; width: auto; max-width: 640px; margin: 0 auto; }
+}
 /* ---------- phones ---------- */
 @media (max-width: 860px) {
   .tbin { grid-template-columns: auto 1fr auto; height: 56px; gap: 4px; padding: 0 10px; }
   .tbbrand { justify-self: center; }
-  .tbbtn span, .tbsearch span, .tbsearch kbd, .tbbtn .tbcaret, .tbfav small { display: none; }
-  .tbbtn { padding: 0 9px; }
-  .tbsearch { width: 40px; padding: 0; justify-content: center; border: 0; background: none; }
+  .tbfav small { display: none; }
+  .tbsearch { border: 0; background: none; }
   .tbfav { width: 40px; padding: 0; justify-content: center; border: 0; }
   .tbbrand span { font-size: 1.02rem; }
   .tbbrand .logo { width: 30px; height: 30px; }
-  .tblogin { padding: 0 12px; font-size: 0.86rem; height: 36px; }
+  .tblogin { height: 36px; width: 36px; }
+  .tbl, .tbr, .tbend { gap: 2px; }
   .pop { position: fixed; left: 10px; right: 10px; top: calc(env(safe-area-inset-top, 0px) + 62px); width: auto; }
   /* Explore becomes a full-screen sheet you drill into: fields first, then that field's specialties */
   .mega { position: fixed; top: calc(56px + env(safe-area-inset-top, 0px)); bottom: 0; padding: 0; }
@@ -3343,7 +3345,8 @@ html.menu-open { overflow: hidden; }
   .fgrid { grid-template-columns: 1fr; }
   .fcard { padding: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .ftile:hover, .ftile.raised, .mitem:hover, .cxcard:hover, .tblogin:hover, .tbbrand:hover { transform: none; } }
+@media (max-width: 480px) { .tbbrand span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mitem:hover, .cxcard:hover, .tblogin:hover, .tbbrand:hover { transform: none; } }
 @media print { .topbar, .ctx, .finder { display: none !important; } }
 </style>
 </head>
@@ -3358,8 +3361,9 @@ html.menu-open { overflow: hidden; }
     </div>
     <a class="tbbrand" href="#home" aria-label="Project Infrared home"><svg class="logo" width="36" height="36" viewBox="0 0 64 64"><defs><linearGradient id="irlg-s2-tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#irlg-s2-tb)" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#irlg-s2-tb)">iR</text></svg><span>Project Infrared</span></a>
     <div class="tbr">
-      <div class="tbpop"><button type="button" class="tbfav" id="favbtn" aria-expanded="false" aria-controls="favpop" aria-label="Your favorites" hidden><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><small>0</small></button><div class="pop" id="favpop" hidden></div></div>
-      <div class="tbpop" id="tbacctwrap"><div id="tbacct" hidden></div><div class="pop" id="mepop" hidden></div></div>
+      <div class="tbpop"><button type="button" class="tbbtn" id="guidesbtn" aria-expanded="false" aria-controls="guidespop" aria-label="Guides and tools"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1.3 5.7-1.3 8 .5 2.3-1.8 5-1.8 8-.5v13c-3-1.3-5.7-1.3-8 .5-2.3-1.8-5-1.8-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/></svg><span>Guides and tools</span><svg class="tbcaret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pop gpop" id="guidespop" hidden></div></div>
+      <div class="tbend"><div class="tbpop"><button type="button" class="tbfav" id="favbtn" aria-expanded="false" aria-controls="favpop" aria-label="Your favorites" hidden><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><small>0</small></button><div class="pop" id="favpop" hidden></div></div>
+      <div class="tbpop" id="tbacctwrap"><div id="tbacct"></div><div class="pop" id="mepop" hidden></div></div></div>
     </div>
   </div>
   <div class="mega" id="mega" hidden></div>
@@ -16453,9 +16457,7 @@ function renderHome() {
   <div class="nvtop"><div class="herotitle">${LOGO(40)}<h1>Project Infrared<button type="button" class="ver" id="verpill" aria-label="Version 0.7 patch notes">beta v0.7</button></h1></div></div>
   <div class="nvhead"><div><p class="nvtag">A clear view of every Canadian specialty.</p><p class="nvlede">Training, matching, practice and how each field is changing, for every specialty and subspecialty, gathered in one place and kept up to date.</p></div><button type="button" class="nvmore" id="nvmore">Start exploring <span aria-hidden="true">↓</span></button></div>
  </section>
- <h2 class="peek">Browse by field</h2><p class="note">Five fields, each with its specialties and their subspecialties. Explore in the top bar opens the same list from any page.</p>
- ${fieldTiles()}
- <h2>Residency programs</h2><p class="note">Direct-entry residencies in the CaRMS R-1 match. Open one for a year-by-year breakdown, locations, and the specialties it leads to. A longer, redder bar means fewer seats per first-choice applicant in 2026: a harder match.</p>
+ <h2 class="peek">Residency programs</h2><p class="note">Direct-entry residencies in the CaRMS R-1 match. Open one for a year-by-year breakdown, locations, and the specialties it leads to. A longer, redder bar means fewer seats per first-choice applicant in 2026: a harder match.</p>
  <div class="grid-cards rescards">${res}</div>
  <h2>Tools</h2>
  <div class="grid-cards toolcards"><a class="gc cmpcard qzcardlink qzhome" href="#quiz"><div class="qzhomecopy">${ico("compass")}<b>Find your specialty match</b><span>${QZ_Q.length} questions. Your top five matches and why.</span><i class="btn qzhomebtn">Take the quiz</i></div><div class="qzintroart" aria-hidden="true">${[94, 88, 83].map((q, i) => `<div class="qzghost" style="--d:${i}">${qzRing(q, 46)}<span><i></i><i></i></span></div>`).join("")}</div></a><a class="gc cmpcard" href="#vs">${ico("cols")}<b>Head-to-head compare</b><span>Up to four, side by side.</span></a><a class="gc cmpcard" href="#tiers">${ico("sliders")}<b>Build your own tiers</b><span>Re-rank by what matters to you.</span></a></div>
@@ -16869,7 +16871,7 @@ document.querySelectorAll(".brandrow, .homelink, .tbbrand").forEach((a) =>
 );
 /* Touch screens have no real hover, so a tap raises a button or card and the next tap lowers it again.
    Tapping anywhere else, or moving to another page, lowers everything. */
-const RAISABLE = ".box, .feat, .gc, .rcard, details.sub, .btn, .chip, .tiername, .brandrow, .homelink, .fcard, .ftile, .mitem";
+const RAISABLE = ".box, .feat, .gc, .rcard, details.sub, .btn, .chip, .tiername, .brandrow, .homelink, .fcard, .mitem";
 document.addEventListener(
   "click",
   (e) => {
@@ -17631,10 +17633,9 @@ const schoolList = () => { try { return typeof MED_SCHOOLS !== "undefined" && ty
 const subCount = (s) => (s.subs || []).length;
 const lenTxt = (s) => (typeof s.len === "number" ? s.len + " yr residency" : s.len ? String(s.len) : "");
 
-/* ---------- the Explore menu's categories: the five fields, then guides and tools (and med schools on the hosted site) ---------- */
+/* ---------- the Explore menu's categories: the five fields (and med schools on the hosted site). Guides and tools have their own button. ---------- */
 function megaCats() {
   const cats = GROUPS.map((g) => ({ id: fieldId(g), title: g, sub: `${fieldSpecs(g).length} specialties` }));
-  cats.push({ id: "guides", title: "Guides and tools", sub: "Quiz, compare, tiers, CaRMS, tax" });
   if (schoolList().length) cats.push({ id: "schools", title: "Medical schools", sub: `${schoolList().length} schools` });
   return cats;
 }
@@ -17660,6 +17661,9 @@ function megaRight(id) {
     return `<a class="mhead" href="#account/med-school"><b>Medical schools</b><span>Your med school prep ${nico("chev")}</span></a>
       <div class="mlist">${L.map((s) => `<a class="mitem" href="#school-${s.id}"><span class="mname"><b>${gEsc(s.name)}</b></span><span class="mmeta">${gEsc(s.city)} · ${s.seats} seats</span></a>`).join("")}</div>`;
   }
+  return guidesHTML();
+}
+function guidesHTML() {
   const G = guideLinks();
   return `<div class="mhead"><b>Guides and tools</b></div>
     <div class="mcols"><div><p class="mlab">Tools</p>${G.tools.map(([h, t, d]) => `<a class="mitem" href="${h}"><span class="mname"><b>${t}</b></span><span class="mmeta">${d}</span></a>`).join("")}</div>
@@ -17673,11 +17677,11 @@ function megaDefault() {
   if (sp) return fieldId(sp.group);
   if (id.startsWith("field-") && fieldOf(id.slice(6))) return id.slice(6);
   if (id.startsWith("school-")) return "schools";
-  if ((GUIDES[id] && id !== "home") || /^(quiz|vs|tiers|cmp-)/.test(id)) return "guides";
   return fieldId(GROUPS[0]);
 }
 function openMega() {
   const m = $("#mega"), b = $("#explorebtn");
+  closeGuides();
   closeFavs();
   closeAcctMenu();
   MEGA_CUR = megaDefault();
@@ -17794,6 +17798,7 @@ function runFind() {
 }
 function openFind() {
   closeMega();
+  closeGuides();
   closeFavs();
   closeAcctMenu();
   const p = $("#finder");
@@ -17832,6 +17837,7 @@ function showFavBtn() {
 }
 function openFavs() {
   closeMega();
+  closeGuides();
   closeAcctMenu();
   const p = $("#favpop"), L = shortlist();
   p.innerHTML = `<p class="poplab">Favorites</p>${L.map((k) => { const x = slLabel(k); return x ? `<a class="popitem" href="${favHref(k)}"><span><b>${gEsc(x.name)}</b>${x.parent ? `<small>${gEsc(x.parent)}</small>` : ""}</span>${x.tier ? tierDots(x.tier, k) : ""}</a>` : ""; }).join("")}<p class="popnote">Star any specialty or subspecialty to keep it here.</p>`;
@@ -17845,22 +17851,44 @@ function closeFavs() {
   $("#favbtn").setAttribute("aria-expanded", "false");
 }
 
-/* ---------- account: Log in, or your initial with a small menu (hosted site only) ---------- */
+/* ---------- Guides and tools: a menu under its own button beside the logo ---------- */
+function openGuides() {
+  closeMega();
+  closeFavs();
+  closeAcctMenu();
+  const p = $("#guidespop");
+  p.innerHTML = guidesHTML();
+  p.hidden = false;
+  $("#guidesbtn").setAttribute("aria-expanded", "true");
+}
+function closeGuides() {
+  const p = $("#guidespop");
+  if (!p || p.hidden) return;
+  p.hidden = true;
+  $("#guidesbtn").setAttribute("aria-expanded", "false");
+}
+
+/* ---------- account: always a Log in button, or your name and initial once you're logged in ---------- */
 function topAcct() {
   const w = $("#tbacct");
   if (!w) return;
-  if (!hosted()) return (w.hidden = true);
-  w.hidden = false;
+  const lin = `<button type="button" class="tblogin" id="loginbtn" aria-label="Log in">${nico("user")}<span>Log in</span></button>`;
+  // The Claude preview has no accounts, so its Log in button opens the real site
+  if (!hosted()) {
+    w.innerHTML = lin.replace('<button type="button"', '<a href="https://projectinfrared.org/#account" target="_blank" rel="noopener"').replace("</button>", "</a>");
+    return;
+  }
   const u = Acct.user;
-  const name = u ? Acct.prefs.username || u.email || "?" : "";
+  const name = u ? Acct.prefs.username || (u.email || "?").split("@")[0] : "";
   w.innerHTML = u
-    ? `<button type="button" class="tbme" id="mebtn" aria-expanded="false" aria-controls="mepop" aria-label="Your account"><span class="tbini">${gEsc(name[0].toUpperCase())}</span></button>`
-    : `<button type="button" class="tblogin" id="loginbtn">Log in</button>`;
+    ? `<button type="button" class="tbme" id="mebtn" aria-expanded="false" aria-controls="mepop" aria-label="Your account, ${gEsc(name)}"><span class="tbini">${gEsc(name[0].toUpperCase())}</span><span class="tbname">${gEsc(name)}</span>${nico("caret", "tbcaret")}</button>`
+    : lin;
   if (u) $("#mebtn").onclick = (e) => { e.stopPropagation(); $("#mepop").hidden ? openAcctMenu() : closeAcctMenu(); };
   else $("#loginbtn").onclick = () => openAcct("login");
 }
 function openAcctMenu() {
   closeMega();
+  closeGuides();
   closeFavs();
   const p = $("#mepop"), u = Acct.user;
   const name = Acct.prefs.username || u.email.split("@")[0];
@@ -17993,13 +18021,6 @@ function renderExplore() {
   };
   draw();
 }
-/* Home: one tile per field, under the hero */
-function fieldTiles() {
-  return `<div class="ftiles">${GROUPS.map((g, i) => {
-    const L = fieldSpecs(g), id = fieldId(g);
-    return `<a class="ftile" href="#field-${id}"><span class="fnum">${String(i + 1).padStart(2, "0")}</span><b>${gEsc(g)}</b><em>${L.length} specialties · ${L.reduce((a, s) => a + subCount(s), 0)} subspecialties</em><span class="fpills">${L.slice(0, 4).map((s) => `<span>${gEsc(s.name)}</span>`).join("")}${L.length > 4 ? `<span>+${L.length - 4}</span>` : ""}</span></a>`;
-  }).join("")}<a class="ftile ftool" href="#explore"><span class="fnum">All</span><b>Every specialty</b><em>Filter by procedural, match, length and more</em><span class="fpills"><span>Sort by income</span><span>Work-life</span><span>Job market</span></span></a></div>`;
-}
 
 /* ---------- wiring ---------- */
 function navAfter() {
@@ -18022,17 +18043,20 @@ function navInit() {
   });
   $("#fres").addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".fitem")) closeFind(); });
   $("#favbtn").onclick = (e) => { e.stopPropagation(); $("#favpop").hidden ? openFavs() : closeFavs(); };
+  $("#guidesbtn").onclick = (e) => { e.stopPropagation(); $("#guidespop").hidden ? openGuides() : closeGuides(); };
   document.addEventListener("click", (e) => {
     const t = e.target;
     if (!t.closest) return;
     if (!t.closest("#mega, #explorebtn")) closeMega();
     if (!t.closest("#favpop, #favbtn")) closeFavs();
     if (!t.closest("#mepop, #mebtn")) closeAcctMenu();
+    if (!t.closest("#guidespop, #guidesbtn")) closeGuides();
   });
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
     if (e.key === "Escape") {
       if (!$("#mega").hidden) { closeMega(); $("#explorebtn").focus(); }
+      if (!$("#guidespop").hidden) { closeGuides(); $("#guidesbtn").focus(); }
       closeFind();
       closeFavs();
       closeAcctMenu();
@@ -18041,7 +18065,7 @@ function navInit() {
       openFind();
     }
   });
-  window.addEventListener("hashchange", () => { closeMega(); closeFind(); closeFavs(); closeAcctMenu(); });
+  window.addEventListener("hashchange", () => { closeMega(); closeFind(); closeFavs(); closeAcctMenu(); closeGuides(); });
 }
 // Starring or unstarring anything updates the count in the top bar
 {
