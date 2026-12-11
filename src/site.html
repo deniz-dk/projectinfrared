@@ -3111,7 +3111,7 @@ body.has-ctx main { margin: 0; }
 .topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ir-grad); opacity: 0.9; pointer-events: none; }
 .tbin { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 1400px; margin: 0 auto; height: 62px; padding: 0 clamp(12px, 3vw, 32px); }
 .tbl, .tbr { display: flex; align-items: center; gap: 8px; }
-/* On the right: the theme button, favorites, Guides and tools, then your account */
+/* On the right: the theme button, favorites, Tools, then your account */
 .tbr { justify-content: flex-end; }
 .tbend { display: flex; align-items: center; gap: 8px; }
 .nico { width: 18px; height: 18px; flex: none; }
@@ -3152,7 +3152,7 @@ body.has-ctx main { margin: 0; }
 .tbpop { position: relative; display: flex; }
 .pop { position: absolute; right: 0; top: calc(100% + 10px); z-index: 2; width: 300px; max-height: min(70vh, 520px); overflow-y: auto; padding: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.5); }
 .pop[hidden] { display: none; }
-/* the Guides menu opens under its button, toward the middle of the page */
+/* the Tools menu opens under its button, toward the middle of the page */
 .gpop { width: min(640px, calc(100vw - 24px)); max-height: min(76vh, 600px); padding: 14px 16px 16px; }
 .gpop .mhead { padding-top: 2px; }
 @media (prefers-reduced-motion: no-preference) { .pop:not([hidden]) { animation: navDrop 0.16s ease; } }
@@ -3413,6 +3413,52 @@ html.menu-open { overflow: hidden; }
 .hwctas{min-width:0}.hwgo{font-size:17px;padding:14px 20px}
 }
 @media print{.hwjoin{display:none}}
+/* Tools menu: the quiz up top, a grid of tools, then ranking chips */
+.gpop { width: min(560px, calc(100vw - 24px)); padding: 12px; }
+.tquiz { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: var(--ir-grad); color: #fff; text-decoration: none; position: relative; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(200, 16, 46, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.tquiz::before { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.26), transparent 65%); pointer-events: none; }
+.tqcopy { display: flex; flex-direction: column; gap: 3px; position: relative; min-width: 0; }
+.tqkick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ffe3e8; }
+.tqkick .nico { width: 15px; height: 15px; }
+.tquiz b { font-family: var(--serif); font-stretch: 70%; text-transform: uppercase; font-weight: 800; font-size: 1.7rem; line-height: 1; }
+.tqcopy > span:not(.tqkick) { font-size: 0.88rem; color: #ffe9ed; }
+.tqgo { margin-top: 8px; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-weight: 800; font-size: 0.88rem; background: #fff; color: #c8102e; border-radius: 999px; padding: 7px 12px 7px 14px; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35); }
+.tqgo .nico { width: 14px; height: 14px; }
+.tqart { position: relative; display: flex; align-items: flex-end; gap: 6px; flex: none; }
+.tqart .qzring { position: relative; background: conic-gradient(#fff calc(var(--p) * 1%), rgba(255, 255, 255, 0.28) 0); filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2)); }
+.tqart .qzring::before { background: #d81a42; }
+.tqart .qzring b { color: #fff; }
+.tqart .qzring small { color: #ffe3e8; }
+.tq1 { margin-bottom: -4px; opacity: 0.85; }
+.tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.ttile { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--bg); color: inherit; text-decoration: none; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.ttico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--scrub-soft); color: var(--scrub); transition: background 0.18s ease, color 0.18s ease; }
+.ttico .nico { width: 20px; height: 20px; }
+.ttile b { display: block; font-size: 0.92rem; line-height: 1.2; }
+.ttile small { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.25; margin-top: 2px; }
+.tlab { margin: 14px 4px 6px; }
+.trank { display: flex; flex-wrap: wrap; gap: 6px; }
+.tchip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px 6px 8px; border-radius: 999px; border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: 0.84rem; font-weight: 600; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+.tchip .ico, .tchip .nico { width: 16px; height: 16px; color: var(--scrub); }
+@media (hover: hover) {
+  .tquiz:hover { transform: scale(1.02); box-shadow: 0 18px 36px -14px rgba(200, 16, 46, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+  .ttile:hover { background: var(--red-fill); color: #fff; border-color: transparent; transform: scale(1.03); box-shadow: var(--red-glow-up); }
+  .ttile:hover small { color: #ffe3e8; }
+  .ttile:hover .ttico { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .tchip:hover { background: var(--red-fill); color: #fff; border-color: transparent; }
+  .tchip:hover .ico, .tchip:hover .nico { color: #fff; }
+}
+.tquiz:focus-visible, .ttile:focus-visible, .tchip:focus-visible { outline: 2px solid var(--scrub); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .tquiz { padding: 14px; }
+  .tquiz b { font-size: 1.45rem; }
+  .tq1 { display: none; }
+  .tgrid { gap: 6px; }
+  .ttile { padding: 9px; gap: 8px; }
+  .ttico { width: 30px; height: 30px; border-radius: 9px; }
+  .ttico .nico { width: 17px; height: 17px; }
+  .ttile small { display: none; }
+}
 /* Breathing room before Residency programs */
 .hw ~ h2.peek{margin-top:64px}
 @media(max-width:620px){.hw ~ h2.peek{margin-top:44px}}
@@ -3429,12 +3475,12 @@ html.menu-open { overflow: hidden; }
     </div>
     <a class="tbbrand" href="#home" aria-label="Project Infrared home"><svg class="logo" width="36" height="36" viewBox="0 0 64 64"><defs><linearGradient id="irlg-s2-tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#irlg-s2-tb)" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#irlg-s2-tb)">iR</text></svg><span>Project Infrared</span></a>
     <div class="tbr">
-      <div class="tbend"><button type="button" class="tbbtn tbicon" id="themebtn" aria-label="Colour theme: automatic. Change it" title="Theme: automatic"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><div class="tbpop"><button type="button" class="tbfav" id="favbtn" aria-expanded="false" aria-controls="favpop" aria-label="Your favorites" hidden><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><small>0</small></button><div class="pop" id="favpop" hidden></div></div><div class="tbpop"><button type="button" class="tbbtn" id="guidesbtn" aria-expanded="false" aria-controls="guidespop" aria-label="Guides and tools"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1.3 5.7-1.3 8 .5 2.3-1.8 5-1.8 8-.5v13c-3-1.3-5.7-1.3-8 .5-2.3-1.8-5-1.8-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/></svg><span>Guides and tools</span><svg class="tbcaret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pop gpop" id="guidespop" hidden></div></div><div class="tbpop" id="tbacctwrap"><div id="tbacct"></div><div class="pop" id="mepop" hidden></div></div></div>
+      <div class="tbend"><button type="button" class="tbbtn tbicon" id="themebtn" aria-label="Colour theme: automatic. Change it" title="Theme: automatic"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><div class="tbpop"><button type="button" class="tbfav" id="favbtn" aria-expanded="false" aria-controls="favpop" aria-label="Your favorites" hidden><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><small>0</small></button><div class="pop" id="favpop" hidden></div></div><div class="tbpop"><button type="button" class="tbbtn" id="guidesbtn" aria-expanded="false" aria-controls="guidespop" aria-label="Tools"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>Tools</span><svg class="tbcaret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pop gpop" id="guidespop" hidden></div></div><div class="tbpop" id="tbacctwrap"><div id="tbacct"></div><div class="pop" id="mepop" hidden></div></div></div>
     </div>
   </div>
   <div class="mega" id="mega" hidden></div>
 </header>
-<div class="finder" id="finder" role="dialog" aria-modal="true" aria-label="Search the site" hidden><div class="fbox"><div class="fin"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="fq" type="search" placeholder="Search specialties, subspecialties, guides and tools" aria-label="Search" autocomplete="off"><button type="button" class="fclose" id="fclose">Esc</button></div><div class="fres" id="fres" role="listbox"></div></div></div>
+<div class="finder" id="finder" role="dialog" aria-modal="true" aria-label="Search the site" hidden><div class="fbox"><div class="fin"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="fq" type="search" placeholder="Search specialties, subspecialties and tools" aria-label="Search" autocomplete="off"><button type="button" class="fclose" id="fclose">Esc</button></div><div class="fres" id="fres" role="listbox"></div></div></div>
 <div class="mobile-nav"><a class="homelink" href="#home" aria-label="Project Infrared home"><svg class="logo" width="36" height="36" viewBox="0 0 64 64"><defs><linearGradient id="irlg-s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#irlg-s2)" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#irlg-s2)">iR</text></svg></a><select id="msel" aria-label="Choose a specialty"></select></div>
 <div class="app">
 <aside>
@@ -7784,28 +7830,8 @@ const USO = {
     future: "Demand is stable, with growth in youth sports and concussion care."
   }
 };
-/* Guide pages (CaRMS, tax, US, big picture, calculator). */
+/* The take-home calculator (the guide pages were removed). */
 const GUIDES = {
-  home: {
-    title: "How to use Project Infrared",
-    html: "<p class=\"lede\">Pick a specialty on the left. Each one follows the same path: getting in, residency, fellowship, jobs, money, and the US option. Then the subspecialties. Numbers tagged <span class=\"tag s\">Sourced</span> come from CaRMS, CIHI or Ontario’s fee bulletins. Numbers tagged <span class=\"tag e\">Estimate</span> are reasoned from billing data, fee codes, published surveys and what physicians report publicly.</p>\n<h2>Reading the income numbers</h2>\n<ul class=\"b\"><li>CIHI figures are <b>gross clinical payments</b>, before overhead and tax. The site uses CIHI’s 2024–25 Ontario percentiles: the 40th–60th percentile is CIHI’s own definition of one full-time physician, and the 80th percentile is a busy one. Overhead runs from near zero (emergency, anesthesia) to 40% or more (ophthalmology, cosmetic practices).</li><li>CIHI counts every physician who billed OHIP, including part-time and semi-retired physicians, and it leaves out private work, facility ownership, IMEs and other non-OHIP income. That is why published averages understate what a committed full-time physician earns; each Income tab lists those add-ons separately.</li><li>Ontario’s 2026 relativity increases show where the province is directing new funding. The global increase was 5.37%. Ophthalmology got 1.34%, GI 2.62% and radiology 2.67%. Psychiatry got 7.70%, hematology 7.41% and neurology and rheumatology 7.21%.</li></ul>\n<h2>Guides</h2>\n<div class=\"grid-cards\"><button class=\"gc\" data-go=\"carms\"><b>CaRMS and matching</b><span>Competition, backup plans and unmatched applicants</span></button><button class=\"gc\" data-go=\"tax\"><b>Tax and incorporation</b><span>Corporations, dividends, IPPs, CMPA</span></button><button class=\"gc\" data-go=\"usa\"><b>The US option</b><span>The 2025 accreditation change, visas, USMLE</span></button><button class=\"gc\" data-go=\"future\"><b>The big picture, 2036–41</b><span>Forces that will reshape every field</span></button><button class=\"gc\" data-go=\"calc\"><b>Take-home calculator</b><span>Gross to net, roughly</span></button></div>"
-  },
-  carms: {
-    title: "CaRMS and matching",
-    html: "<p class=\"lede\">The 2026 match: 2,988 CMGs matched. 87 current-year CMGs ended up unmatched after both rounds (2.9%), up from 1.6% in 2025.</p><ul class=\"b\"><li>The tightest specialties by seats per first-choice applicant: dermatology 0.41, plastics 0.48, ophthalmology 0.49, FM-EM 0.50, cardiac surgery and ENT 0.52, urology and neurosurgery 0.58.</li><li>The applicants who go unmatched are mostly those applying only to competitive disciplines. 20–25% of first-round unmatched applicants were focused on the three most competitive specialties.</li><li>About 60% of matched CMGs got their first-choice program.</li><li>Parallel planning (ranking a backup specialty) raises your odds, but programs notice half-hearted backups.</li></ul>"
-  },
-  tax: {
-    title: "Tax and incorporation (Ontario)",
-    html: "<ul class=\"b\"><li>Most physicians incorporate a professional corporation. The first $500k of active business income is taxed at about 12.2% combined (Ontario small business rate), and income above that at about 26.5%.</li><li>Leaving money in the corporation defers personal tax. The top combined personal marginal rate in Ontario is about 53.5%.</li><li>Passive investment income over $50k inside the corporation reduces your small business limit, and it’s gone at $150k.</li><li>Income splitting with family through dividends is restricted by the TOSI rules, except when the family member is 65 or older or works in the business at least 20 hours a week.</li><li>An individual pension plan (IPP) can shelter more than an RRSP for older physicians.</li><li>Ontario reimburses most CMPA malpractice fees. HST doesn’t apply to insured services, but medicolegal reports and IMEs are taxable once you’re over the $30k small-supplier threshold.</li><li>These are approximate 2026 figures. Get an accountant who specializes in physicians.</li></ul>"
-  },
-  usa: {
-    title: "The US option for Canadians",
-    html: "<div class=\"callout\"><b>The key change:</b> Since July 1, 2025, the LCME no longer accredits Canadian medical schools. Graduates on or after that date are international medical graduates for US residency. They need ECFMG certification (USMLE Step 1 and Step 2 CK).</div><ul class=\"b\"><li><b>J-1 visa:</b> Sponsored by ECFMG and requires a Statement of Need from Health Canada. It carries a two-year home-residency requirement after training. Canadian citizens can sometimes enter in H-1B status without a waiver because they’re visa-exempt.</li><li><b>H-1B:</b> Requires USMLE Step 3. Many programs won’t sponsor it for residency.</li><li><b>TN status:</b> Doesn’t cover clinical practice.</li><li>The most common route: Canadian residency, then a US fellowship on a J-1, then a US job or a return home.</li><li>US pay is usually higher but often salaried and employed. It isn’t directly comparable to Canadian gross billing.</li></ul>"
-  },
-  future: {
-    title: "The big picture for 2036–2041",
-    html: "<p class=\"lede\">You’ll start practice around 2036–2041. These are the forces most likely to reshape practice, pay and jobs by then. <span class=\"tag f\">Forecast</span></p><ul class=\"b\">\n<li><b>More doctors coming.</b> Ontario is adding 340 medical school seats and 551 residency positions by 2028–29, with two new schools (TMU opened in 2025; York opens in 2028). Ontario expects 1,739 residency positions by 2033. Most of the growth is family medicine (a 67% increase in family medicine graduates), so specialist competition rises more modestly.</li>\n<li><b>An aging population.</b> About a quarter of Ontarians will be 65 or older by 2041. That favours geriatrics, palliative care, ophthalmology, orthopedics, urology, cardiology, neurology, nephrology and psychiatry of late life.</li>\n<li><b>Ontario is narrowing gaps between fields.</b> The 2026 fee increases gave ophthalmology 1.34%, GI 2.62%, radiology 2.67% and anesthesia 3.08%, but psychiatry 7.70%, hematology 7.41%, and neurology and rheumatology 7.21%. If that pattern continues for a decade, the gap between procedural and cognitive income narrows meaningfully.</li>\n<li><b>AI raises productivity, and governments may cut fees in response.</b> Evidence suggests AI shifts radiology tasks rather than eliminating radiologists, because imaging volume keeps growing. The US offers one comparison: after adjusting for inflation, Medicare’s payment for physician services fell about 33% from 2001 to 2025, according to the <a href=\"https://www.ama-assn.org/practice-management/medicare-medicaid/medicare-physician-pay-has-plummeted-2001-find-out-why\" target=\"_blank\" rel=\"noopener\">AMA</a>. Fields with repetitive reads or visits (radiology, pathology, dermatology triage, echo, EEG) face the most fee risk.</li>\n<li><b>More care by non-physicians.</b> Physician assistants became CPSO-regulated in April 2025, and nurse practitioner roles keep growing. Expect them to take routine follow-up, triage and fast-track work.</li>\n<li><b>Private delivery of public care.</b> Ontario is moving cataracts, hips and knees, MRI, CT and endoscopy into community clinics. Surgeons and proceduralists gain capacity, but fees and facility ownership become political.</li>\n<li><b>New therapies shift work between fields.</b> Transcatheter valves (cardiology over cardiac surgery), GLP-1 obesity drugs (endocrinology up, bariatric surgery down), theranostics (nuclear medicine up), neuromodulation (functional neurosurgery and psychiatry up), CAR-T (hematology and rheumatology up).</li>\n<li><b>The US route has changed.</b> Graduates after July 2025 are international graduates for US residency, so the US is mainly a fellowship-then-job route now.</li></ul>\n<p class=\"note\">These are forecasts, not guarantees. Politics, fee negotiations and technology can change course in ten years.</p>"
-  },
   calc: {
     title: "Take-home calculator",
     html: "<p class=\"lede\">A rough model. Gross, minus overhead, then corporate tax on what you keep in the corporation and personal tax on what you take out as salary. Uses approximate 2026 Ontario combined rates.</p><div class=\"calc\"><div><label for=\"g\">Gross billings ($)</label><input id=\"g\" type=\"number\" value=\"600000\"></div><div><label for=\"o\">Overhead (%)</label><input id=\"o\" type=\"number\" value=\"20\"></div><div><label for=\"d\">Salary you take out ($)</label><input id=\"d\" type=\"number\" value=\"250000\"></div></div><div class=\"tw\"><table id=\"calcout\"></table></div><p class=\"note\">Approximate. Ignores CPP, dividends, deductions and credits.</p>"
@@ -14774,7 +14800,7 @@ function renderSub(sp, i) {
     : "";
   const money = `${ONTARIO_NOTE}<h3>What ${x.name} pays in Ontario</h3>${incomeTop(topCards, plot, `${SB ? SB.why + " " : ""}${subIncomeNote(sp, x, SB, P)}${distNote}${SB && SB.sun ? " The curve’s height is the share of physicians in each $50k income band; hover or drag across the chart to read any income level." : ""}`)}
   <h3>Streams of income breakdown</h3>${streamsTable(SM, "Busy year")}${billTable(sp, SM, "OHIP billing code breakdown")}${subHours(sp, x, d, SM)}
-  <p class="note">For incorporation, dividends and the take-home calculator, see <a href="#tax">Tax and incorporation</a> and <a href="#calc">the calculator</a>.</p>`;
+  <p class="note">To estimate take-home pay after overhead and tax, try <a href="#calc">the take-home calculator</a>.</p>`;
   const us = `${subUsBreakdown(sp, x, i)}${x.us ? `<h2 class="ussec">More on the US route</h2><p>${x.us}</p>` : ""}<p><a href="#${sp.id}">See the full US Option tab for ${sp.name}, including visas and the step-by-step process →</a></p>`;
   const steps = ["Overview", "Training", "Jobs", "Income", "US Option"];
   const panels = [overview, training, jobs, money, us];
@@ -15369,7 +15395,7 @@ function moneyTab(sp) {
  <h3>Streams of income breakdown</h3>${streamsTable(M, "Busy year")}
  <p class="note">${I.src === "cihi" ? `The public total is the 80th percentile of Ontario billings. ` : I.src === "pub" ? `The public total is the 80th percentile of the published distribution. ` : I.src === "est" ? `The public total is the busy end of the estimated range. ` : ""}${sp.cihiNat && I.src === "cihi" ? `National per-FTE average (CIHI 2023–24): ${fmt(sp.cihiNat)} <span class="tag s">Sourced</span>. ` : ""}Typical overhead: ${sp.ovh[0]}–${sp.ovh[1]}% <span class="tag e">Estimate</span>.</p>
  ${billTable(sp, M, "OHIP billing code breakdown")}${shiftCalc(sp)}${hoursTable(sp, M)}${srcList([I.src === "cihi" ? "cihi2425" : null, "rel"].filter(Boolean).concat(SPEC_SRC[sp.id] || []))}${locumSection(sp)}${privateSection(sp)}
- <p class="note">For incorporation, dividends and the take-home calculator, see <a href="#tax">Tax and incorporation</a> and <a href="#calc">the calculator</a>.</p>`;
+ <p class="note">To estimate take-home pay after overhead and tax, try <a href="#calc">the take-home calculator</a>.</p>`;
 }
 function metrics(s) {
   const I = income(s),
@@ -16531,7 +16557,7 @@ function renderHome() {
  <h2>Compare every specialty</h2><p class="note">Every specialty ranked on one measure.</p>
  <div class="grid-cards cmpgrid">${cards}</div>
  <div class="legend">Figures are sourced unless marked <span class="tag e">Estimate</span> or <span class="tag f">Forecast</span>.</div>
- <footer class="mini"><b>Guides:</b> <a href="#carms">CaRMS and matching</a> · <a href="#tax">Tax and incorporation</a> · <a href="#usa">The US option</a> · <a href="#future">The big picture</a> · <a href="#calc">Take-home calculator</a></footer>`;
+ <footer class="mini"><b>Tools:</b> <a href="#quiz">Specialty match quiz</a> · <a href="#vs">Head-to-head compare</a> · <a href="#tiers">Build your own tiers</a> · <a href="#calc">Take-home calculator</a></footer>`;
   document.querySelectorAll("[data-res]").forEach((b) => (b.onclick = () => go("res-" + b.dataset.res)));
   document.getElementById("fmemcard").onclick = () => go("sub-fm-" + window.FMEM_IDX);
   wireVer();
@@ -16802,11 +16828,11 @@ function wireVer() {
 }
 
 /* ============================================================
-   GUIDES AND TAKE-HOME CALCULATOR
+   TAKE-HOME CALCULATOR
    ============================================================ */
 function renderGuide(k) {
   const g = GUIDES[k];
-  $("#main").innerHTML = `<p class="crumb"><a href="#home">Home</a> / Guides</p><h1>${g.title}</h1>${g.html}`;
+  $("#main").innerHTML = `<p class="crumb"><a href="#home">Home</a> / Tools</p><h1>${g.title}</h1>${g.html}`;
   document.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => go(b.dataset.go)));
   if (k === "calc") {
     ["g", "o", "d"].forEach((i) => ($("#" + i).oninput = calc));
@@ -17716,7 +17742,7 @@ function renderTiers() {
    GETTING AROUND (v0.8)
    There is no always-on specialty list. Four things move you through the site:
    1. the top bar: Explore opens a two-pane menu (fields on the left, that field's specialties on the right),
-      Search opens a finder over every specialty, subspecialty, residency, guide and tool,
+      Search opens a finder over every specialty, subspecialty, residency and tool,
       the star opens your favorites, and the account button opens your profile;
    2. field pages (#field-<id>) that show each specialty in the field with its subspecialties, and
       #explore, every specialty with the old sidebar's filters and sorting;
@@ -17737,6 +17763,11 @@ const fieldOf = (id) => GROUPS.find((g) => fieldId(g) === id);
 const fieldSpecs = (g) => S.filter((s) => s.group === g).sort(byName);
 const gEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const NICO = {
+  compass: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+  vs: '<rect x="3.5" y="5" width="7" height="14" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="5" width="7" height="14" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6 9.5h2M16 9.5h2M6 13h2M16 13h2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+  tiers: '<path d="M4 6h16M4 12h11M4 18h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  calc: '<rect x="5" y="3.5" width="14" height="17" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 7.5h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="5" cy="6" r="1.3" fill="currentColor"/><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="5" cy="18" r="1.3" fill="currentColor"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/>',
   caret: '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
@@ -17771,20 +17802,18 @@ const schoolList = () => { try { return typeof MED_SCHOOLS !== "undefined" && ty
 const subCount = (s) => (s.subs || []).length;
 const lenTxt = (s) => (typeof s.len === "number" ? s.len + " yr residency" : s.len ? String(s.len) : "");
 
-/* ---------- the Explore menu's categories: the five fields (and med schools on the hosted site). Guides and tools have their own button. ---------- */
+/* ---------- the Explore menu's categories: the five fields (and med schools on the hosted site). Tools have their own button. ---------- */
 function megaCats() {
   const cats = GROUPS.map((g) => ({ id: fieldId(g), title: g, sub: `${fieldSpecs(g).length} specialties` }));
   if (schoolList().length) cats.push({ id: "schools", title: "Medical schools", sub: `${schoolList().length} schools` });
   return cats;
 }
 function guideLinks() {
-  const g = (k) => (GUIDES[k] ? [`#${k}`, GUIDES[k].title] : null);
   return {
-    tools: [["#quiz", "Specialty match quiz", "Your top five specialties and why"], ["#vs", "Head-to-head compare", "Up to four specialties side by side"], ["#tiers", "Build your own tiers", "Re-weigh what matters to you"], ["#explore", "Every specialty", "Filter and sort the full list"]],
-    guides: ["carms", "tax", "usa", "future", "calc"].map(g).filter(Boolean),
+    tools: [["#vs", "Head-to-head compare", "Up to four specialties side by side", "vs"], ["#tiers", "Build your own tiers", "Re-weigh what matters to you", "tiers"], ["#calc", "Take-home calculator", "Pay after overhead and tax", "calc"], ["#explore", "Every specialty", "Filter and sort the full list", "list"]],
     ranks: Object.keys(CMP)
       .sort((a, b) => CMP_HOME_ORDER.indexOf(a) - CMP_HOME_ORDER.indexOf(b))
-      .map((k) => [`#cmp-${k}`, CMP_SHORT[k] ? CMP_SHORT[k][0] : CMP[k].title]),
+      .map((k) => [`#cmp-${k}`, CMP_SHORT[k] ? CMP_SHORT[k][0] : CMP[k].title, CMP[k].icon]),
   };
 }
 function megaRight(id) {
@@ -17803,10 +17832,11 @@ function megaRight(id) {
 }
 function guidesHTML() {
   const G = guideLinks();
-  return `<div class="mhead"><b>Guides and tools</b></div>
-    <div class="mcols"><div><p class="mlab">Tools</p>${G.tools.map(([h, t, d]) => `<a class="mitem" href="${h}"><span class="mname"><b>${t}</b></span><span class="mmeta">${d}</span></a>`).join("")}</div>
-    <div><p class="mlab">Guides</p>${G.guides.map(([h, t]) => `<a class="mline" href="${h}">${nico("book")}<span>${gEsc(t)}</span></a>`).join("")}
-    <p class="mlab">Rank every specialty by</p>${G.ranks.map(([h, t]) => `<a class="mline" href="${h}">${nico("bars")}<span>${gEsc(t)}</span></a>`).join("")}</div></div>`;
+  const ring = typeof qzRing === "function" ? [94, 88].map((q, i) => `<span class="tqring tq${i}">${qzRing(q, i ? 40 : 52)}</span>`).join("") : "";
+  return `<a class="tquiz" href="#quiz"><span class="tqcopy"><span class="tqkick">${nico("compass")}Start here</span><b>Specialty match quiz</b><span>${typeof QZ_Q !== "undefined" ? QZ_Q.length + " questions. " : ""}Your top five specialties and why.</span><i class="tqgo">Take the quiz ${nico("chev")}</i></span><span class="tqart" aria-hidden="true">${ring}</span></a>
+    <div class="tgrid">${G.tools.map(([h, t, d, k]) => `<a class="ttile" href="${h}"><span class="ttico">${nico(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>
+    <p class="mlab tlab">Rank every specialty by</p>
+    <div class="trank">${G.ranks.map(([h, t, k]) => `<a class="tchip" href="${h}">${ICON[k] ? ico(k) : nico("bars")}<span>${gEsc(t)}</span></a>`).join("")}</div>`;
 }
 let MEGA_CUR = null;
 function megaDefault() {
@@ -17909,8 +17939,7 @@ function findIndex() {
     (s.subs || []).forEach((x, i) => out.push({ k: "Subspecialty", t: x.name, ctx: s.name, h: subHref(s.id, i) }));
   });
   const G = guideLinks();
-  G.tools.forEach(([h, t, d]) => out.push({ k: "Tool", t, ctx: d, h }));
-  G.guides.forEach(([h, t]) => out.push({ k: "Guide", t, ctx: "Guide", h }));
+  [["#quiz", "Specialty match quiz", "Your top five specialties and why"], ...G.tools].forEach(([h, t, d]) => out.push({ k: "Tool", t, ctx: d, h }));
   G.ranks.forEach(([h, t]) => out.push({ k: "Ranking", t, ctx: "Every specialty ranked", h }));
   schoolList().forEach((s) => out.push({ k: "School", t: s.name, ctx: s.city, h: "#school-" + s.id }));
   return out;
@@ -17989,7 +18018,7 @@ function closeFavs() {
   $("#favbtn").setAttribute("aria-expanded", "false");
 }
 
-/* ---------- Guides and tools: a menu under its own button beside the logo ---------- */
+/* ---------- Tools: a menu under its own button beside the logo ---------- */
 function openGuides() {
   closeMega();
   closeFavs();
