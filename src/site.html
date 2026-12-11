@@ -3155,11 +3155,15 @@ body.has-ctx main { margin: 0; }
 .tbfav.empty svg path { fill: none; }
 .tbfav.empty small { display: none; }
 .popempty { margin: 6px 8px 0; font-weight: 700; }
-.tbme { max-width: 220px; gap: 9px; border: 0; background: none; padding: 0 10px 0 3px; }
+.tbme { max-width: 220px; gap: 9px; border: 1px solid rgba(255, 255, 255, 0.22); background: none; padding: 0 10px 0 4px; }
 .tbname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tbme .tbcaret { width: 14px; height: 14px; opacity: 0.8; }
-.tbme[aria-expanded="true"] { background: rgba(255, 255, 255, 0.08); }
-.tbini { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red-fill); color: #fff; font: 800 0.98rem var(--sans); box-shadow: 0 0 0 2px #0d0d0f, 0 0 0 3.5px rgba(255, 92, 142, 0.7); }
+.tbme[aria-expanded="true"] { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); }
+.tbme[aria-expanded="true"] .tbcaret { transform: rotate(180deg); }
+.tbme .tbcaret { transition: transform 0.2s ease; }
+.tbini { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: var(--red-fill); color: #fff; font: 800 0.95rem var(--sans); transition: background 0.18s ease, transform 0.18s ease; }
+/* your initial turns into a light tile when the button behind it goes red */
+.tbme[aria-expanded="true"] .tbini, .tbme:focus-visible .tbini { background: rgba(255, 255, 255, 0.2); }
 #tbacct { display: flex; }
 .tbbtn:focus-visible, .tbsearch:focus-visible, .tbfav:focus-visible, .tbme:focus-visible, .tblogin:focus-visible { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); outline: none; }
 @media (hover: hover) {
@@ -3168,10 +3172,17 @@ body.has-ctx main { margin: 0; }
   .tblogin:hover { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); }
   .tbsignup:hover { transform: scale(1.04); box-shadow: var(--red-glow-up); }
   .tbbrand:hover { transform: scale(1.04); filter: drop-shadow(0 0 10px rgba(236, 47, 108, 0.45)); }
-  .tbme:hover .tbini { transform: scale(1.07); }
-  .tbme:hover { background: rgba(255, 255, 255, 0.08); }
+  .tbme:hover { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); }
+  .tbme:hover .tbini { background: rgba(255, 255, 255, 0.2); }
+  /* every button in the bar lifts a little under the pointer */
+  .tbbtn:hover, .tbfav:hover, .tblogin:hover, .tbme:hover { transform: translateY(-1px); }
 }
-.tbini { transition: transform 0.18s ease; }
+/* and every button sinks a little when pressed, on a phone too */
+.tbbtn, .tbsearch, .tbfav, .tblogin, .tbme, .tbsignup { -webkit-tap-highlight-color: transparent; }
+.tbbtn:active, .tbfav:active, .tblogin:active, .tbme:active { transform: scale(0.93); background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); transition-duration: 0.06s; }
+.tbme:active .tbini { background: rgba(255, 255, 255, 0.2); }
+.tbsearch:active { transform: scale(0.97); border-color: rgba(255, 92, 142, 0.85); background: rgba(255, 92, 142, 0.14); color: #fff; transition-duration: 0.06s; }
+.tbsignup:active { transform: scale(0.95); transition-duration: 0.06s; }
 
 /* small menus under the star and your initial */
 .tbpop { position: relative; display: flex; }
@@ -3446,8 +3457,8 @@ html.menu-open { overflow: hidden; }
   .tbr { margin-left: 0; }
   .tbsearch { flex: 1 1 auto; width: auto; min-width: 38px; justify-content: flex-start; gap: 8px; padding: 0 12px; background: rgba(255, 255, 255, 0.04); }
   .tbsearch span { display: inline; min-width: 0; font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .tbme { width: 38px; height: 38px; }
-  .tbini { width: 32px; height: 32px; font-size: 0.92rem; }
+  .tbme { width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 10px; }
+  .tbini { width: 26px; height: 26px; border-radius: 7px; font-size: 0.86rem; }
   /* Explore on a phone: every specialty, grouped by field, in one scrolling sheet */
   .megain { display: block; }
   .mcats, .mright, .mega.drill .mcats, .mega.drill .mright { display: none; }
@@ -3455,7 +3466,7 @@ html.menu-open { overflow: hidden; }
 }
 @media (max-width: 480px) { .tbbrand span { display: none; } }
 @media (max-width: 370px) { .tbsignup { display: none; } }
-@media (prefers-reduced-motion: reduce) { .mitem:hover, .cxcard:hover, .tblogin:hover, .tbbrand:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mitem:hover, .cxcard:hover, .tblogin:hover, .tbbrand:hover, .tbbtn:hover, .tbfav:hover, .tbme:hover, .tbbtn:active, .tbfav:active, .tblogin:active, .tbme:active, .tbsearch:active, .tbsignup:active { transform: none; } }
 @media print { .topbar, .ctx, .finder { display: none !important; } }
 /* Home: why Infrared, the numbers, free account */
 .hw{margin:34px 0 8px}
