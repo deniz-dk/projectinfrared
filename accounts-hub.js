@@ -142,6 +142,7 @@ function renderAccount() {
     <div class="hubactions">
       <button type="button" class="hubact" data-hub="password"><b>Change password</b><span>Pick a new password for this account.</span></button>
       <button type="button" class="hubact" data-hub="email"><b>Change email</b><span>We’ll send a link to confirm the new address.</span></button>
+      ${typeof MFA === "object" ? `<button type="button" class="hubact" data-hub="mfa"><b>Two-step sign-in${MFA.on ? ": on" : ""}</b><span>${MFA.on ? "You type a code from your authenticator app when you log in." : "Add a code from an authenticator app to your password."}</span></button>` : ""}
       <button type="button" class="hubact" data-hub-do="global"><b>Log out everywhere</b><span>Signs you out on every device, including this one.</span></button>
       <button type="button" class="hubact" data-hub-do="export"><b>Download your data</b><span>Everything saved to your account, as a file.</span></button>
       <button type="button" class="hubact danger" data-hub="delete"><b>Delete account</b><span>Permanently removes your account and saved data.</span></button>
