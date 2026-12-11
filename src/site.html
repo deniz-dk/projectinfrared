@@ -16455,7 +16455,7 @@ function renderHome() {
   $("#main").innerHTML = `<section class="nv" id="nv" aria-label="Project Infrared">
   <div class="nvfacts">${nvCharts().map((f) => `<div class="nvfact nv-${f.size}">${f.svg}<span class="nvl">${f.label}</span><span class="nvs">${NV_SHORT[f.label] || f.label}</span></div>`).join("")}</div>
   <div class="nvmask" aria-hidden="true"></div><div class="nvdot" aria-hidden="true"></div>
-  <div class="nvtop"><div class="herotitle">${LOGO(40)}<h1>Project Infrared<button type="button" class="ver" id="verpill" aria-label="Version 0.7 patch notes">beta v0.7</button></h1></div></div>
+  <div class="nvtop"><div class="herotitle">${LOGO(40)}<h1>Project Infrared<button type="button" class="ver" id="verpill" aria-label="Version 1.0 patch notes">alpha v1.0</button></h1></div></div>
   <div class="nvhead"><div><p class="nvtag">A clear view of every Canadian specialty.</p><p class="nvlede">Training, matching, practice and how each field is changing, for every specialty and subspecialty, gathered in one place and kept up to date.</p></div><button type="button" class="nvmore" id="nvmore">Start exploring <span aria-hidden="true">↓</span></button></div>
  </section>
  <h2 class="peek">Residency programs</h2><p class="note">Direct-entry residencies in the CaRMS R-1 match. Open one for a year-by-year breakdown, locations, and the specialties it leads to. A longer, redder bar means fewer seats per first-choice applicant in 2026: a harder match.</p>
@@ -16661,14 +16661,13 @@ function initNightVision() {
       scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
     };
 }
-const PATCH_NEW = ["Complete UI overhaul with new elements across the site", "Profiles: your quiz results, personal rankings and favorites in one place", "News on every specialty page, plus a weekly newsletter for members", "Residency prep: your CaRMS timeline, checklist, programs and rank list"];
-const PATCH_NEXT = ["Matched-resident research data"];
+const PATCH_NEW = ["A new way to get around: Explore by field, search every page, and a light and dark switch", "Matched-resident research data: papers and stats for matched residents on program pages", "Complete UI overhaul with new elements across the site", "Profiles: your quiz results, personal rankings and favorites in one place", "News on every specialty page, plus a weekly newsletter for members", "Residency prep: your CaRMS timeline, checklist, programs and rank list"];
 function wireVer() {
   const el = document.getElementById("verpill");
   if (!el) return;
   const li = (a) => a.map((t) => `<li>${t}</li>`).join("");
   el.dataset.tipw = "320";
-  el.dataset.tiphtml = `<span class="tiptitle">Patch notes · v0.7</span><span class="pnh"><i class="pulse live" aria-hidden="true"></i>New</span><ul class="pn">${li(PATCH_NEW)}</ul><span class="pnh"><i class="pulse next" aria-hidden="true"></i>Coming</span><ul class="pn">${li(PATCH_NEXT)}</ul><span class="pnfoot">The site is still being updated.</span>`;
+  el.dataset.tiphtml = `<span class="tiptitle">Patch notes · v1.0</span><span class="pnh"><i class="pulse live" aria-hidden="true"></i>Live</span><ul class="pn">${li(PATCH_NEW)}</ul><span class="pnfoot">The site is still being updated.</span>`;
   el.classList.add("hastip");
   el.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) showTip(el); });
   el.addEventListener("mouseleave", () => { if (!el.classList.contains("open")) hideTip(); });
