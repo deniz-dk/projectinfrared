@@ -3413,52 +3413,58 @@ html.menu-open { overflow: hidden; }
 .hwctas{min-width:0}.hwgo{font-size:17px;padding:14px 20px}
 }
 @media print{.hwjoin{display:none}}
-/* Tools menu: the quiz up top, a grid of tools, then ranking chips */
-.gpop { width: min(560px, calc(100vw - 24px)); padding: 12px; }
-.tquiz { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: var(--ir-grad); color: #fff; text-decoration: none; position: relative; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(200, 16, 46, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.tquiz::before { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.26), transparent 65%); pointer-events: none; }
-.tqcopy { display: flex; flex-direction: column; gap: 3px; position: relative; min-width: 0; }
-.tqkick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ffe3e8; }
-.tqkick .nico { width: 15px; height: 15px; }
-.tquiz b { font-family: var(--serif); font-stretch: 70%; text-transform: uppercase; font-weight: 800; font-size: 1.7rem; line-height: 1; }
-.tqcopy > span:not(.tqkick) { font-size: 0.88rem; color: #ffe9ed; }
-.tqgo { margin-top: 8px; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-weight: 800; font-size: 0.88rem; background: #fff; color: #c8102e; border-radius: 999px; padding: 7px 12px 7px 14px; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35); }
-.tqgo .nico { width: 14px; height: 14px; }
-.tqart { position: relative; display: flex; align-items: flex-end; gap: 6px; flex: none; }
-.tqart .qzring { position: relative; background: conic-gradient(#fff calc(var(--p) * 1%), rgba(255, 255, 255, 0.28) 0); filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2)); }
-.tqart .qzring::before { background: #d81a42; }
-.tqart .qzring b { color: #fff; }
-.tqart .qzring small { color: #ffe3e8; }
-.tq1 { margin-bottom: -4px; opacity: 0.85; }
-.tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.ttile { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--bg); color: inherit; text-decoration: none; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
-.ttico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--scrub-soft); color: var(--scrub); transition: background 0.18s ease, color 0.18s ease; }
-.ttico .nico { width: 20px; height: 20px; }
-.ttile b { display: block; font-size: 0.92rem; line-height: 1.2; }
-.ttile small { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.25; margin-top: 2px; }
-.tlab { margin: 14px 4px 6px; }
-.trank { display: flex; flex-wrap: wrap; gap: 6px; }
-.tchip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px 6px 8px; border-radius: 999px; border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: 0.84rem; font-weight: 600; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
-.tchip .ico, .tchip .nico { width: 16px; height: 16px; color: var(--scrub); }
-@media (hover: hover) {
-  .tquiz:hover { transform: scale(1.02); box-shadow: 0 18px 36px -14px rgba(200, 16, 46, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
-  .ttile:hover { background: var(--red-fill); color: #fff; border-color: transparent; transform: scale(1.03); box-shadow: var(--red-glow-up); }
-  .ttile:hover small { color: #ffe3e8; }
-  .ttile:hover .ttico { background: rgba(255, 255, 255, 0.2); color: #fff; }
-  .tchip:hover { background: var(--red-fill); color: #fff; border-color: transparent; }
-  .tchip:hover .ico, .tchip:hover .nico { color: #fff; }
+/* Tools menu: quiz card + three tools side by side, then a grid of rankings */
+.gpop{width:min(620px,calc(100vw - 24px));padding:14px}
+.tgx{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:10px}
+.tquiz{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 18px 16px;border-radius:16px;background:var(--ir-grad);color:#fff;text-decoration:none;box-shadow:0 16px 32px -18px rgba(200,16,46,.9),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tquiz::before{content:"";position:absolute;z-index:-1;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 66%);pointer-events:none}
+.tqkick{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px 4px 7px}
+.tqkick .nico{width:14px;height:14px}
+.tqt{display:block;margin-top:4px;font:800 2.1rem/.92 var(--serif);font-stretch:70%;text-transform:uppercase;letter-spacing:.005em;max-width:8.5ch}
+.tqd{display:block;font-size:.86rem;line-height:1.35;color:rgba(255,255,255,.9);max-width:25ch}
+.tqgo{margin-top:auto;display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:.86rem;background:#fff;color:#c8102e;border-radius:999px;padding:8px 12px 8px 14px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.tqgo .nico{width:14px;height:14px}
+.tqmock{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 7px;border-radius:12px;background:#fff;box-shadow:0 12px 24px -10px rgba(0,0,0,.45);transform:rotate(-7deg);--surface:#fff;--scrub:#c8102e;--ink:#141416;--muted:#5e6168;transition:transform .25s ease}
+.tqml{display:grid;gap:5px}
+.tqml i{display:block;width:30px;height:5px;border-radius:3px;background:#f3cbd3}
+.tqml i:first-child{width:42px;background:#c8102e}
+.tqml i:last-child{width:22px}
+.ttools{display:grid;grid-auto-rows:1fr;gap:8px}
+.ttile{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease,border-color .18s ease}
+.ttico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ir-grad);color:#fff;box-shadow:var(--red-glow);transition:background .18s ease}
+.ttico .nico{width:21px;height:21px}
+.ttx{display:block;min-width:0}
+.ttx strong{display:block;font-size:.93rem;font-weight:700;line-height:1.2}
+.ttx small{display:block;margin-top:2px;font-size:.78rem;line-height:1.3;color:var(--muted)}
+.tlab{max-width:none;display:flex;align-items:center;gap:10px;margin:16px 2px 8px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tlab::after{content:"";flex:1;height:1px;background:var(--line)}
+.trank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.trk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;padding:10px 6px;border-radius:12px;border:1px solid transparent;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);text-decoration:none;text-align:center;font-size:.79rem;font-weight:650;line-height:1.2;transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.trk .ico,.trk .nico{flex:none;width:24px;height:24px;color:var(--scrub)}
+@media (hover:hover){
+.tquiz:hover{transform:scale(1.015);box-shadow:0 20px 38px -16px rgba(200,16,46,.95),inset 0 1px 0 rgba(255,255,255,.25)}
+.tquiz:hover .tqmock{transform:rotate(-2deg) translateY(-3px)}
+.ttile:hover,.trk:hover{background:var(--red-fill);color:#fff;border-color:transparent;transform:scale(1.03);box-shadow:var(--red-glow-up)}
+.ttile:hover small{color:rgba(255,255,255,.85)}
+.ttile:hover .ttico{background:rgba(255,255,255,.22);box-shadow:none}
+.trk:hover .ico{stroke:#fff}.trk:hover .nico{color:#fff}
 }
-.tquiz:focus-visible, .ttile:focus-visible, .tchip:focus-visible { outline: 2px solid var(--scrub); outline-offset: 2px; }
-@media (max-width: 480px) {
-  .tquiz { padding: 14px; }
-  .tquiz b { font-size: 1.45rem; }
-  .tq1 { display: none; }
-  .tgrid { gap: 6px; }
-  .ttile { padding: 9px; gap: 8px; }
-  .ttico { width: 30px; height: 30px; border-radius: 9px; }
-  .ttico .nico { width: 17px; height: 17px; }
-  .ttile small { display: none; }
+.tquiz:focus-visible,.ttile:focus-visible,.trk:focus-visible{outline:2px solid var(--scrub);outline-offset:2px}
+@media (max-width:600px){
+.gpop{padding:12px;max-height:calc(100dvh - 76px)}
+.tgx{grid-template-columns:1fr;gap:8px}
+.tquiz{padding:16px}
+.tqt{font-size:1.75rem;max-width:none}
+.tqd{max-width:62%}
+.ttools{grid-auto-rows:auto;gap:6px}
+.ttile{padding:9px 10px;gap:10px}
+.ttico{width:36px;height:36px;border-radius:10px}
+.ttico .nico{width:19px;height:19px}
+.tlab{margin:14px 2px 7px}
+.trk{min-height:66px;padding:8px 4px;gap:6px;font-size:.72rem}
+.trk .ico,.trk .nico{width:21px;height:21px}
 }
+@media (prefers-reduced-motion:reduce){.tquiz:hover,.ttile:hover,.trk:hover{transform:none}.tquiz:hover .tqmock{transform:rotate(-7deg)}}
 /* Breathing room before Residency programs */
 .hw ~ h2.peek{margin-top:64px}
 @media(max-width:620px){.hw ~ h2.peek{margin-top:44px}}
@@ -17832,11 +17838,13 @@ function megaRight(id) {
 }
 function guidesHTML() {
   const G = guideLinks();
-  const ring = typeof qzRing === "function" ? [94, 88].map((q, i) => `<span class="tqring tq${i}">${qzRing(q, i ? 40 : 52)}</span>`).join("") : "";
-  return `<a class="tquiz" href="#quiz"><span class="tqcopy"><span class="tqkick">${nico("compass")}Start here</span><b>Specialty match quiz</b><span>${typeof QZ_Q !== "undefined" ? QZ_Q.length + " questions. " : ""}Your top five specialties and why.</span><i class="tqgo">Take the quiz ${nico("chev")}</i></span><span class="tqart" aria-hidden="true">${ring}</span></a>
-    <div class="tgrid">${G.tools.map(([h, t, d, k]) => `<a class="ttile" href="${h}"><span class="ttico">${nico(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>
-    <p class="mlab tlab">Rank every specialty by</p>
-    <div class="trank">${G.ranks.map(([h, t, k]) => `<a class="tchip" href="${h}">${ICON[k] ? ico(k) : nico("bars")}<span>${gEsc(t)}</span></a>`).join("")}</div>`;
+  const ring = typeof qzRing === "function" ? qzRing(94, 42) : "";
+  const tools = G.tools.filter((t) => t[0] !== "#explore");
+  const all = G.tools.find((t) => t[0] === "#explore");
+  return `<div class="tgx"><a class="tquiz" href="#quiz"><span class="tqkick">${nico("compass")}Start here</span><span class="tqt">Specialty match quiz</span><span class="tqd">${typeof QZ_Q !== "undefined" ? QZ_Q.length + " questions. " : ""}Your top five specialties and why.</span><span class="tqgo">Take the quiz ${nico("chev")}</span><span class="tqmock" aria-hidden="true">${ring}<span class="tqml"><i></i><i></i><i></i></span></span></a>
+    <div class="ttools">${tools.map(([h, t, d, k]) => `<a class="ttile" href="${h}"><span class="ttico">${nico(k)}</span><span class="ttx"><strong>${t}</strong><small>${d}</small></span></a>`).join("")}</div></div>
+    <p class="tlab">Rank every specialty by</p>
+    <div class="trank">${G.ranks.map(([h, t, k]) => `<a class="trk" href="${h}">${ICON[k] ? ico(k) : nico("bars")}<span>${gEsc(t)}</span></a>`).join("")}${all ? `<a class="trk" href="${all[0]}" title="${all[1]}: ${all[2]}">${nico(all[3])}<span>Sort your own</span></a>` : ""}</div>`;
 }
 let MEGA_CUR = null;
 function megaDefault() {
