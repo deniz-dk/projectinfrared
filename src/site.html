@@ -41,11 +41,13 @@
   }
 }
 :root {
-  --bg: #f4f4f5;
+  /* Light mode: a soft grey page, white cards that lift off it with a light shadow, and grey insets inside them */
+  --bg: #e8e8ec;
   --surface: #ffffff;
   --ink: #141416;
-  --muted: #5e6168;
-  --line: #dddde1;
+  --muted: #595c63;
+  --line: #d3d3da;
+  --card-shadow: 0 1px 2px rgba(20, 20, 30, 0.06), 0 8px 20px -12px rgba(20, 20, 30, 0.22);
   --scrub: #c8102e;
   --scrub-soft: #fbe8eb;
   --good: #2e7d4f;
@@ -71,6 +73,7 @@
     --ink: #ececef;
     --muted: #9c9ca5;
     --line: #2b2b30;
+    --card-shadow: 0 0 0 transparent;
     --scrub: #ff4a5c;
     --scrub-soft: #3a161c;
     --good: #5fbf84;
@@ -91,6 +94,7 @@
   --ink: #ececef;
   --muted: #9c9ca5;
   --line: #2b2b30;
+  --card-shadow: 0 0 0 transparent;
   --scrub: #ff4a5c;
   --scrub-soft: #3a161c;
   --good: #5fbf84;
@@ -1193,6 +1197,18 @@ h2.peek {
     width: 115vw;
     top: calc(env(safe-area-inset-top, 0) + 70px);
   }
+}
+/* cards lift off the page in light mode (no shadow in dark) */
+.box,
+.feat,
+.gc,
+.rcard,
+.tw,
+.statrow,
+.fcard,
+.hwold,
+details.sub {
+  box-shadow: var(--card-shadow);
 }
 .box,
 .feat,
@@ -2489,7 +2505,7 @@ ul.b li { margin: 3px 0; }
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--card-shadow);
   transition: box-shadow 0.2s ease;
 }
 .pathwrap.stuck { box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.08); }
