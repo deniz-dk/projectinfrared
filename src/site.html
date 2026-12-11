@@ -3195,6 +3195,32 @@ body.has-ctx main { margin: 0; }
 .mright { display: flex; flex-direction: column; min-height: 0; }
 .mpane { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 20px; scrollbar-gutter: stable; }
 .mback { display: none; }
+.mphone { display: none; }
+.mpjump { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.mpjump::-webkit-scrollbar { display: none; }
+.mpjump button { flex: none; border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 999px; padding: 6px 12px; font: 600 0.82rem var(--sans); cursor: pointer; }
+.mpjump button[aria-current="true"] { background: var(--red-fill); border-color: transparent; color: #fff; }
+.mpscroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 28px; }
+.mphead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 18px 2px 8px; color: var(--ink); text-decoration: none; }
+.mphead b { font: 800 1.2rem/1.05 var(--serif); font-stretch: 70%; text-transform: uppercase; }
+.mphead span { display: inline-flex; align-items: center; gap: 2px; flex: none; font-size: 0.8rem; font-weight: 600; color: var(--scrub); }
+.mphead .nico { width: 14px; height: 14px; }
+.mpgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.mpitem { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 58px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 0.88rem; line-height: 1.2; }
+.mpitem b { font-weight: 600; }
+.mpitem small { color: var(--muted); font-size: 0.76rem; }
+.mpitem[aria-current="page"], .mpitem:active { background: var(--red-fill); border-color: transparent; color: #fff; }
+.mpitem[aria-current="page"] .tierdots span, .mpitem[aria-current="page"] small { color: #fff; }
+.mpall { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding: 14px 12px; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; font-size: 0.92rem; color: var(--scrub); text-decoration: none; }
+.mpall .nico { width: 16px; height: 16px; }
+/* Favorites and light/dark inside the profile menu, on phones only */
+.memob { display: none; }
+.metheme { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 4px 6px 8px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; }
+.metheme button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 4px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 600 0.84rem var(--sans); cursor: pointer; }
+.metheme button .nico { width: 16px; height: 16px; color: currentColor; }
+.metheme button[aria-pressed="true"] { background: var(--red-fill); color: #fff; }
+.melab { margin: 8px 10px 2px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 860px) { .memob { display: block; } }
 .mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .mhead b { font: 800 1.5rem/1 var(--serif); font-stretch: 70%; text-transform: uppercase; }
 .mhead span { display: inline-flex; align-items: center; gap: 2px; font-size: 0.86rem; font-weight: 600; color: var(--scrub); }
@@ -3358,6 +3384,20 @@ html.menu-open { overflow: hidden; }
   .fband { margin: -20px -16px 18px; padding: 26px 16px 20px; }
   .fgrid { grid-template-columns: 1fr; }
   .fcard { padding: 14px; }
+  /* Phone top bar: the logo on the left with Explore and Search beside it, Tools and your profile on the right.
+     Favorites and light/dark live in the profile menu here. */
+  .tbin { display: flex; align-items: center; gap: 6px; }
+  .tbbrand { order: -1; justify-self: auto; margin-right: 4px; }
+  .tbr { margin-left: auto; }
+  .tbl, .tbr, .tbend { gap: 6px; }
+  #themebtn, .tbfavwrap { display: none; }
+  .tbbtn, .tbsearch, .tblogin { width: 38px; height: 38px; padding: 0; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.24); background: none; border-radius: 10px; }
+  .tbme { width: 38px; height: 38px; }
+  .tbini { width: 32px; height: 32px; font-size: 0.92rem; }
+  /* Explore on a phone: every specialty, grouped by field, in one scrolling sheet */
+  .megain { display: block; }
+  .mcats, .mright, .mega.drill .mcats, .mega.drill .mright { display: none; }
+  .mphone { display: flex; flex-direction: column; height: 100%; }
 }
 @media (max-width: 480px) { .tbbrand span { display: none; } }
 @media (max-width: 370px) { .tbsignup { display: none; } }
@@ -3493,7 +3533,7 @@ html.menu-open { overflow: hidden; }
     </div>
     <a class="tbbrand" href="#home" aria-label="Project Infrared home"><svg class="logo" width="36" height="36" viewBox="0 0 64 64"><defs><linearGradient id="irlg-s2-tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#irlg-s2-tb)" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#irlg-s2-tb)">iR</text></svg><span>Project Infrared</span></a>
     <div class="tbr">
-      <div class="tbend"><button type="button" class="tbbtn tbicon" id="themebtn" aria-label="Colour theme: automatic. Change it" title="Theme: automatic"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><div class="tbpop"><button type="button" class="tbfav" id="favbtn" aria-expanded="false" aria-controls="favpop" aria-label="Your favorites" hidden><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><small>0</small></button><div class="pop" id="favpop" hidden></div></div><div class="tbpop"><button type="button" class="tbbtn" title="Tools" id="guidesbtn" aria-expanded="false" aria-controls="guidespop" aria-label="Tools"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tools</span><svg class="tbcaret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pop gpop" id="guidespop" hidden></div></div><div class="tbpop" id="tbacctwrap"><div id="tbacct"></div><div class="pop" id="mepop" hidden></div></div></div>
+      <div class="tbend"><button type="button" class="tbbtn tbicon" id="themebtn" aria-label="Colour theme: automatic. Change it" title="Theme: automatic"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><div class="tbpop tbfavwrap"><button type="button" class="tbfav" id="favbtn" aria-expanded="false" aria-controls="favpop" aria-label="Your favorites" hidden><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><small>0</small></button><div class="pop" id="favpop" hidden></div></div><div class="tbpop"><button type="button" class="tbbtn" title="Tools" id="guidesbtn" aria-expanded="false" aria-controls="guidespop" aria-label="Tools"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tools</span><svg class="tbcaret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pop gpop" id="guidespop" hidden></div></div><div class="tbpop" id="tbacctwrap"><div id="tbacct"></div><div class="pop" id="mepop" hidden></div></div></div>
     </div>
   </div>
   <div class="mega" id="mega" hidden></div>
@@ -17805,6 +17845,7 @@ const NICO = {
   globe: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
   branch: '<circle cx="6.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 7.5v9M17.5 11c0 3-3 3.5-6 4l-3.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   dot: '<circle cx="12" cy="12" r="3.5" fill="currentColor"/>',
+  plus: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
   sun: '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
   moon: '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
   auto: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
@@ -17867,6 +17908,43 @@ function megaDefault() {
   if (id.startsWith("school-")) return "schools";
   return fieldId(GROUPS[0]);
 }
+// On a phone, Explore is one list: every specialty under its field, with chips at the top to jump between fields
+function megaPhone() {
+  const here = hashParts()[0];
+  const sec = (id, title, meta, head, items) => `<section class="mpsec" data-sec="${id}"><a class="mphead" href="${head}"><b>${gEsc(title)}</b><span>${meta} ${nico("chev")}</span></a><div class="mpgrid">${items}</div></section>`;
+  const fields = GROUPS.map((g) => {
+    const id = fieldId(g), sp = fieldSpecs(g);
+    return sec(id, g, `${sp.length} · See the field`, `#field-${id}`, sp.map((s) => `<a class="mpitem" href="#${s.id}"${s.id === here ? ' aria-current="page"' : ""}><b>${gEsc(s.name)}</b>${tierDots(tierOf(s.id), s.id)}</a>`).join(""));
+  });
+  const L = schoolList();
+  if (L.length) fields.push(sec("schools", "Medical schools", `${L.length} · Your prep`, "#account/med-school", L.map((s) => `<a class="mpitem" href="#school-${s.id}"${"school-" + s.id === here ? ' aria-current="page"' : ""}><b>${gEsc(s.name)}</b><small>${gEsc(s.city)}</small></a>`).join("")));
+  return `<div class="mphone"><nav class="mpjump" aria-label="Jump to a field">${megaCats().map((c) => `<button type="button" data-jump="${c.id}">${gEsc(c.title)}</button>`).join("")}</nav>
+    <div class="mpscroll">${fields.join("")}<a class="mpall" href="#explore">Every specialty, with filters and sorting ${nico("chev")}</a></div></div>`;
+}
+function wireMegaPhone(m) {
+  const box = m.querySelector(".mpscroll");
+  if (!box) return;
+  const chips = [...m.querySelectorAll(".mpjump button")];
+  const mark = (id) => chips.forEach((c) => c.setAttribute("aria-current", c.dataset.jump === id ? "true" : "false"));
+  const go = (id, smooth) => {
+    const s = box.querySelector(`[data-sec="${id}"]`);
+    if (!s) return;
+    box.scrollTo({ top: s.offsetTop - box.offsetTop, behavior: smooth ? "smooth" : "auto" });
+    mark(id);
+  };
+  chips.forEach((c) => (c.onclick = (e) => { e.stopPropagation(); go(c.dataset.jump, true); }));
+  // Keep the chip for the field you're scrolled to lit, and that chip in view
+  box.addEventListener("scroll", () => {
+    let cur = chips[0] && chips[0].dataset.jump;
+    box.querySelectorAll(".mpsec").forEach((s) => { if (s.offsetTop - box.offsetTop - 40 <= box.scrollTop) cur = s.dataset.sec; });
+    mark(cur);
+    const c = chips.find((x) => x.dataset.jump === cur);
+    if (c && c.scrollIntoView && c.parentNode.scrollWidth > c.parentNode.clientWidth) c.parentNode.scrollLeft = c.offsetLeft - 12;
+  }, { passive: true });
+  mark(MEGA_CUR);
+  // Open at the field of the page you're on
+  if (MEGA_CUR !== fieldId(GROUPS[0])) requestAnimationFrame(() => go(MEGA_CUR, false));
+}
 function openMega() {
   const m = $("#mega"), b = $("#explorebtn");
   closeGuides();
@@ -17877,11 +17955,13 @@ function openMega() {
     <div class="mcats" role="menu" aria-label="Fields">${megaCats().map((c) => `<button type="button" role="menuitem" data-cat="${c.id}"${c.id === MEGA_CUR ? ' aria-current="true"' : ""}><span>${gEsc(c.title)}</span><small>${gEsc(c.sub)}</small>${nico("chev")}</button>`).join("")}
       <a class="mall" href="#explore">Every specialty ${nico("chev")}</a></div>
     <div class="mright"><button type="button" class="mback">${nico("back")}Fields</button><div class="mpane">${megaRight(MEGA_CUR)}</div></div>
+    ${megaPhone()}
   </div>`;
   m.hidden = false;
   b.setAttribute("aria-expanded", "true");
   document.documentElement.classList.add("menu-open");
   wireMega(m);
+  wireMegaPhone(m);
 }
 /* Switching fields only swaps the right pane: the left list is never redrawn under the pointer, the panel keeps one
    height, and a pointer crossing diagonally toward the right pane doesn't switch fields on the way (a short grace while
@@ -18083,6 +18163,7 @@ function topAcct() {
   // The Claude preview has no accounts, so its account buttons open the real site
   if (!hosted()) {
     w.innerHTML = lin.replace(/<button type="button"/g, '<a href="https://projectinfrared.org/#account" target="_blank" rel="noopener"').replace(/<\/button>/g, "</a>");
+    $("#loginbtn").addEventListener("click", (e) => { if (!isPhone()) return; e.preventDefault(); e.stopPropagation(); $("#mepop").hidden ? openGuestMenu() : closeAcctMenu(); });
     return;
   }
   const u = Acct.user;
@@ -18092,9 +18173,40 @@ function topAcct() {
     : lin;
   if (u) $("#mebtn").onclick = (e) => { e.stopPropagation(); $("#mepop").hidden ? openAcctMenu() : closeAcctMenu(); };
   else {
-    $("#loginbtn").onclick = () => openAcct("login");
+    $("#loginbtn").onclick = (e) => { if (!isPhone()) return openAcct("login"); e.stopPropagation(); $("#mepop").hidden ? openGuestMenu() : closeAcctMenu(); };
     if ($("#signupbtn")) $("#signupbtn").onclick = () => openAcct("signup");
   }
+}
+const isPhone = () => { try { return matchMedia("(max-width: 860px)").matches; } catch (e) { return false; } };
+function acctExtras() {
+  const n = shortlist().length, cur = ($("#themebtn") && $("#themebtn").dataset.t) || "auto";
+  return `<div class="memob"><button type="button" class="popitem" data-mx="favs">${nico("star")}<span><b>Favorites</b><small>${n ? n + " saved" : "None saved yet"}</small></span></button>
+    <p class="melab">Theme</p><div class="metheme" role="group" aria-label="Colour theme">${["auto", "light", "dark"].map((t) => `<button type="button" data-th="${t}" aria-pressed="${t === cur}">${nico(t)}<span>${{ auto: "Auto", light: "Light", dark: "Dark" }[t]}</span></button>`).join("")}</div></div>`;
+}
+function wireAcctExtras(p) {
+  const f = p.querySelector('[data-mx="favs"]');
+  if (f) f.onclick = (e) => { e.stopPropagation(); closeAcctMenu(); openFavs(); };
+  p.querySelectorAll("[data-th]").forEach((b) => (b.onclick = (e) => {
+    e.stopPropagation();
+    setTheme(b.dataset.th);
+    p.querySelectorAll("[data-th]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+}
+// Not logged in, on a phone: the profile button opens Log in, Sign up, favorites and the theme
+function openGuestMenu() {
+  closeMega();
+  closeGuides();
+  closeFavs();
+  const p = $("#mepop"), real = !hosted();
+  const item = (v, ic, t, sub) => real
+    ? `<a class="popitem" href="https://projectinfrared.org/#account" target="_blank" rel="noopener">${nico(ic)}<span><b>${t}</b><small>${sub}</small></span></a>`
+    : `<button type="button" class="popitem" data-go="${v}">${nico(ic)}<span><b>${t}</b><small>${sub}</small></span></button>`;
+  p.innerHTML = `${item("login", "user", "Log in", "Your profile, news and tracking")}${item("signup", "plus", "Create a free account", "Takes a minute")}${acctExtras()}`;
+  p.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { closeAcctMenu(); openAcct(b.dataset.go); }));
+  wireAcctExtras(p);
+  p.hidden = false;
+  const lb = $("#loginbtn");
+  if (lb) lb.setAttribute("aria-expanded", "true");
 }
 function openAcctMenu() {
   closeMega();
@@ -18104,9 +18216,11 @@ function openAcctMenu() {
   const name = Acct.prefs.username || u.email.split("@")[0];
   p.innerHTML = `<div class="mewho"><b>${gEsc(name)}</b><small>${shortlist().length} favorite${shortlist().length === 1 ? "" : "s"}</small></div>
     <a class="popitem" href="#account">${nico("user")}<span><b>Profile</b><small>Quiz results, tiers, residency prep</small></span></a>
+    ${acctExtras()}
     <button type="button" class="popitem" data-me="feedback">${nico("flag")}<span><b>Send feedback</b></span></button>
     <button type="button" class="popitem" data-me="logout"><span><b>Log out</b></span></button>`;
   p.querySelectorAll("[data-me]").forEach((b) => (b.onclick = () => { closeAcctMenu(); b.dataset.me === "logout" ? acctLogout() : openAcct("feedback"); }));
+  wireAcctExtras(p);
   p.hidden = false;
   $("#mebtn").setAttribute("aria-expanded", "true");
 }
@@ -18114,7 +18228,7 @@ function closeAcctMenu() {
   const p = $("#mepop");
   if (!p || p.hidden) return;
   p.hidden = true;
-  const b = $("#mebtn");
+  const b = $("#mebtn") || $("#loginbtn");
   if (b) b.setAttribute("aria-expanded", "false");
 }
 
@@ -18265,7 +18379,7 @@ function navInit() {
     if (!t.closest) return;
     if (!t.closest("#mega, #explorebtn")) closeMega();
     if (!t.closest("#favpop, #favbtn")) closeFavs();
-    if (!t.closest("#mepop, #mebtn")) closeAcctMenu();
+    if (!t.closest("#mepop, #mebtn, #loginbtn")) closeAcctMenu();
     if (!t.closest("#guidespop, #guidesbtn")) closeGuides();
   });
   document.addEventListener("keydown", (e) => {
