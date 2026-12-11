@@ -3392,6 +3392,11 @@ html.menu-open { overflow: hidden; }
   .tbl, .tbr, .tbend { gap: 6px; }
   #themebtn, .tbfavwrap { display: none; }
   .tbbtn, .tbsearch, .tblogin { width: 38px; height: 38px; padding: 0; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.24); background: none; border-radius: 10px; }
+  /* Search is a wide bar that fills the gap between Explore and the buttons on the right */
+  .tbl { flex: 1 1 auto; min-width: 0; }
+  .tbr { margin-left: 0; }
+  .tbsearch { flex: 1 1 auto; width: auto; min-width: 38px; justify-content: flex-start; gap: 8px; padding: 0 12px; background: rgba(255, 255, 255, 0.04); }
+  .tbsearch span { display: inline; min-width: 0; font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .tbme { width: 38px; height: 38px; }
   .tbini { width: 32px; height: 32px; font-size: 0.92rem; }
   /* Explore on a phone: every specialty, grouped by field, in one scrolling sheet */
@@ -18177,7 +18182,7 @@ const isPhone = () => { try { return matchMedia("(max-width: 860px)").matches; }
 function acctExtras() {
   const n = shortlist().length, cur = ($("#themebtn") && $("#themebtn").dataset.t) || "auto";
   return `<div class="memob"><button type="button" class="popitem" data-mx="favs">${nico("star")}<span><b>Favorites</b><small>${n ? n + " saved" : "None saved yet"}</small></span></button>
-    <p class="melab">Theme</p><div class="metheme" role="group" aria-label="Colour theme">${["auto", "light", "dark"].map((t) => `<button type="button" data-th="${t}" aria-pressed="${t === cur}">${nico(t)}<span>${{ auto: "Auto", light: "Light", dark: "Dark" }[t]}</span></button>`).join("")}</div></div>`;
+    <p class="melab">Theme</p><div class="metheme" role="group" aria-label="Colour theme">${["auto", "light", "dark"].map((t) => `<button type="button" data-th="${t}" aria-pressed="${t === cur}">${nico({ light: "sun", dark: "moon" }[t] || t)}<span>${{ auto: "Auto", light: "Light", dark: "Dark" }[t]}</span></button>`).join("")}</div></div>`;
 }
 function wireAcctExtras(p) {
   const f = p.querySelector('[data-mx="favs"]');
