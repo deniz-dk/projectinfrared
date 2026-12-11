@@ -485,8 +485,8 @@ function acctInit() {
   Acct.sb.auth.getSession().then(({ data }) => {
     Acct.user = data.session ? data.session.user : null;
     if (Acct.user) try { localStorage.setItem("ir-member", "1"); } catch (e) {}
-    acctBar();
     Acct.known = true; // now we know whether someone is signed in
+    acctBar();
     if (!Acct.user && hashParts()[0] === "account" && !flag && !urlErr) renderAccount(); // shows the log-in popup
     if (tokenHash) {
       if (Acct.user) { cleanUrl(); openAcct("msg", ["You’re signed in", "Your email is already confirmed."]); }
