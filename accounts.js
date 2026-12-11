@@ -121,6 +121,7 @@ function refreshAll() {
 
 /* ---------- sidebar account row ---------- */
 function acctBar() {
+  if (typeof topAcct === "function") topAcct(); // the top bar's Log in button or initial
   let el = document.querySelector(".acctbar");
   if (!el) {
     document.querySelector(".brand-sub").insertAdjacentHTML("afterend", '<div class="acctbar"></div>');

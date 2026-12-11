@@ -3095,11 +3095,276 @@ body.is-home .bglogo { display: none; }
 .rbar i.on { background: var(--ir-grad); }
 .trmini .trs, .tdbar .trs, .trbar .trs { background: var(--ir-grad); }
 .nvdot { background: radial-gradient(circle at 35% 30%, #ff6a98, #ff4a5c 70%); }
+/* ============================================================
+   GETTING AROUND (v0.8): a top bar with Explore, Search, favorites and your account;
+   the side panel only inside a specialty. The old sidebar stays in the page, hidden.
+   ============================================================ */
+.app > aside, .mobile-nav, .sidetoggle, .sideopen, html.drawer aside { display: none !important; }
+.app, html.side-collapsed .app { display: block; grid-template-columns: none !important; max-width: none; }
+main { margin: 0 auto; }
+body.has-ctx .app { display: grid; grid-template-columns: 286px minmax(0, 1fr) !important; max-width: 1400px; margin: 0 auto; }
+body.has-ctx main { margin: 0; }
+
+/* ---------- top bar: always dark, like the home page's night-vision panel, with the red rule under it ---------- */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: #0d0d0f; color: #ececef; }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ir-grad); opacity: 0.9; pointer-events: none; }
+.tbin { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 1400px; margin: 0 auto; height: 62px; padding: 0 clamp(12px, 3vw, 32px); }
+.tbl, .tbr { display: flex; align-items: center; gap: 8px; }
+.tbr { justify-content: flex-end; }
+.nico { width: 18px; height: 18px; flex: none; }
+.tbbtn, .tbsearch, .tbfav, .tblogin, .tbme { display: inline-flex; align-items: center; gap: 8px; height: 40px; border-radius: 10px; font: 600 0.95rem var(--sans); color: #ececef; text-decoration: none; cursor: pointer; transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+.tbbtn { border: 0; background: none; padding: 0 12px; }
+.tbbtn .tbcaret { width: 14px; height: 14px; opacity: 0.8; transition: transform 0.2s ease; }
+.tbbtn[aria-expanded="true"] { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); }
+.tbbtn[aria-expanded="true"] .tbcaret { transform: rotate(180deg); }
+.tbsearch { width: min(250px, 22vw); padding: 0 10px 0 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.04); color: rgba(236, 236, 239, 0.8); }
+.tbsearch span { flex: 1; text-align: left; }
+.tbsearch kbd { font: 600 0.74rem var(--sans); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 5px; padding: 1px 6px; color: rgba(236, 236, 239, 0.7); }
+.tbbrand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; transition: transform 0.18s ease, filter 0.18s ease; }
+.tbbrand span { font: 800 1.28rem/1 var(--serif); font-stretch: 70%; text-transform: uppercase; letter-spacing: 0.01em; }
+.tbbrand .logo { width: 36px; height: 36px; }
+.tbfav { padding: 0 12px; border: 1px solid rgba(255, 92, 142, 0.5); background: none; color: #ff8fae; }
+.tbfav[hidden] { display: none; }
+.tbfav small { font-weight: 700; font-size: 0.86rem; }
+.tblogin { padding: 0 16px; border: 0; color: #fff; background: var(--red-fill); box-shadow: var(--red-glow); }
+.tbme { width: 40px; justify-content: center; border: 0; background: none; padding: 0; }
+.tbini { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red-fill); color: #fff; font: 800 0.98rem var(--sans); box-shadow: 0 0 0 2px #0d0d0f, 0 0 0 3.5px rgba(255, 92, 142, 0.7); }
+#tbacct[hidden] { display: none; }
+.tbbtn:focus-visible, .tbsearch:focus-visible, .tbfav:focus-visible, .tbme:focus-visible, .tblogin:focus-visible { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); outline: none; }
+@media (hover: hover) {
+  .tbbtn:hover, .tbfav:hover { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); }
+  .tbsearch:hover { border-color: rgba(255, 92, 142, 0.75); color: #fff; }
+  .tblogin:hover { transform: scale(1.04); box-shadow: var(--red-glow-up); }
+  .tbbrand:hover { transform: scale(1.04); filter: drop-shadow(0 0 10px rgba(236, 47, 108, 0.45)); }
+  .tbme:hover .tbini { transform: scale(1.07); }
+}
+.tbini { transition: transform 0.18s ease; }
+
+/* small menus under the star and your initial */
+.tbpop { position: relative; display: flex; }
+.pop { position: absolute; right: 0; top: calc(100% + 10px); z-index: 2; width: 300px; max-height: min(70vh, 520px); overflow-y: auto; padding: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.5); }
+.pop[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .pop:not([hidden]) { animation: navDrop 0.16s ease; } }
+@keyframes navDrop { from { opacity: 0; transform: translateY(-6px); } }
+.poplab { margin: 4px 8px 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.popnote { margin: 8px; font-size: 0.8rem; color: var(--muted); }
+.popitem { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: none; color: var(--ink); text-decoration: none; text-align: left; font: inherit; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+.popitem > span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.popitem small { color: var(--muted); font-size: 0.8rem; }
+.popitem .nico { color: var(--scrub); }
+.mewho { display: flex; flex-direction: column; padding: 8px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.mewho small { color: var(--muted); font-size: 0.8rem; }
+@media (hover: hover) { .popitem:hover { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); } .popitem:hover small, .popitem:hover .nico { color: rgba(255, 255, 255, 0.85); } .popitem:hover .tierdots span { color: #fff; } }
+.popitem:focus-visible { background: var(--red-fill); color: #fff; outline: none; }
+
+/* ---------- Explore menu: fields on the left, the field's specialties on the right ---------- */
+.mega { position: absolute; left: 0; right: 0; top: 100%; padding: 0 clamp(12px, 3vw, 32px); }
+.mega[hidden] { display: none; }
+/* One fixed height for the whole panel, so swapping fields never makes it grow, shrink or jump */
+.megain { display: grid; grid-template-columns: 290px minmax(0, 1fr); max-width: 1020px; height: min(560px, calc(100vh - 100px)); margin: 10px auto 0 0; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.5); }
+@media (prefers-reduced-motion: no-preference) { .mega:not([hidden]) .megain { animation: navDrop 0.18s ease; } }
+.mcats { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-right: 1px solid var(--line); overflow-y: auto; }
+.mcats button { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center; column-gap: 8px; text-align: left; border: 0; background: none; color: var(--ink); font: 600 0.96rem var(--sans); padding: 10px 12px; border-radius: 10px; cursor: pointer; transition: background 0.12s ease, color 0.12s ease; }
+.mcats button small { grid-row: 2; font-weight: 500; font-size: 0.8rem; color: var(--muted); }
+.mcats button .nico { grid-row: 1 / span 2; grid-column: 2; width: 16px; height: 16px; color: var(--muted); }
+.mcats button[aria-current="true"] { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow); }
+.mcats button[aria-current="true"] small, .mcats button[aria-current="true"] .nico { color: rgba(255, 255, 255, 0.82); }
+@media (hover: hover) { .mcats button:not([aria-current="true"]):hover { background: var(--scrub-soft); } }
+.mall { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 12px; border-top: 1px solid var(--line); font-weight: 600; font-size: 0.9rem; color: var(--scrub); text-decoration: none; }
+.mall .nico { width: 16px; height: 16px; }
+.mright { display: flex; flex-direction: column; min-height: 0; }
+.mpane { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 20px; scrollbar-gutter: stable; }
+.mback { display: none; }
+.mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.mhead b { font: 800 1.5rem/1 var(--serif); font-stretch: 70%; text-transform: uppercase; }
+.mhead span { display: inline-flex; align-items: center; gap: 2px; font-size: 0.86rem; font-weight: 600; color: var(--scrub); }
+.mhead .nico { width: 15px; height: 15px; }
+.mlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.mitem { display: flex; flex-direction: column; gap: 1px; padding: 9px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; transition: background 0.16s ease, box-shadow 0.16s ease, color 0.16s ease, transform 0.16s ease; }
+.mname { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mname b { font-weight: 600; }
+.mmeta { font-size: 0.8rem; color: var(--muted); }
+.mcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; }
+.mlab { margin: 4px 10px 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.mlab:not(:first-child) { margin-top: 16px; }
+.mline { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 9px; color: var(--ink); text-decoration: none; font-size: 0.93rem; transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease; }
+.mline .nico { width: 16px; height: 16px; color: var(--scrub); }
+.mitem:focus-visible, .mline:focus-visible, .mitem.raised { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); outline: none; }
+@media (hover: hover) {
+  .mitem:hover, .mline:hover { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); }
+  .mitem:hover { transform: translateY(-1px); }
+  .mitem:hover .mmeta, .mline:hover .nico { color: rgba(255, 255, 255, 0.85); }
+  .mitem:hover .tierdots span { color: #fff; }
+}
+
+/* ---------- search finder ---------- */
+.finder { position: fixed; inset: 0; z-index: 90; background: rgba(8, 4, 6, 0.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); display: flex; justify-content: center; align-items: flex-start; padding: calc(10vh + env(safe-area-inset-top, 0px)) 16px 16px; }
+.finder[hidden] { display: none; }
+.fbox { width: min(660px, 100%); max-height: 72vh; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(200, 16, 46, 0.25), 0 30px 70px -20px rgba(0, 0, 0, 0.6); }
+.fin { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.fin input { flex: 1; border: 0; background: none; color: var(--ink); font: 500 1.05rem var(--sans); outline: none; min-width: 0; }
+.fclose { border: 1px solid var(--line); background: none; color: var(--muted); border-radius: 6px; font: 600 0.75rem var(--sans); padding: 3px 7px; cursor: pointer; }
+.fres { overflow-y: auto; padding: 6px; }
+.flab { margin: 6px 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fitem { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; padding: 9px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.fk { grid-row: 1 / span 2; align-self: center; justify-self: start; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--scrub); background: var(--scrub-soft); padding: 3px 7px; border-radius: 999px; }
+.ft { font-weight: 600; }
+.fc { font-size: 0.82rem; color: var(--muted); }
+.fitem[aria-selected="true"] { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow); }
+.fitem[aria-selected="true"] .fc { color: rgba(255, 255, 255, 0.82); }
+.fitem[aria-selected="true"] .fk { background: rgba(255, 255, 255, 0.18); color: #fff; }
+@media (hover: hover) { .fitem:hover:not([aria-selected="true"]) { background: var(--scrub-soft); } }
+.fnone { padding: 18px; color: var(--muted); }
+html.menu-open { overflow: hidden; }
+
+/* ---------- the side panel: only inside a specialty ---------- */
+.ctx { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--navh, 62px) + 2px); align-self: start; max-height: calc(100vh - var(--navh, 62px) - 2px); overflow-y: auto; overscroll-behavior: contain; padding: 22px 14px 40px 18px; border-right: 1px solid var(--line); }
+.ctx[hidden] { display: none; }
+.cxhead { display: flex; flex-direction: column; gap: 10px; }
+.cxback { display: inline-flex; align-items: center; gap: 4px; font-size: 0.84rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.cxback .nico { width: 15px; height: 15px; }
+.cxback:hover { color: var(--scrub); }
+.cxcard { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px; background: #0d0d0f; color: #fff; text-decoration: none; overflow: hidden; transition: box-shadow 0.18s ease, transform 0.18s ease; }
+.cxcard::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ir-grad); }
+.cxname { font: 800 1.35rem/1.05 var(--serif); font-stretch: 70%; text-transform: uppercase; }
+.cxmeta { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(236, 236, 239, 0.75); }
+@media (hover: hover) { .cxcard:hover { box-shadow: var(--red-glow-up); transform: translateY(-1px); } }
+.cxres { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.92rem; background: var(--surface); transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.cxres span { flex: 1; }
+.cxres .nico { color: var(--scrub); }
+@media (hover: hover) { .cxres:hover { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); } .cxres:hover .nico { color: #fff; } }
+.cxsubhead { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; align-items: center; gap: 4px; padding: 6px 0 2px; text-align: center; }
+.cxcap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.cxtitle { margin: 2px 0 0; font: 800 1.2rem/1.15 var(--serif); font-stretch: 70%; text-transform: uppercase; }
+.cxarrow { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; color: var(--muted); }
+.cxarrow:hover { background: var(--red-fill); color: #fff; }
+.cxlab { margin: 22px 4px 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+/* the page's sections as stops on a line */
+.track { list-style: none; margin: 0; padding: 0; position: relative; }
+.track::before { content: ""; position: absolute; left: 21px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(#c8102e, #ec2f6c); opacity: 0.45; border-radius: 1px; }
+.tnode { display: flex; align-items: center; gap: 12px; width: 100%; padding: 5px 8px 5px 4px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: background 0.18s ease; }
+.tnum { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 2px solid var(--scrub); font: 800 0.92rem var(--serif); color: var(--scrub); transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.ttl { font-size: 0.94rem; }
+.tnode[aria-current="true"] { background: var(--ir-grad-soft); }
+.tnode[aria-current="true"] .tnum { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: 0 0 0 4px var(--bg), 0 0 16px rgba(214, 22, 66, 0.5); }
+.tnode[aria-current="true"] .ttl { font-weight: 700; }
+@media (hover: hover) { .tnode:hover .tnum { background: var(--red-fill); color: #fff; border-color: transparent; box-shadow: var(--red-glow-up); } .tnode:hover .ttl { color: var(--scrub); } }
+.cxsubs { list-style: none; margin: 0; padding: 0; }
+.cxsubs a { display: block; padding: 6px 10px; border-radius: 8px; font-size: 0.9rem; color: var(--ink); text-decoration: none; border-left: 2px solid var(--line); border-radius: 0 8px 8px 0; transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+.cxsubs a[aria-current="true"] { border-left-color: var(--scrub); background: var(--scrub-soft); color: var(--scrub); font-weight: 700; }
+@media (hover: hover) { .cxsubs a:hover { background: var(--red-fill); color: #fff; border-left-color: transparent; box-shadow: var(--red-glow-up); } }
+
+/* ---------- field pages and the full list ---------- */
+.fband { position: relative; overflow: hidden; margin: -28px calc(-1 * clamp(16px, 4vw, 56px)) 22px; padding: 38px clamp(16px, 4vw, 56px) 26px; background: #0d0d0f; color: #fff; }
+.fband::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ir-grad); }
+.fband .crumb, .fband .crumb a { color: rgba(236, 236, 239, 0.75); }
+.fband h1 { color: #fff; margin: 6px 0 6px; }
+.fband > p { margin: 0; max-width: 640px; color: rgba(236, 236, 239, 0.78); }
+.fband .fcount { margin-top: 10px; font-size: 0.92rem; }
+.fband .fcount b { color: #fff; }
+.fjump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.fjump a { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); color: rgba(236, 236, 239, 0.85); font-size: 0.86rem; font-weight: 600; text-decoration: none; transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.fjump a[aria-current="true"] { background: var(--red-fill); border-color: transparent; color: #fff; box-shadow: var(--red-glow); }
+@media (hover: hover) { .fjump a:hover { background: var(--red-fill); border-color: transparent; color: #fff; box-shadow: var(--red-glow-up); } }
+.fbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 18px; }
+.fchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fsort { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+.fsort select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.fsec h2 { display: flex; align-items: baseline; gap: 10px; margin: 30px 0 12px; }
+.fsec h2 a { color: var(--ink); text-decoration: none; }
+.fsec h2 a:hover { color: var(--scrub); }
+.fsec h2 small { font: 600 0.9rem var(--sans); color: var(--muted); }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+.fcard { padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+.fcard header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fname { font: 800 1.3rem/1.1 var(--serif); font-stretch: 70%; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.fname:hover { color: var(--scrub); }
+.fval { font-weight: 700; color: var(--scrub); }
+.fmeta { margin: 4px 0 10px; font-size: 0.84rem; color: var(--muted); }
+.fmeta a { color: var(--scrub); font-weight: 600; text-decoration: none; }
+.fsubs { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--line); columns: 2 170px; column-gap: 20px; }
+.fsubs li { break-inside: avoid; }
+.fsubs a { display: block; padding: 3px 0; color: var(--ink); text-decoration: none; font-size: 0.9rem; }
+.fsubs a:hover { color: var(--scrub); }
+.fnosub { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); }
+@media (hover: hover) { .fcard:hover { border-color: rgba(200, 16, 46, 0.45); box-shadow: 0 10px 26px -18px rgba(200, 16, 46, 0.7); } }
+
+/* home: one tile per field */
+.ftiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 36px; }
+.ftile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 176px; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+.ftile::before { content: ""; position: absolute; right: -44px; top: -44px; width: 150px; height: 150px; border-radius: 50%; border: 16px solid transparent; background: var(--ir-grad) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.3; }
+.ftile .fnum { font: 800 0.78rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--scrub); }
+.ftile b { font: 800 1.65rem/1.02 var(--serif); font-stretch: 70%; text-transform: uppercase; max-width: 88%; }
+.ftile em { font-style: normal; font-size: 0.85rem; color: var(--muted); }
+.ftile .fpills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 6px; }
+.ftile .fpills span { font-size: 0.76rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.ftile.raised, .ftile:focus-visible { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); transform: translateY(-2px); border-color: transparent; outline: none; }
+.ftile.raised .fnum, .ftile.raised em, .ftile:focus-visible .fnum, .ftile:focus-visible em { color: rgba(255, 255, 255, 0.85); }
+@media (hover: hover) {
+  .ftile:hover { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); transform: translateY(-2px); border-color: transparent; }
+  .ftile:hover .fnum, .ftile:hover em { color: rgba(255, 255, 255, 0.85); }
+  .ftile:hover .fpills span { border-color: rgba(255, 255, 255, 0.4); }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 860px) {
+  .tbin { grid-template-columns: auto 1fr auto; height: 56px; gap: 4px; padding: 0 10px; }
+  .tbbrand { justify-self: center; }
+  .tbbtn span, .tbsearch span, .tbsearch kbd, .tbbtn .tbcaret, .tbfav small { display: none; }
+  .tbbtn { padding: 0 9px; }
+  .tbsearch { width: 40px; padding: 0; justify-content: center; border: 0; background: none; }
+  .tbfav { width: 40px; padding: 0; justify-content: center; border: 0; }
+  .tbbrand span { font-size: 1.02rem; }
+  .tbbrand .logo { width: 30px; height: 30px; }
+  .tblogin { padding: 0 12px; font-size: 0.86rem; height: 36px; }
+  .pop { position: fixed; left: 10px; right: 10px; top: calc(env(safe-area-inset-top, 0px) + 62px); width: auto; }
+  /* Explore becomes a full-screen sheet you drill into: fields first, then that field's specialties */
+  .mega { position: fixed; top: calc(56px + env(safe-area-inset-top, 0px)); bottom: 0; padding: 0; }
+  .megain { grid-template-columns: 1fr; margin: 0; border-radius: 0; border: 0; height: 100%; }
+  .mright { display: none; }
+  .mega.drill .mcats { display: none; }
+  .mega.drill .mright { display: flex; }
+  .mcats { border-right: 0; }
+  .mcats button { padding: 14px 12px; font-size: 1.04rem; }
+  .mback { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--scrub); font: 600 0.92rem var(--sans); padding: 14px 20px 0; cursor: pointer; }
+  .mback .nico { width: 16px; height: 16px; }
+  .mlist, .mcols { grid-template-columns: 1fr; }
+  .finder { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  .fbox { max-height: 86vh; }
+  .fitem { grid-template-columns: 84px minmax(0, 1fr); }
+  /* inside a specialty the side panel shrinks to a back link (and next/previous on a subspecialty); the tab bar does the rest */
+  body.has-ctx .app { display: block; }
+  .ctx { position: static; max-height: none; overflow: visible; padding: 10px 16px 0; border-right: 0; }
+  .ctx .cxcard, .ctx .cxres, .ctx .cxlab, .ctx .track, .ctx .cxsubs { display: none; }
+  .ctx .cxhead { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .cxsubhead { padding: 0; grid-template-columns: 30px auto 30px; }
+  .cxsubhead .cxtitle { display: none; }
+  .fband { margin: -20px -16px 18px; padding: 26px 16px 20px; }
+  .fgrid { grid-template-columns: 1fr; }
+  .fcard { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ftile:hover, .ftile.raised, .mitem:hover, .cxcard:hover, .tblogin:hover, .tbbrand:hover { transform: none; } }
+@media print { .topbar, .ctx, .finder { display: none !important; } }
 </style>
 </head>
 <body>
 
 <div class="bgwrap" aria-hidden="true"><svg class="bglogo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="irlg-s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#irlg-s1)" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#irlg-s1)">iR</text></svg></div>
+<header class="topbar">
+  <div class="tbin">
+    <div class="tbl">
+      <button type="button" class="tbbtn" id="explorebtn" aria-expanded="false" aria-controls="mega" aria-label="Explore specialties"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>Explore</span><svg class="tbcaret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="tbsearch" id="findbtn" aria-label="Search the site"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
+    </div>
+    <a class="tbbrand" href="#home" aria-label="Project Infrared home"><svg class="logo" width="36" height="36" viewBox="0 0 64 64"><defs><linearGradient id="irlg-s2-tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#irlg-s2-tb)" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#irlg-s2-tb)">iR</text></svg><span>Project Infrared</span></a>
+    <div class="tbr">
+      <div class="tbpop"><button type="button" class="tbfav" id="favbtn" aria-expanded="false" aria-controls="favpop" aria-label="Your favorites" hidden><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><small>0</small></button><div class="pop" id="favpop" hidden></div></div>
+      <div class="tbpop" id="tbacctwrap"><div id="tbacct" hidden></div><div class="pop" id="mepop" hidden></div></div>
+    </div>
+  </div>
+  <div class="mega" id="mega" hidden></div>
+</header>
+<div class="finder" id="finder" role="dialog" aria-modal="true" aria-label="Search the site" hidden><div class="fbox"><div class="fin"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="fq" type="search" placeholder="Search specialties, subspecialties, guides and tools" aria-label="Search" autocomplete="off"><button type="button" class="fclose" id="fclose">Esc</button></div><div class="fres" id="fres" role="listbox"></div></div></div>
 <div class="mobile-nav"><a class="homelink" href="#home" aria-label="Project Infrared home"><svg class="logo" width="36" height="36" viewBox="0 0 64 64"><defs><linearGradient id="irlg-s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8132f"/><stop offset=".6" stop-color="#f0204a"/><stop offset="1" stop-color="#ff4f86"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#irlg-s2)" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#irlg-s2)">iR</text></svg></a><select id="msel" aria-label="Choose a specialty"></select></div>
 <div class="app">
 <aside>
@@ -3115,6 +3380,7 @@ body.is-home .bglogo { display: none; }
   <div class="sortrow"><label for="sortby">Sort</label><select id="sortby" aria-label="Sort specialties"><option value="group">By group</option><option value="tier">By tier</option><option value="0">By income</option><option value="1">By work-life balance</option><option value="2">By job market</option><option value="3">By ease of matching</option><option value="5">By satisfaction</option><option value="name">A to Z</option></select></div>
   <nav id="nav" aria-label="Specialties"></nav>
 </aside>
+<nav class="ctx" id="ctx" aria-label="This specialty" hidden></nav>
 <main id="main"></main>
 </div>
 
@@ -13088,6 +13354,8 @@ function render() {
   } else if (id.startsWith("cmp-") && CMP[id.slice(4)]) cmpPage(id.slice(4));
   else if (id === "privacy") renderPrivacy();
   else if (id === "terms") renderTerms();
+  else if (id === "explore") renderExplore();
+  else if (id.startsWith("field-") && fieldOf(id.slice(6))) renderField(id.slice(6));
   else {
     const sp = S.find((s) => s.id === id);
     if (sp) renderSpec(sp);
@@ -13208,6 +13476,7 @@ function afterRender() {
   addSiteFoot();
   runTabAnim();
   mark();
+  navAfter();
 }
 let TIPEL = null,
   TIPOWNER = null;
@@ -13325,7 +13594,7 @@ window.addEventListener(
     if (!TIPOWNER) return;
     placeTip(TIPOWNER);
     // Once the card has scrolled up behind the top menu, close its tooltip and lower the card
-    const nav = document.querySelector(".mobile-nav"),
+    const nav = document.querySelector(".topbar"),
       pw = document.querySelector("#main .pathwrap.stuck");
     let top = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().bottom : 0;
     // ...or behind the stuck tab bar
@@ -13636,7 +13905,7 @@ function renderSpec(sp) {
   }
   if (tab >= steps.length) tab = 0;
   $("#main").innerHTML =
-    `<p class="crumb"><a href="#home">Home</a> / ${sp.group}</p><h1>${sp.name}</h1><p class="specmeta"><span class="tiername tierlite" data-tipkey="Tier">${tierDots(tierOf(sp.id), sp.id)}<b class="${isS(sp.id) ? "stier" : ""}">${tierName(tierOf(sp.id), sp.id)}</b></span><span aria-hidden="true">·</span><span>${GROUP_SHORT[sp.group] || sp.group}</span><span aria-hidden="true">·</span><span>${RESIDENCIES.includes(sp.id) ? "Direct entry" : IM_SUBS.includes(sp.id) ? "After IM" : "After residency"}</span></p><p class="lede">${sp.summary}</p>${statRow(sp)}
+    `<p class="crumb"><a href="#home">Home</a> / <a href="#field-${fieldId(sp.group)}">${sp.group}</a></p><h1>${sp.name}</h1><p class="specmeta"><span class="tiername tierlite" data-tipkey="Tier">${tierDots(tierOf(sp.id), sp.id)}<b class="${isS(sp.id) ? "stier" : ""}">${tierName(tierOf(sp.id), sp.id)}</b></span><span aria-hidden="true">·</span><span>${GROUP_SHORT[sp.group] || sp.group}</span><span aria-hidden="true">·</span><span>${RESIDENCIES.includes(sp.id) ? "Direct entry" : IM_SUBS.includes(sp.id) ? "After IM" : "After residency"}</span></p><p class="lede">${sp.summary}</p>${statRow(sp)}
   <div class="pathanchor"></div><div class="pathwrap"><div class="path" role="tablist">${steps.map((s, i) => `<button role="tab" aria-selected="${i === tab}" data-t="${i}">${s}</button>`).join("")}</div></div>
   <div class="panel" role="tabpanel">${panels[tab](sp)}</div>`;
   TABPEEK = (k) => panels[k](sp);
@@ -16184,7 +16453,9 @@ function renderHome() {
   <div class="nvtop"><div class="herotitle">${LOGO(40)}<h1>Project Infrared<button type="button" class="ver" id="verpill" aria-label="Version 0.7 patch notes">beta v0.7</button></h1></div></div>
   <div class="nvhead"><div><p class="nvtag">A clear view of every Canadian specialty.</p><p class="nvlede">Training, matching, practice and how each field is changing, for every specialty and subspecialty, gathered in one place and kept up to date.</p></div><button type="button" class="nvmore" id="nvmore">Start exploring <span aria-hidden="true">↓</span></button></div>
  </section>
- <h2 class="peek">Residency programs</h2><p class="note">Direct-entry residencies in the CaRMS R-1 match. Open one for a year-by-year breakdown, locations, and the specialties it leads to. A longer, redder bar means fewer seats per first-choice applicant in 2026: a harder match.</p>
+ <h2 class="peek">Browse by field</h2><p class="note">Five fields, each with its specialties and their subspecialties. Explore in the top bar opens the same list from any page.</p>
+ ${fieldTiles()}
+ <h2>Residency programs</h2><p class="note">Direct-entry residencies in the CaRMS R-1 match. Open one for a year-by-year breakdown, locations, and the specialties it leads to. A longer, redder bar means fewer seats per first-choice applicant in 2026: a harder match.</p>
  <div class="grid-cards rescards">${res}</div>
  <h2>Tools</h2>
  <div class="grid-cards toolcards"><a class="gc cmpcard qzcardlink qzhome" href="#quiz"><div class="qzhomecopy">${ico("compass")}<b>Find your specialty match</b><span>${QZ_Q.length} questions. Your top five matches and why.</span><i class="btn qzhomebtn">Take the quiz</i></div><div class="qzintroart" aria-hidden="true">${[94, 88, 83].map((q, i) => `<div class="qzghost" style="--d:${i}">${qzRing(q, 46)}<span><i></i><i></i></span></div>`).join("")}</div></a><a class="gc cmpcard" href="#vs">${ico("cols")}<b>Head-to-head compare</b><span>Up to four, side by side.</span></a><a class="gc cmpcard" href="#tiers">${ico("sliders")}<b>Build your own tiers</b><span>Re-rank by what matters to you.</span></a></div>
@@ -16588,7 +16859,7 @@ function calc() {
    START
    ============================================================ */
 /* Logo links go home; if you're already home, they scroll back to the top */
-document.querySelectorAll(".brandrow, .homelink").forEach((a) =>
+document.querySelectorAll(".brandrow, .homelink, .tbbrand").forEach((a) =>
   a.addEventListener("click", (e) => {
     if (hashParts()[0] !== "home") return;
     e.preventDefault();
@@ -16598,7 +16869,7 @@ document.querySelectorAll(".brandrow, .homelink").forEach((a) =>
 );
 /* Touch screens have no real hover, so a tap raises a button or card and the next tap lowers it again.
    Tapping anywhere else, or moving to another page, lowers everything. */
-const RAISABLE = ".box, .feat, .gc, .rcard, details.sub, .btn, .chip, .tiername, .brandrow, .homelink";
+const RAISABLE = ".box, .feat, .gc, .rcard, details.sub, .btn, .chip, .tiername, .brandrow, .homelink, .fcard, .ftile, .mitem";
 document.addEventListener(
   "click",
   (e) => {
@@ -16613,7 +16884,7 @@ window.addEventListener("hashchange", () => document.querySelectorAll(".raised")
 /* Sticky tab bar: keeps the specialty tabs in view while scrolling. --navh is the height of the phone menu bar
    (0 on desktop), so the tabs stick just below it. Switching tabs while stuck jumps to the top of the new tab. */
 function navH() {
-  const m = document.querySelector(".mobile-nav");
+  const m = document.querySelector(".topbar");
   return m && getComputedStyle(m).display !== "none" ? m.getBoundingClientRect().height : 0;
 }
 function setNavH() {
@@ -17313,6 +17584,475 @@ function renderTiers() {
   };
   draw();
 }
+/* ============================================================
+   GETTING AROUND (v0.8)
+   There is no always-on specialty list. Four things move you through the site:
+   1. the top bar: Explore opens a two-pane menu (fields on the left, that field's specialties on the right),
+      Search opens a finder over every specialty, subspecialty, residency, guide and tool,
+      the star opens your favorites, and the account button opens your profile;
+   2. field pages (#field-<id>) that show each specialty in the field with its subspecialties, and
+      #explore, every specialty with the old sidebar's filters and sorting;
+   3. inside a specialty or subspecialty only, a side panel: the page's sections drawn as stops on a line,
+      then the specialty's subspecialties. On a phone it shrinks to a back link and next/previous.
+   The old sidebar stays in the page, hidden, because the search box, filters and sort it holds still drive buildNav().
+   ============================================================ */
+const FIELD_IDS = { Surgical: "surgical", "Medicine and Its Subspecialties": "medicine", "Other Medical Specialties": "medical", "Hospital-Based and Diagnostic": "hospital", "Primary Care and Cross-Cutting": "primary" };
+const FIELD_BLURB = {
+  surgical: "Operating-room careers, from neurosurgery and orthopedics to obstetrics and gynecology.",
+  medicine: "Internal medicine and the subspecialties you enter after core internal medicine.",
+  medical: "Neurology, psychiatry, pediatrics, dermatology and the other medical specialties.",
+  hospital: "Anesthesia, imaging, emergency medicine, pathology and the other hospital-based fields.",
+  primary: "Family medicine, public health and the fields that cut across every specialty.",
+};
+const fieldId = (g) => FIELD_IDS[g] || slugOf(g);
+const fieldOf = (id) => GROUPS.find((g) => fieldId(g) === id);
+const fieldSpecs = (g) => S.filter((s) => s.group === g).sort(byName);
+const gEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const NICO = {
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/>',
+  caret: '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  chev: '<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  back: '<path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  starOn: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  user: '<circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 20c1-3.6 3.8-5.5 7.2-5.5s6.2 1.9 7.2 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  book: '<path d="M4 5.5c3-1.3 5.7-1.3 8 .5 2.3-1.8 5-1.8 8-.5v13c-3-1.3-5.7-1.3-8 .5-2.3-1.8-5-1.8-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/>',
+  tool: '<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16v4h4l5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  bars: '<path d="M5 20V11M10 20V5M15 20v-7M20 20V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  school: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 11.5v4.5c3 2 8 2 11 0v-4.5M21.5 9.5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  flag: '<path d="M6 21V4M6 4.5h11l-2.2 4 2.2 4H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
+};
+const nico = (k, cls = "") => `<svg class="nico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${NICO[k] || ""}</svg>`;
+// On the hosted site the account and med-school modules are added after the first render(), so until they have
+// loaded their names exist but can't be read yet; the try blocks treat that as "not loaded".
+const hosted = () => { try { return typeof Acct !== "undefined" && !!Acct.on; } catch (e) { return false; } };
+const schoolList = () => { try { return typeof MED_SCHOOLS !== "undefined" && typeof MSD !== "undefined" ? MED_SCHOOLS.filter((s) => MSD[s.id]) : []; } catch (e) { return []; } };
+const subCount = (s) => (s.subs || []).length;
+const lenTxt = (s) => (typeof s.len === "number" ? s.len + " yr residency" : s.len ? String(s.len) : "");
+
+/* ---------- the Explore menu's categories: the five fields, then guides and tools (and med schools on the hosted site) ---------- */
+function megaCats() {
+  const cats = GROUPS.map((g) => ({ id: fieldId(g), title: g, sub: `${fieldSpecs(g).length} specialties` }));
+  cats.push({ id: "guides", title: "Guides and tools", sub: "Quiz, compare, tiers, CaRMS, tax" });
+  if (schoolList().length) cats.push({ id: "schools", title: "Medical schools", sub: `${schoolList().length} schools` });
+  return cats;
+}
+function guideLinks() {
+  const g = (k) => (GUIDES[k] ? [`#${k}`, GUIDES[k].title] : null);
+  return {
+    tools: [["#quiz", "Specialty match quiz", "Your top five specialties and why"], ["#vs", "Head-to-head compare", "Up to four specialties side by side"], ["#tiers", "Build your own tiers", "Re-weigh what matters to you"], ["#explore", "Every specialty", "Filter and sort the full list"]],
+    guides: ["carms", "tax", "usa", "future", "calc"].map(g).filter(Boolean),
+    ranks: Object.keys(CMP)
+      .sort((a, b) => CMP_HOME_ORDER.indexOf(a) - CMP_HOME_ORDER.indexOf(b))
+      .map((k) => [`#cmp-${k}`, CMP_SHORT[k] ? CMP_SHORT[k][0] : CMP[k].title]),
+  };
+}
+function megaRight(id) {
+  const g = fieldOf(id);
+  if (g) {
+    const sp = fieldSpecs(g);
+    return `<a class="mhead" href="#field-${id}"><b>${gEsc(g)}</b><span>See the field ${nico("chev")}</span></a>
+      <div class="mlist">${sp.map((s) => `<a class="mitem" href="#${s.id}"><span class="mname"><b>${gEsc(s.name)}</b>${tierDots(tierOf(s.id), s.id)}</span><span class="mmeta">${[lenTxt(s), subCount(s) ? subCount(s) + " subspecialt" + (subCount(s) === 1 ? "y" : "ies") : ""].filter(Boolean).join(" · ")}</span></a>`).join("")}</div>`;
+  }
+  if (id === "schools") {
+    const L = schoolList();
+    return `<a class="mhead" href="#account/med-school"><b>Medical schools</b><span>Your med school prep ${nico("chev")}</span></a>
+      <div class="mlist">${L.map((s) => `<a class="mitem" href="#school-${s.id}"><span class="mname"><b>${gEsc(s.name)}</b></span><span class="mmeta">${gEsc(s.city)} · ${s.seats} seats</span></a>`).join("")}</div>`;
+  }
+  const G = guideLinks();
+  return `<div class="mhead"><b>Guides and tools</b></div>
+    <div class="mcols"><div><p class="mlab">Tools</p>${G.tools.map(([h, t, d]) => `<a class="mitem" href="${h}"><span class="mname"><b>${t}</b></span><span class="mmeta">${d}</span></a>`).join("")}</div>
+    <div><p class="mlab">Guides</p>${G.guides.map(([h, t]) => `<a class="mline" href="${h}">${nico("book")}<span>${gEsc(t)}</span></a>`).join("")}
+    <p class="mlab">Rank every specialty by</p>${G.ranks.map(([h, t]) => `<a class="mline" href="${h}">${nico("bars")}<span>${gEsc(t)}</span></a>`).join("")}</div></div>`;
+}
+let MEGA_CUR = null;
+function megaDefault() {
+  const id = hashParts()[0];
+  const sp = navSpec(id);
+  if (sp) return fieldId(sp.group);
+  if (id.startsWith("field-") && fieldOf(id.slice(6))) return id.slice(6);
+  if (id.startsWith("school-")) return "schools";
+  if ((GUIDES[id] && id !== "home") || /^(quiz|vs|tiers|cmp-)/.test(id)) return "guides";
+  return fieldId(GROUPS[0]);
+}
+function openMega() {
+  const m = $("#mega"), b = $("#explorebtn");
+  closeFavs();
+  closeAcctMenu();
+  MEGA_CUR = megaDefault();
+  m.innerHTML = `<div class="megain">
+    <div class="mcats" role="menu" aria-label="Fields">${megaCats().map((c) => `<button type="button" role="menuitem" data-cat="${c.id}"${c.id === MEGA_CUR ? ' aria-current="true"' : ""}><span>${gEsc(c.title)}</span><small>${gEsc(c.sub)}</small>${nico("chev")}</button>`).join("")}
+      <a class="mall" href="#explore">Every specialty ${nico("chev")}</a></div>
+    <div class="mright"><button type="button" class="mback">${nico("back")}Fields</button><div class="mpane">${megaRight(MEGA_CUR)}</div></div>
+  </div>`;
+  m.hidden = false;
+  b.setAttribute("aria-expanded", "true");
+  document.documentElement.classList.add("menu-open");
+  wireMega(m);
+}
+/* Switching fields only swaps the right pane: the left list is never redrawn under the pointer, the panel keeps one
+   height, and a pointer crossing diagonally toward the right pane doesn't switch fields on the way (a short grace while
+   it heads there). That is what keeps the menu still as you move down the list. */
+function megaShow(id) {
+  if (id === MEGA_CUR) return;
+  const m = $("#mega");
+  MEGA_CUR = id;
+  m.querySelectorAll(".mcats button").forEach((x) => x.setAttribute("aria-current", x.dataset.cat === id ? "true" : "false"));
+  const p = m.querySelector(".mpane");
+  p.innerHTML = megaRight(id);
+  p.scrollTop = 0;
+}
+function wireMega(m) {
+  const cats = m.querySelector(".mcats"), right = m.querySelector(".mright");
+  let pts = [], timer = 0, pending = null;
+  const hover = () => matchMedia("(hover: hover)").matches;
+  cats.addEventListener("mousemove", (e) => {
+    pts.push({ x: e.clientX, y: e.clientY });
+    if (pts.length > 4) pts.shift();
+  });
+  // Is the pointer heading into the right pane? Compare its last move with the lines to the pane's top and bottom corners.
+  const aiming = () => {
+    if (pts.length < 2 || !right.getBoundingClientRect) return false;
+    const r = right.getBoundingClientRect(), a = pts[0], c = pts[pts.length - 1];
+    if (c.x >= r.left) return false;
+    const sl = (p, q) => (q.y - p.y) / (q.x - p.x || 0.0001);
+    const up = { x: r.left, y: r.top - 20 }, dn = { x: r.left, y: r.bottom + 20 };
+    return sl(c, up) < sl(a, up) && sl(c, dn) > sl(a, dn);
+  };
+  // While it heads there, wait a moment and look again; if the pointer has stopped, show the field it rests on.
+  const tryShow = (id) => {
+    clearTimeout(timer);
+    pending = id;
+    if (!aiming()) return megaShow(id);
+    const at = pts[pts.length - 1];
+    timer = setTimeout(() => (pts[pts.length - 1] === at ? megaShow(pending) : tryShow(pending)), 220);
+  };
+  cats.querySelectorAll("button").forEach((x) => {
+    x.addEventListener("mouseenter", () => hover() && tryShow(x.dataset.cat));
+    x.addEventListener("focus", () => megaShow(x.dataset.cat));
+    x.addEventListener("click", () => {
+      clearTimeout(timer);
+      megaShow(x.dataset.cat);
+      m.classList.add("drill");
+    });
+  });
+  cats.addEventListener("mouseleave", () => clearTimeout(timer));
+  right.addEventListener("mouseenter", () => clearTimeout(timer));
+  m.querySelector(".mback").onclick = () => m.classList.remove("drill");
+  m.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const bs = [...cats.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    bs[(i + (e.key === "ArrowDown" ? 1 : bs.length - 1)) % bs.length].focus();
+  });
+}
+function closeMega() {
+  const m = $("#mega");
+  if (!m || m.hidden) return;
+  m.hidden = true;
+  m.classList.remove("drill");
+  $("#explorebtn").setAttribute("aria-expanded", "false");
+  document.documentElement.classList.remove("menu-open");
+}
+
+/* ---------- Search: a finder over every page ---------- */
+function findIndex() {
+  const out = [];
+  GROUPS.forEach((g) => out.push({ k: "Field", t: g, ctx: `${fieldSpecs(g).length} specialties`, h: "#field-" + fieldId(g) }));
+  S.forEach((s) => {
+    out.push({ k: "Specialty", t: s.name, ctx: s.group, h: "#" + s.id });
+    if (RESIDENCIES.includes(s.id)) out.push({ k: "Residency", t: s.name + " residency", ctx: "CaRMS R-1 program", h: "#res-" + s.id });
+    (s.subs || []).forEach((x, i) => out.push({ k: "Subspecialty", t: x.name, ctx: s.name, h: subHref(s.id, i) }));
+  });
+  const G = guideLinks();
+  G.tools.forEach(([h, t, d]) => out.push({ k: "Tool", t, ctx: d, h }));
+  G.guides.forEach(([h, t]) => out.push({ k: "Guide", t, ctx: "Guide", h }));
+  G.ranks.forEach(([h, t]) => out.push({ k: "Ranking", t, ctx: "Every specialty ranked", h }));
+  schoolList().forEach((s) => out.push({ k: "School", t: s.name, ctx: s.city, h: "#school-" + s.id }));
+  return out;
+}
+let FSEL = 0;
+function runFind() {
+  const q = $("#fq").value.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const all = findIndex();
+  let hits;
+  if (!words.length) {
+    const favs = shortlist().map((k) => { const L = slLabel(k); return L && { k: "Favorite", t: L.name, ctx: L.parent || "Specialty", h: favHref(k) }; }).filter(Boolean);
+    hits = favs.concat(all.filter((x) => x.k === "Field" || x.k === "Tool"));
+  } else {
+    // Names that start with the query come first, then any word match
+    const score = (x) => { const t = x.t.toLowerCase(); return t.startsWith(q) ? 0 : t.split(/\W+/).some((w) => w.startsWith(words[0])) ? 1 : 2; };
+    hits = all.filter((x) => words.every((w) => (x.t + " " + x.ctx + " " + x.k).toLowerCase().includes(w))).sort((a, b) => score(a) - score(b));
+  }
+  FSEL = 0;
+  $("#fres").innerHTML = hits.length
+    ? `<p class="flab">${words.length ? `${hits.length} match${hits.length === 1 ? "" : "es"}` : "Jump to"}</p>` + hits.slice(0, 50).map((x, i) => `<a class="fitem" href="${x.h}"${i === 0 ? ' aria-selected="true"' : ""}><span class="fk">${x.k}</span><span class="ft">${gEsc(x.t)}</span><span class="fc">${gEsc(x.ctx)}</span></a>`).join("")
+    : `<p class="fnone">Nothing matches “${gEsc(q)}”. Try a shorter word, or browse with Explore.</p>`;
+}
+function openFind() {
+  closeMega();
+  closeFavs();
+  closeAcctMenu();
+  const p = $("#finder");
+  p.hidden = false;
+  document.documentElement.classList.add("menu-open");
+  $("#fq").value = "";
+  runFind();
+  setTimeout(() => $("#fq").focus(), 20);
+}
+function closeFind() {
+  const p = $("#finder");
+  if (!p || p.hidden) return;
+  p.hidden = true;
+  document.documentElement.classList.remove("menu-open");
+}
+function moveFind(d) {
+  const items = [...document.querySelectorAll("#fres .fitem")];
+  if (!items.length) return;
+  FSEL = (FSEL + d + items.length) % items.length;
+  items.forEach((x, i) => x.setAttribute("aria-selected", i === FSEL ? "true" : "false"));
+  if (items[FSEL].scrollIntoView) items[FSEL].scrollIntoView({ block: "nearest" });
+}
+
+/* ---------- favorites: a star in the top bar opens the list ---------- */
+const favHref = (k) => {
+  const m = /^sub-([a-z]+)-(\d+)$/.exec(k);
+  return m ? subHref(m[1], +m[2]) : "#" + k;
+};
+function showFavBtn() {
+  const b = $("#favbtn");
+  if (!b) return;
+  const n = shortlist().length;
+  b.hidden = !n;
+  b.querySelector("small").textContent = n;
+  b.setAttribute("aria-label", `Your favorites (${n})`);
+}
+function openFavs() {
+  closeMega();
+  closeAcctMenu();
+  const p = $("#favpop"), L = shortlist();
+  p.innerHTML = `<p class="poplab">Favorites</p>${L.map((k) => { const x = slLabel(k); return x ? `<a class="popitem" href="${favHref(k)}"><span><b>${gEsc(x.name)}</b>${x.parent ? `<small>${gEsc(x.parent)}</small>` : ""}</span>${x.tier ? tierDots(x.tier, k) : ""}</a>` : ""; }).join("")}<p class="popnote">Star any specialty or subspecialty to keep it here.</p>`;
+  p.hidden = false;
+  $("#favbtn").setAttribute("aria-expanded", "true");
+}
+function closeFavs() {
+  const p = $("#favpop");
+  if (!p || p.hidden) return;
+  p.hidden = true;
+  $("#favbtn").setAttribute("aria-expanded", "false");
+}
+
+/* ---------- account: Log in, or your initial with a small menu (hosted site only) ---------- */
+function topAcct() {
+  const w = $("#tbacct");
+  if (!w) return;
+  if (!hosted()) return (w.hidden = true);
+  w.hidden = false;
+  const u = Acct.user;
+  const name = u ? Acct.prefs.username || u.email || "?" : "";
+  w.innerHTML = u
+    ? `<button type="button" class="tbme" id="mebtn" aria-expanded="false" aria-controls="mepop" aria-label="Your account"><span class="tbini">${gEsc(name[0].toUpperCase())}</span></button>`
+    : `<button type="button" class="tblogin" id="loginbtn">Log in</button>`;
+  if (u) $("#mebtn").onclick = (e) => { e.stopPropagation(); $("#mepop").hidden ? openAcctMenu() : closeAcctMenu(); };
+  else $("#loginbtn").onclick = () => openAcct("login");
+}
+function openAcctMenu() {
+  closeMega();
+  closeFavs();
+  const p = $("#mepop"), u = Acct.user;
+  const name = Acct.prefs.username || u.email.split("@")[0];
+  p.innerHTML = `<div class="mewho"><b>${gEsc(name)}</b><small>${shortlist().length} favorite${shortlist().length === 1 ? "" : "s"}</small></div>
+    <a class="popitem" href="#account">${nico("user")}<span><b>Profile</b><small>Quiz results, tiers, residency prep</small></span></a>
+    <button type="button" class="popitem" data-me="feedback">${nico("flag")}<span><b>Send feedback</b></span></button>
+    <button type="button" class="popitem" data-me="logout"><span><b>Log out</b></span></button>`;
+  p.querySelectorAll("[data-me]").forEach((b) => (b.onclick = () => { closeAcctMenu(); b.dataset.me === "logout" ? acctLogout() : openAcct("feedback"); }));
+  p.hidden = false;
+  $("#mebtn").setAttribute("aria-expanded", "true");
+}
+function closeAcctMenu() {
+  const p = $("#mepop");
+  if (!p || p.hidden) return;
+  p.hidden = true;
+  const b = $("#mebtn");
+  if (b) b.setAttribute("aria-expanded", "false");
+}
+
+/* ---------- the side panel: only on a specialty, residency or subspecialty page ---------- */
+function navSpec(id) {
+  if (S.find((s) => s.id === id)) return S.find((s) => s.id === id);
+  if (id.startsWith("res-")) return S.find((s) => s.id === id.slice(4));
+  const m = /^sub-([a-z]+)-(\d+)$/.exec(id);
+  return m ? S.find((s) => s.id === m[1]) : null;
+}
+function ctxSections() {
+  return [...document.querySelectorAll("#main .path button")].map((b) => ({ t: b.textContent.trim(), i: +b.dataset.t, on: b.getAttribute("aria-selected") === "true" }));
+}
+function buildCtx() {
+  const side = $("#ctx");
+  if (!side) return;
+  const id = hashParts()[0], sp = navSpec(id);
+  const m = /^sub-([a-z]+)-(\d+)$/.exec(id), si = m ? +m[2] : -1;
+  const show = !!sp && !!document.querySelector("#main .path");
+  document.body.classList.toggle("has-ctx", show);
+  side.hidden = !show;
+  if (!show) return (side.innerHTML = "");
+  const secs = ctxSections(), subs = sp.subs || [], g = sp.group;
+  const track = `<ol class="track">${secs.map((s) => `<li><button type="button" class="tnode" data-sec="${s.i}"${s.on ? ' aria-current="true"' : ""}><span class="tnum">${s.i + 1}</span><span class="ttl">${gEsc(s.t)}</span></button></li>`).join("")}</ol>`;
+  const subList = (cur) => subs.length ? `<ol class="cxsubs">${subs.map((x, j) => `<li><a href="${subHref(sp.id, j)}"${j === cur ? ' aria-current="true"' : ""}>${gEsc(x.name)}</a></li>`).join("")}</ol>` : "";
+  if (si >= 0) {
+    const prev = si > 0 ? subHref(sp.id, si - 1) : "", next = si < subs.length - 1 ? subHref(sp.id, si + 1) : "";
+    side.innerHTML = `<div class="cxhead"><a class="cxback" href="#${sp.id}">${nico("back")}${gEsc(sp.name)}</a>
+      <div class="cxsubhead">${prev ? `<a class="cxarrow" href="${prev}" aria-label="Previous subspecialty">${nico("back")}</a>` : '<span class="cxarrow off"></span>'}
+        <div><p class="cxcap">Subspecialty ${si + 1} of ${subs.length}</p><p class="cxtitle">${gEsc(subs[si].name)}</p></div>
+        ${next ? `<a class="cxarrow" href="${next}" aria-label="Next subspecialty">${nico("chev")}</a>` : '<span class="cxarrow off"></span>'}</div></div>
+      <p class="cxlab">On this page</p>${track}
+      <p class="cxlab">All ${gEsc(sp.name)} subspecialties</p>${subList(si)}`;
+  } else {
+    const isRes = id.startsWith("res-");
+    side.innerHTML = `<div class="cxhead"><a class="cxback" href="#field-${fieldId(g)}">${nico("back")}${gEsc(g)}</a>
+      <a class="cxcard" href="#${sp.id}" aria-current="true"><span class="cxname">${gEsc(sp.name)}</span><span class="cxmeta">${tierDots(tierOf(sp.id), sp.id)}<span>${tierName(tierOf(sp.id), sp.id)}${lenTxt(sp) ? " · " + gEsc(lenTxt(sp)) : ""}</span></span></a>
+      ${RESIDENCIES.includes(sp.id) && !isRes ? `<a class="cxres" href="#res-${sp.id}">${nico("school")}<span>Residency program</span>${nico("chev")}</a>` : ""}</div>
+      <p class="cxlab">On this page</p>${track}
+      ${subs.length ? `<p class="cxlab">Subspecialties (${subs.length})</p>${subList(-1)}` : ""}`;
+  }
+  side.querySelectorAll("[data-sec]").forEach((b) => (b.onclick = () => {
+    const t = document.querySelector(`#main .path button[data-t="${b.dataset.sec}"]`);
+    if (!t) return;
+    t.click();
+    const a = document.querySelector("#main .pathanchor");
+    if (a && typeof toTabs === "function" && !tabsStuck()) window.scrollTo(0, Math.max(0, a.getBoundingClientRect().top + window.scrollY - (navH() || 0) - 120));
+  }));
+}
+
+/* ---------- field pages and the full list ---------- */
+const NAV_SORTS = [["group", "By field"], ["tier", "By tier"], ["0", "By income"], ["1", "By work-life balance"], ["2", "By job market"], ["3", "By ease of matching"], ["5", "By satisfaction"], ["name", "A to Z"]];
+const FCHIPS = [["proc", "Procedural"], ["comp", "Competitive match"], ["short", "Under 5 years"], ["direct", "Direct-entry residency"]];
+function navSortVal(s, by) {
+  return by === "tier" ? tierScore(s.id) : by === "name" ? 0 : ((OV[s.id] || {}).r || [])[+by] || 0;
+}
+function navSorted(list, by) {
+  return list.slice().sort((a, b) => (by === "name" || by === "group" ? byName(a, b) : navSortVal(b, by) - navSortVal(a, by) || tierScore(b.id) - tierScore(a.id) || byName(a, b)));
+}
+function specCard(s, by) {
+  const subs = s.subs || [];
+  const right = by && by !== "group" && by !== "tier" && by !== "name" ? `<span class="fval">${navSortVal(s, by)}★</span>` : tierDots(tierOf(s.id), s.id);
+  return `<article class="fcard"><header><a class="fname" href="#${s.id}">${gEsc(s.name)}</a>${right}</header>
+    <p class="fmeta">${[lenTxt(s), s.pos != null ? s.pos + " seats in 2026" : "", RESIDENCIES.includes(s.id) ? "" : "Entry after a base residency"].filter(Boolean).map(gEsc).join(" · ")}${RESIDENCIES.includes(s.id) ? ` · <a href="#res-${s.id}">Residency program</a>` : ""}</p>
+    ${subs.length ? `<ul class="fsubs">${subs.map((x, j) => `<li><a href="${subHref(s.id, j)}">${gEsc(x.name)}</a></li>`).join("")}</ul>` : `<p class="fnosub">No subspecialties listed</p>`}</article>`;
+}
+function filterBar(by) {
+  return `<div class="fbar"><div class="fchips" role="group" aria-label="Filters">${FCHIPS.map(([k, l]) => `<button type="button" class="chip" data-nf="${k}" aria-pressed="${!!filters[k]}">${l}</button>`).join("")}</div>
+    <label class="fsort"><span>Sort</span><select id="fsort">${NAV_SORTS.map(([v, l]) => `<option value="${v}"${v === by ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>`;
+}
+function navSortNow() {
+  const sb = $("#sortby");
+  return sb ? sb.value : "group";
+}
+function wireFilterBar(redraw) {
+  document.querySelectorAll("#main [data-nf]").forEach((c) => (c.onclick = () => {
+    filters[c.dataset.nf] = !filters[c.dataset.nf];
+    document.querySelectorAll(`.chip[data-f="${c.dataset.nf}"]`).forEach((x) => x.setAttribute("aria-pressed", filters[c.dataset.nf]));
+    buildNav();
+    redraw();
+  }));
+  const fs = $("#fsort");
+  if (fs) fs.onchange = () => {
+    const sb = $("#sortby");
+    if (sb) { sb.value = fs.value; sb.dispatchEvent(new Event("change")); }
+    try { localStorage.setItem("ir-sort", fs.value); } catch (e) {}
+    redraw();
+  };
+}
+function renderField(id) {
+  const g = fieldOf(id);
+  const draw = () => {
+    const by = navSortNow(), list = navSorted(fieldSpecs(g).filter((s) => matches(s, true)), by);
+    const nSub = fieldSpecs(g).reduce((a, s) => a + subCount(s), 0);
+    $("#main").innerHTML = `<section class="fband"><p class="crumb"><a href="#home">Home</a> / <a href="#explore">Explore</a></p><h1>${gEsc(g)}</h1><p>${gEsc(FIELD_BLURB[id] || "")}</p>
+      <p class="fcount"><b>${fieldSpecs(g).length}</b> specialties · <b>${nSub}</b> subspecialties</p>
+      <nav class="fjump" aria-label="Other fields">${GROUPS.map((x) => `<a href="#field-${fieldId(x)}"${x === g ? ' aria-current="true"' : ""}>${gEsc(GROUP_SHORT[x] || x)}</a>`).join("")}</nav></section>
+      ${filterBar(by)}
+      <div class="fgrid">${list.length ? list.map((s) => specCard(s, by)).join("") : `<p class="fnone">No ${gEsc(g.toLowerCase())} specialty matches these filters.</p>`}</div>`;
+    wireFilterBar(() => { draw(); afterRender(); });
+  };
+  draw();
+}
+function renderExplore() {
+  const draw = () => {
+    const by = navSortNow(), all = S.filter((s) => matches(s, true));
+    const body = by === "group"
+      ? GROUPS.map((g) => { const L = navSorted(all.filter((s) => s.group === g), by); return L.length ? `<section class="fsec"><h2><a href="#field-${fieldId(g)}">${gEsc(g)}</a><small>${L.length}</small></h2><div class="fgrid">${L.map((s) => specCard(s, by)).join("")}</div></section>` : ""; }).join("")
+      : `<div class="fgrid">${navSorted(all, by).map((s) => specCard(s, by)).join("")}</div>`;
+    $("#main").innerHTML = `<section class="fband"><p class="crumb"><a href="#home">Home</a> / Explore</p><h1>Every specialty</h1><p>All ${S.length} specialties and their subspecialties. Filter them, sort them, or open a field.</p>
+      <nav class="fjump" aria-label="Fields">${GROUPS.map((x) => `<a href="#field-${fieldId(x)}">${gEsc(GROUP_SHORT[x] || x)}</a>`).join("")}</nav></section>
+      ${filterBar(by)}${all.length ? body : `<p class="fnone">No specialty matches these filters.</p>`}`;
+    wireFilterBar(() => { draw(); afterRender(); });
+  };
+  draw();
+}
+/* Home: one tile per field, under the hero */
+function fieldTiles() {
+  return `<div class="ftiles">${GROUPS.map((g, i) => {
+    const L = fieldSpecs(g), id = fieldId(g);
+    return `<a class="ftile" href="#field-${id}"><span class="fnum">${String(i + 1).padStart(2, "0")}</span><b>${gEsc(g)}</b><em>${L.length} specialties · ${L.reduce((a, s) => a + subCount(s), 0)} subspecialties</em><span class="fpills">${L.slice(0, 4).map((s) => `<span>${gEsc(s.name)}</span>`).join("")}${L.length > 4 ? `<span>+${L.length - 4}</span>` : ""}</span></a>`;
+  }).join("")}<a class="ftile ftool" href="#explore"><span class="fnum">All</span><b>Every specialty</b><em>Filter by procedural, match, length and more</em><span class="fpills"><span>Sort by income</span><span>Work-life</span><span>Job market</span></span></a></div>`;
+}
+
+/* ---------- wiring ---------- */
+function navAfter() {
+  buildCtx();
+  showFavBtn();
+  topAcct();
+  const id = hashParts()[0];
+  document.body.dataset.route = id.startsWith("field-") ? "field" : id;
+}
+function navInit() {
+  $("#explorebtn").onclick = (e) => { e.stopPropagation(); $("#mega").hidden ? openMega() : closeMega(); };
+  $("#findbtn").onclick = openFind;
+  $("#fq").addEventListener("input", runFind);
+  $("#fclose").onclick = closeFind;
+  $("#finder").addEventListener("click", (e) => { if (e.target.id === "finder") closeFind(); });
+  $("#fq").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); moveFind(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); moveFind(-1); }
+    else if (e.key === "Enter") { const a = document.querySelector('#fres .fitem[aria-selected="true"]'); if (a) { e.preventDefault(); closeFind(); location.hash = a.getAttribute("href").slice(1); } }
+  });
+  $("#fres").addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".fitem")) closeFind(); });
+  $("#favbtn").onclick = (e) => { e.stopPropagation(); $("#favpop").hidden ? openFavs() : closeFavs(); };
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t.closest) return;
+    if (!t.closest("#mega, #explorebtn")) closeMega();
+    if (!t.closest("#favpop, #favbtn")) closeFavs();
+    if (!t.closest("#mepop, #mebtn")) closeAcctMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
+    if (e.key === "Escape") {
+      if (!$("#mega").hidden) { closeMega(); $("#explorebtn").focus(); }
+      closeFind();
+      closeFavs();
+      closeAcctMenu();
+    } else if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+      e.preventDefault();
+      openFind();
+    }
+  });
+  window.addEventListener("hashchange", () => { closeMega(); closeFind(); closeFavs(); closeAcctMenu(); });
+}
+// Starring or unstarring anything updates the count in the top bar
+{
+  const _setSL = setShortlist;
+  setShortlist = function (a) {
+    _setSL(a);
+    showFavBtn();
+  };
+}
+navInit();
+
 (function () {
   const sb = $("#sortby");
   try {
