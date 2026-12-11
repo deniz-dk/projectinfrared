@@ -3351,6 +3351,68 @@ html.menu-open { overflow: hidden; }
 @media (max-width: 480px) { .tbbrand span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mitem:hover, .cxcard:hover, .tblogin:hover, .tbbrand:hover { transform: none; } }
 @media print { .topbar, .ctx, .finder { display: none !important; } }
+/* Home: why Infrared, the numbers, free account */
+.hw{margin:34px 0 8px}
+.hw + .hw{margin-top:30px}
+.hwkick{font:700 13px var(--sans);color:var(--scrub);margin:0 0 6px}
+.hw h2.hwh{font-family:var(--serif);font-stretch:70%;text-transform:uppercase;font-weight:800;line-height:1.02;font-size:clamp(28px,3.6vw,42px);margin:0 0 10px}
+.hwlede{color:var(--muted);max-width:640px;margin:0 0 20px}
+.hwba{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:stretch}
+.hwold{border-radius:18px;padding:20px;border:1px solid var(--line);background:var(--surface)}
+.hwold h3,.hwhot h3{margin:0 0 12px;font:800 22px/1 var(--serif);font-stretch:70%;text-transform:uppercase}
+.hwold h3{color:var(--muted)}
+.hwtabs{display:flex;flex-wrap:wrap;gap:6px}
+.hwtabs span{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(200,16,46,.5)}
+.hwhot{border-radius:18px;padding:22px;background:var(--ir-grad);color:#fff;box-shadow:0 18px 40px -18px rgba(200,16,46,.75),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden}
+.hwhot::before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);pointer-events:none}
+.hwhot h3{font-size:30px;text-shadow:0 2px 10px rgba(0,0,0,.18);position:relative}
+.hwhot ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;position:relative}
+.hwhot li{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px}
+.hwhot li svg{width:20px;height:20px;flex:none;background:#fff;color:#c8102e;border-radius:50%;padding:3px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hwnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hwnum{padding:16px 18px;border-left:1px solid var(--line);transition:background .18s,color .18s;color:inherit;text-decoration:none}
+.hwnum:first-child{border-left:0}
+.hwnum b{display:block;font:800 clamp(30px,4.6vw,54px)/1 var(--serif);font-stretch:70%;background:var(--ir-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hwnum span{display:block;font-weight:700;font-size:clamp(12px,1.5vw,15px);margin-top:4px;overflow-wrap:anywhere}
+.hwnum small{display:block;color:var(--muted);font-size:12px}
+@media(hover:hover){a.hwnum:hover{background:var(--ir-grad);color:#fff}a.hwnum:hover b{background:none;color:#fff}a.hwnum:hover small{color:#ffe3e8}}
+.hwsrc{font-size:12px;color:var(--muted);margin:8px 0 0}
+.hwjoin{background:var(--ir-grad);color:#fff;border-radius:22px;padding:clamp(20px,3.5vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:20px 28px;align-items:center;box-shadow:0 20px 44px -20px rgba(200,16,46,.8),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden}
+.hwjoin[hidden]{display:none}
+.hwjoin::before{content:"";position:absolute;left:-80px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);pointer-events:none}
+.hwjoin .hwkick{color:#ffe3e8;position:relative}
+.hwjoin h2.hwh{font-size:clamp(28px,4vw,44px);margin:0 0 12px;position:relative;text-shadow:0 2px 12px rgba(0,0,0,.18)}
+.hwchips{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.hwchips span{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px}
+.hwchips svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hwctas{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:relative;min-width:240px}
+.hwgo{font:800 18px var(--sans);border:0;border-radius:999px;padding:16px 28px;background:#fff;color:#c8102e;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 10px 26px -8px rgba(0,0,0,.35);transition:transform .18s,box-shadow .18s}
+.hwgo:hover{transform:scale(1.05);box-shadow:0 14px 32px -8px rgba(0,0,0,.45)}
+.hwctas small{text-align:center;color:#ffe3e8;font-size:13px}
+.hwctas small button,.hwctas small a{background:none;border:0;color:#fff;font:700 13px var(--sans);text-decoration:underline;cursor:pointer;padding:0}
+@media(max-width:720px){.hwjoin{grid-template-columns:1fr}}
+@media(max-width:620px){
+.hw{margin:24px 0 6px}.hw + .hw{margin-top:22px}
+.hwkick{font-size:12px;margin-bottom:4px}
+.hw h2.hwh{font-size:24px;margin-bottom:6px}
+.hwlede{font-size:14px;margin-bottom:12px;line-height:1.45}
+.hwba{gap:8px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.hwold,.hwhot{padding:12px;border-radius:14px}
+.hwold h3{font-size:17px;margin-bottom:8px}.hwhot h3{font-size:19px;margin-bottom:8px}
+.hwtabs{gap:4px}.hwtabs span{font-size:10.5px;padding:3px 6px;border-radius:6px}
+.hwhot ul{gap:7px}.hwhot li{font-size:12.5px;gap:7px;align-items:flex-start;line-height:1.3}
+.hwhot li svg{width:15px;height:15px;padding:2px;margin-top:1px}
+.hwnum{padding:10px 6px 10px 9px}
+.hwnum b{font-size:26px}
+.hwnum span{font-size:11px;line-height:1.2;margin-top:3px}
+.hwnum small{display:none}
+.hwsrc{font-size:11px}
+.hwjoin{padding:16px;border-radius:16px;gap:14px}
+.hwjoin h2.hwh{font-size:24px;margin-bottom:10px}
+.hwchips{gap:5px}.hwchips span{font-size:11.5px;padding:4px 9px;gap:5px}.hwchips svg{width:13px;height:13px}
+.hwctas{min-width:0}.hwgo{font-size:17px;padding:14px 20px}
+}
+@media print{.hwjoin{display:none}}
 </style>
 </head>
 <body>
@@ -16458,6 +16520,7 @@ function renderHome() {
   <div class="nvtop"><div class="herotitle">${LOGO(40)}<h1>Project Infrared<button type="button" class="ver" id="verpill" aria-label="Version 1.0 patch notes">alpha v1.0</button></h1></div></div>
   <div class="nvhead"><div><p class="nvtag">A clear view of every Canadian specialty.</p><p class="nvlede">Training, matching, practice and how each field is changing, for every specialty and subspecialty, gathered in one place and kept up to date.</p></div><button type="button" class="nvmore" id="nvmore">Start exploring <span aria-hidden="true">↓</span></button></div>
  </section>
+ ${homeSections()}
  <h2 class="peek">Residency programs</h2><p class="note">Direct-entry residencies in the CaRMS R-1 match. Open one for a year-by-year breakdown, locations, and the specialties it leads to. A longer, redder bar means fewer seats per first-choice applicant in 2026: a harder match.</p>
  <div class="grid-cards rescards">${res}</div>
  <h2>Tools</h2>
@@ -16469,7 +16532,67 @@ function renderHome() {
   document.querySelectorAll("[data-res]").forEach((b) => (b.onclick = () => go("res-" + b.dataset.res)));
   document.getElementById("fmemcard").onclick = () => go("sub-fm-" + window.FMEM_IDX);
   wireVer();
+  wireHomeSections();
   initNightVision();
+}
+/* ---- Home: why Infrared, the numbers, and the free account ---- */
+const HW_SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const HW_ICO = {
+  ck: '<path d="m5 12 5 5 9-10"/>',
+  news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  dev: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+};
+// Canada-wide figures. Programs: CdnMD's count of the 2027 R-1 match listings (CaRMS publishes no program count).
+// Matched: CaRMS, Canadian medical graduates matched in the 2026 R-1 match, both iterations.
+const HW_CANADA = { programs: 636, matched: 2988 };
+function homeSections() {
+  const subs = S.reduce((a, s) => a + (s.subs || []).length, 0);
+  const n = (v) => v.toLocaleString("en-CA");
+  const why = `<section class="hw" aria-labelledby="hwwhy">
+  <p class="hwkick">Why Project Infrared</p>
+  <h2 class="hwh" id="hwwhy">Choosing a specialty shouldn't take twelve tabs</h2>
+  <p class="hwlede">What you need to compare specialties is spread across CaRMS reports, program sites, forums and word of mouth, and it keeps changing. Infrared gathers it, checks it and puts it side by side.</p>
+  <div class="hwba">
+   <div class="hwold"><h3>The usual way</h3><div class="hwtabs">${["CaRMS R-1 report.pdf", "Program website", "Reddit thread", "Salary survey", "Fellowship list", "A resident you know", "News you missed"].map((t) => `<span>${t}</span>`).join("")}</div></div>
+   <div class="hwhot"><h3>On Infrared</h3><ul>${["Training, match odds, jobs and income on one page", "Every figure tagged sourced, estimate or forecast", "Every specialty ranked on the same measures", "News on every specialty page", "Changes to your specialties, sent to you"].map((t) => `<li>${HW_SVG(HW_ICO.ck)}${t}</li>`).join("")}</ul></div>
+  </div>
+ </section>`;
+  const nums = `<section class="hw" aria-labelledby="hwnums">
+  <p class="hwkick">What's inside</p>
+  <h2 class="hwh" id="hwnums">Every Canadian specialty, in one place</h2>
+  <div class="hwnums">
+   <a class="hwnum" href="#explore"><b>${n(S.length)}</b><span>Specialties</span><small>Training, jobs, income, outlook</small></a>
+   <a class="hwnum" href="#explore"><b>${n(subs)}</b><span>Sub&shy;specialties</span><small>Fellowships and the path there</small></a>
+   <div class="hwnum"><b>${n(HW_CANADA.programs)}</b><span>Residency programs</span><small>Across Canada, 2027 match</small></div>
+   <div class="hwnum"><b>${n(HW_CANADA.matched)}</b><span>Students matched</span><small>Canadian grads, 2026 match</small></div>
+  </div>
+  <p class="hwsrc">Programs: 2027 R-1 match listings, counted by CdnMD. Matched: Canadian medical graduates in the 2026 R-1 match, from CaRMS.</p>
+ </section>`;
+  const join = `<section class="hw hwjoin" id="homejoin" aria-labelledby="hwjoin">
+  <div>
+   <p class="hwkick">Free account</p>
+   <h2 class="hwh" id="hwjoin">Medicine keeps changing. Don't be the last to know.</h2>
+   <div class="hwchips"><span>${HW_SVG(HW_ICO.news)}Live news for your specialties</span><span>${HW_SVG(HW_ICO.star)}Page changes tracked</span><span>${HW_SVG(HW_ICO.mail)}The Sunday newsletter</span><span>${HW_SVG(HW_ICO.bell)}CaRMS reminders</span><span>${HW_SVG(HW_ICO.dev)}Your work on any device</span></div>
+  </div>
+  <div class="hwctas"><button type="button" class="hwgo" id="hwsignup">Create a free account</button><small>Free, takes 30 seconds. Have one? <button type="button" id="hwlogin">Log in</button></small></div>
+ </section>`;
+  return why + nums + join;
+}
+function wireHomeSections() {
+  const su = document.getElementById("hwsignup"), li = document.getElementById("hwlogin");
+  // The Claude preview has no accounts, so these open the real site
+  const open = (v) => (hosted() ? openAcct(v) : window.open("https://projectinfrared.org/#account", "_blank", "noopener"));
+  if (su) su.onclick = () => open("signup");
+  if (li) li.onclick = () => open("login");
+  homeJoinShow();
+}
+// Members don't need the sign-up pitch
+function homeJoinShow() {
+  const j = document.getElementById("homejoin");
+  if (j) j.hidden = !!(hosted() && Acct.user);
 }
 /* ---- Home: night vision. Real figures sit in the dark; a red light reveals them. ---- */
 const NV_SHORT = { "Seats by field type": "Seats by field", "Happy with work-life balance": "Work-life", "IR groups seeing demand rise": "IR demand", "Fellowships covered": "Fellowships", "Income vs hours": "Income vs hours" };
@@ -17896,6 +18019,7 @@ function setTheme(t) {
 
 /* ---------- account: always a Log in button, or your name and initial once you're logged in ---------- */
 function topAcct() {
+  if (typeof homeJoinShow === "function") homeJoinShow();
   const w = $("#tbacct");
   if (!w) return;
   const lin = `<button type="button" class="tblogin" id="loginbtn" aria-label="Log in">${nico("user")}<span>Log in</span></button>`;
