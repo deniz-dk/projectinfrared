@@ -3219,8 +3219,40 @@ body.has-ctx main { margin: 0; }
 .metheme button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 4px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 600 0.84rem var(--sans); cursor: pointer; }
 .metheme button .nico { width: 16px; height: 16px; color: currentColor; }
 .metheme button[aria-pressed="true"] { background: var(--red-fill); color: #fff; }
-.melab { margin: 8px 10px 2px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-@media (max-width: 860px) { .memob { display: block; } }
+.melab { display: flex; align-items: center; gap: 10px; margin: 14px 2px 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.melab::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* ---------- the account menu: a red card with your name on top, tiles under it, like the Tools menu ---------- */
+#mepop { width: 340px; padding: 12px; border-color: rgba(255, 92, 142, 0.35); box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 92, 142, 0.12), 0 18px 40px -24px rgba(200, 16, 46, 0.7); }
+.mehero { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 14px; background: var(--ir-grad); color: #fff; text-decoration: none; box-shadow: 0 16px 32px -18px rgba(200, 16, 46, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.mehero::before { content: ""; position: absolute; z-index: -1; right: -70px; top: -90px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 66%); pointer-events: none; }
+.meav { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #c8102e; font: 800 1.35rem var(--sans); box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45); }
+.mehx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mehx b { font: 800 1.5rem/1 var(--serif); font-stretch: 70%; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mehx small { margin-top: 4px; font-size: 0.84rem; color: rgba(255, 255, 255, 0.88); }
+.mehx .mehi { margin: 0 0 4px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+.mego, .meghost { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 999px; padding: 8px 12px 8px 14px; font: 800 0.84rem var(--sans); text-decoration: none; cursor: pointer; }
+.mego { background: #fff; color: #c8102e; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.4); }
+.mego .nico { width: 14px; height: 14px; }
+.meghost { background: rgba(255, 255, 255, 0.18); color: #fff; padding: 8px 14px; }
+.meguest { flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 16px 16px; }
+.mekick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 4px 10px 4px 7px; }
+.mekick .nico { width: 14px; height: 14px; }
+.metitle { margin-top: 2px; font: 800 1.9rem/0.95 var(--serif); font-stretch: 70%; text-transform: uppercase; }
+.mesub { font-size: 0.86rem; line-height: 1.35; color: rgba(255, 255, 255, 0.9); }
+.meacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.metiles { display: grid; gap: 8px; margin-top: 10px; }
+.metiles .memob { display: none; }
+#mepop .ttile { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.meguest + .memob .ttile { margin-top: 10px; }
+.mefoot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.mefoot button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 1px solid transparent; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); font: 600 0.88rem var(--sans); cursor: pointer; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+.mefoot .nico { width: 16px; height: 16px; color: var(--scrub); }
+@media (hover: hover) {
+  .mefoot button:hover { background: var(--red-fill); color: #fff; box-shadow: var(--red-glow-up); }
+  .mefoot button:hover .nico { color: #fff; }
+}
+.mefoot button:focus-visible, .mego:focus-visible, .meghost:focus-visible { outline: 2px solid var(--scrub); outline-offset: 2px; }
+@media (max-width: 860px) { .memob { display: block; } .metiles .memob { display: grid; gap: 8px; } #mepop { width: auto; max-height: calc(100dvh - 76px); } }
 .mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .mhead b { font: 800 1.5rem/1 var(--serif); font-stretch: 70%; text-transform: uppercase; }
 .mhead span { display: inline-flex; align-items: center; gap: 2px; font-size: 0.86rem; font-weight: 600; color: var(--scrub); }
@@ -18181,7 +18213,7 @@ function topAcct() {
 const isPhone = () => { try { return matchMedia("(max-width: 860px)").matches; } catch (e) { return false; } };
 function acctExtras() {
   const n = shortlist().length, cur = ($("#themebtn") && $("#themebtn").dataset.t) || "auto";
-  return `<div class="memob"><button type="button" class="popitem" data-mx="favs">${nico("star")}<span><b>Favorites</b><small>${n ? n + " saved" : "None saved yet"}</small></span></button>
+  return `<div class="memob"><button type="button" class="ttile" data-mx="favs"><span class="ttico">${nico("star")}</span><span class="ttx"><strong>Favorites</strong><small>${n ? n + " saved" : "None saved yet"}</small></span></button>
     <p class="melab">Theme</p><div class="metheme" role="group" aria-label="Colour theme">${["auto", "light", "dark"].map((t) => `<button type="button" data-th="${t}" aria-pressed="${t === cur}">${nico({ light: "sun", dark: "moon" }[t] || t)}<span>${{ auto: "Auto", light: "Light", dark: "Dark" }[t]}</span></button>`).join("")}</div></div>`;
 }
 function wireAcctExtras(p) {
@@ -18202,7 +18234,11 @@ function openGuestMenu() {
   const item = (v, ic, t, sub) => real
     ? `<a class="popitem" href="https://projectinfrared.org/#account" target="_blank" rel="noopener">${nico(ic)}<span><b>${t}</b><small>${sub}</small></span></a>`
     : `<button type="button" class="popitem" data-go="${v}">${nico(ic)}<span><b>${t}</b><small>${sub}</small></span></button>`;
-  p.innerHTML = `${item("login", "user", "Log in", "Your profile, news and tracking")}${item("signup", "plus", "Create a free account", "Takes a minute")}${acctExtras()}`;
+  const act = (v, cls, t) => real
+    ? `<a class="${cls}" href="https://projectinfrared.org/#account" target="_blank" rel="noopener">${t}</a>`
+    : `<button type="button" class="${cls}" data-go="${v}">${t}</button>`;
+  p.innerHTML = `<div class="mehero meguest"><span class="mekick">${nico("user")}Free account</span><b class="metitle">Make Infrared yours</b><small class="mesub">Save favorites, keep your quiz results and get the Sunday news.</small>
+    <span class="meacts">${act("signup", "mego", `Create an account ${nico("chev")}`)}${act("login", "meghost", "Log in")}</span></div>${acctExtras()}`;
   p.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { closeAcctMenu(); openAcct(b.dataset.go); }));
   wireAcctExtras(p);
   p.hidden = false;
@@ -18215,12 +18251,13 @@ function openAcctMenu() {
   closeFavs();
   const p = $("#mepop"), u = Acct.user;
   const name = Acct.prefs.username || u.email.split("@")[0];
-  p.innerHTML = `<div class="mewho"><b>${gEsc(name)}</b><small>${shortlist().length} favorite${shortlist().length === 1 ? "" : "s"}</small></div>
-    <a class="popitem" href="#account">${nico("user")}<span><b>Profile</b><small>Quiz results, tiers, residency prep</small></span></a>
-    ${acctExtras()}
-    <button type="button" class="popitem" data-me="feedback">${nico("flag")}<span><b>Send feedback</b></span></button>
-    <button type="button" class="popitem" data-me="logout"><span><b>Log out</b></span></button>`;
+  const nf = shortlist().length;
+  p.innerHTML = `<div class="mehero"><span class="meav">${gEsc(name[0].toUpperCase())}</span><span class="mehx"><small class="mehi">Signed in as</small><b>${gEsc(name)}</b><small>${nf} favorite${nf === 1 ? "" : "s"} saved</small></span></div>
+    <div class="metiles"><a class="ttile" href="#account"><span class="ttico">${nico("user")}</span><span class="ttx"><strong>Your profile</strong><small>Quiz results, tiers, residency prep</small></span></a>
+    ${acctExtras()}</div>
+    <div class="mefoot"><button type="button" data-me="feedback">${nico("flag")}Send feedback</button><button type="button" data-me="logout">Log out</button></div>`;
   p.querySelectorAll("[data-me]").forEach((b) => (b.onclick = () => { closeAcctMenu(); b.dataset.me === "logout" ? acctLogout() : openAcct("feedback"); }));
+  p.querySelectorAll('a[href="#account"]').forEach((a) => a.addEventListener("click", () => closeAcctMenu()));
   wireAcctExtras(p);
   p.hidden = false;
   $("#mebtn").setAttribute("aria-expanded", "true");
