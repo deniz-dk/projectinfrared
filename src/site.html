@@ -1961,6 +1961,33 @@ h2.ussec {
   gap: 16px;
   align-items: start;
 }
+.provcmp{margin:2px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.provcmp>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.9rem;list-style:none;display:flex;align-items:center;gap:8px}
+.provcmp>summary::-webkit-details-marker{display:none}
+.provcmp>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.provcmp[open]>summary::after{transform:rotate(-135deg)}
+.provcmp .pcline{margin:0 14px 8px;font-size:.88rem}
+.pcfig{margin:0;padding:4px 14px 6px}
+.pcfig figcaption{font-size:.78rem;color:var(--muted);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.pckey{display:inline-flex;align-items:center;gap:5px}
+.pckey .pcdot,.pckey .pcband{position:static;transform:none}
+.pckey .pcband{display:inline-block;width:18px;height:4px}
+.pcrow{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 6.5em;align-items:center;gap:10px;font-size:.8rem;padding:3px 0;color:var(--muted)}
+.pcrow.on{color:var(--ink);font-weight:700}
+.pct{position:relative;height:14px;border-bottom:1px solid var(--line)}
+.pcband{position:absolute;top:4px;height:6px;border-radius:3px;background:var(--scrub);opacity:.5;min-width:4px}
+.pcdot{position:absolute;top:3px;width:8px;height:8px;border-radius:50%;background:var(--muted);transform:translateX(-4px);display:inline-block}
+.pcrow.on .pcdot{background:var(--scrub)}
+.pcrow.on .pcband{opacity:1}
+.pcrow.ca{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px;font-style:italic}
+.pcrow.ca .pcband{background:var(--muted)}
+.pcv{text-align:right;font-variant-numeric:tabular-nums}
+.pcv small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.pcrow.nd{color:var(--muted);font-weight:400}
+.pcnd{border-bottom:1px dashed var(--line);font-size:.74rem;font-style:italic;display:flex;align-items:center;height:14px}
+.provcmp .pcgrp{margin:0 14px 8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--scrub) 12%,transparent);font-size:.85rem;font-weight:600}
+.pcnote{margin:6px 14px 12px;font-size:.78rem;color:var(--muted)}
+@media(max-width:600px){.pcrow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5.5em;gap:6px}}
 .inctop.noplot {
   grid-template-columns: 1fr;
 }
@@ -8332,6 +8359,7 @@ const SRC = {
     "https://www.carms.ca/match/r-1-main-residency-match/program-descriptions/"
   ],
   cihi2425: ["CIHI National Physician Database 2024–25, Table A.3.3 (Ontario)","https://www.cihi.ca/en/physicians"],
+  provcihi: ["CIHI National Physician Database 2024–25, Table A.3.3 (all provinces)","https://www.cihi.ca/en/physicians"],
   paro: [
     "PARO–CAHO arbitration award 2024: salary and call stipend grids",
     "https://myparo.ca/arbitration-decision-2024/"
@@ -13098,6 +13126,34 @@ const ONT = {
   ent: {n:307,p20:298162,p40:513906,median:618612,p60:710950,p80:877725,mean100:678554},
   obgyn: {n:1092,p20:239921,p40:449884,median:525171,p60:598960,p80:784131,mean100:573226}
 };
+/* CIHI National Physician Database 2024–25, Table A.3.3, every province: [count of physicians, 60th percentile, 80th percentile].
+   CA = CIHI’s "selected jurisdictions" (all provinces but Saskatchewan, plus the Yukon). Saskatchewan doesn’t report this table; the Yukon is left out
+   because most of its physicians are short-term visitors. A province is missing where CIHI suppressed a small count. Ontario rows match ONT above. */
+const PROVNAME = {SK:"Saskatchewan",YT:"Yukon",BC:"British Columbia",AB:"Alberta",MB:"Manitoba",ON:"Ontario",QC:"Quebec",NB:"New Brunswick",NS:"Nova Scotia",PE:"Prince Edward Island",NL:"Newfoundland and Labrador",CA:"Canada"};
+const PROVPCT = {
+  fm: {NL:[767,269189,377338],PE:[276,278203,371287],NS:[1549,336479,462287],NB:[1075,305742,388330],QC:[10396,309218,395070],ON:[17870,422646,577006],MB:[1823,429771,634267],AB:[6466,373007,533084],BC:[8398,390970,513557],CA:[47842,374842,516458]},
+  im: {NL:[176,429841,636398],PE:[53,354967,598585],NS:[394,293719,544698],NB:[245,447197,654749],QC:[3309,454484,575069],ON:[6045,555001,830485],MB:[490,458061,703800],AB:[1609,463457,728528],BC:[1924,532680,751511],CA:[14004,502202,726393]},
+  cardiology: {NL:[13,736436,804083],NS:[44,386878,487788],NB:[36,587681,678833],QC:[530,600996,784275],ON:[812,1124730,1630500],MB:[49,791316,1176795],AB:[197,828381,1483575],BC:[197,983516,1229585],CA:[1855,837325,1274677]},
+  gi: {NS:[18,257399,550609],NB:[20,719545,884587],QC:[286,567692,661228],ON:[376,839300,1069728],MB:[20,696289,1005769],AB:[123,309277,736755],BC:[117,760591,982798],CA:[951,676696,885695]},
+  neurology: {NL:[15,283491,341965],NS:[30,335304,512057],NB:[25,353417,412393],QC:[342,348056,436466],ON:[591,407075,548082],MB:[61,392073,538229],AB:[186,282782,455541],BC:[220,444862,548256],CA:[1450,387666,520129]},
+  psych: {NL:[90,319892,350822],PE:[30,300437,424695],NS:[223,283812,369680],NB:[104,436162,531543],QC:[1298,409681,532829],ON:[2386,348433,504118],MB:[219,308719,515170],AB:[723,426402,623496],BC:[935,374813,518484],CA:[5916,377931,527001]},
+  peds: {NL:[109,323694,391909],PE:[29,178231,387170],NS:[155,237573,375838],NB:[99,289230,359042],QC:[823,394874,484449],ON:[1898,390411,527092],MB:[165,282967,489421],AB:[595,344973,481986],BC:[568,381978,492729],CA:[4331,380483,501740]},
+  derm: {NL:[11,620136,935063],NS:[26,421747,648779],NB:[15,507755,806625],QC:[216,398849,549079],ON:[267,482175,723977],MB:[19,890609,1284384],AB:[90,1074357,1999473],BC:[102,464523,621884],CA:[731,489669,732843]},
+  pmr: {NS:[13,267482,334143],NB:[16,452547,456292],QC:[104,384793,528656],ON:[269,432786,614296],MB:[19,707847,929717],AB:[114,503400,755549],BC:[102,333042,447705],CA:[636,414277,611591]},
+  anesthesia: {NL:[94,458558,547335],PE:[51,34719,96825],NS:[203,326519,433698],NB:[119,510850,635952],QC:[850,533815,617541],ON:[1627,642268,798512],MB:[177,506910,615020],AB:[498,511647,647460],BC:[725,572626,708171],CA:[4186,570315,706516]},
+  gensurg: {NL:[63,434278,638432],PE:[23,322125,689968],NS:[96,516691,649506],NB:[61,543780,727139],QC:[588,567761,672574],ON:[1018,648733,872505],MB:[129,542340,757660],AB:[235,641648,798186],BC:[316,602626,726125],CA:[2461,607742,789623]},
+  cardiacsurg: {NL:[14,628565,660647],NS:[30,512835,518662],NB:[28,652749,922691],QC:[116,564297,714456],ON:[167,864436,1129592],MB:[40,82346,605671],AB:[32,974448,1199289],BC:[103,906540,1277000],CA:[513,760121,1007692]},
+  urology: {NL:[15,740553,811896],NS:[37,720402,877675],NB:[24,610835,813899],QC:[196,516503,619313],ON:[357,690321,869084],MB:[24,727573,1030000],AB:[65,810834,1045860],BC:[114,728884,935279],CA:[825,652166,847794]},
+  orthopedics: {NL:[35,460719,610072],PE:[12,695366,764944],NS:[90,512835,519237],NB:[55,507665,672042],QC:[381,515361,618162],ON:[695,741171,994569],MB:[80,638931,826893],AB:[213,671947,798583],BC:[286,571762,716077],CA:[1799,603346,816957]},
+  plastics: {NS:[23,517763,537821],NB:[17,513560,781956],QC:[121,430175,583284],ON:[291,524226,753786],MB:[21,354772,645391],AB:[79,509226,724542],BC:[132,505296,663034],CA:[672,515778,720461]},
+  neurosurgery: {NS:[12,512835,518261],NB:[10,627248,788375],QC:[91,490598,638847],ON:[136,881421,1193853],MB:[18,219064,251697],AB:[43,523316,988775],BC:[55,884495,1026094],CA:[364,646563,988201]},
+  ophthalmology: {NL:[26,1067089,1738928],NS:[63,804960,1300112],NB:[38,1185757,1404806],QC:[359,786673,1038931],ON:[523,1053228,1608462],MB:[39,859753,1855494],AB:[140,1642065,2645423],BC:[240,1187611,1686313],CA:[1399,1033761,1553381]},
+  ent: {NL:[14,854621,894335],NS:[38,517752,778692],NB:[29,569976,738477],QC:[257,496305,626861],ON:[307,710950,877725],MB:[26,628549,770079],AB:[82,758542,1224202],BC:[104,723620,884115],CA:[847,626737,843280]},
+  obgyn: {NL:[64,398906,559969],PE:[13,478500,507564],NS:[101,391357,548765],NB:[75,403532,479308],QC:[551,450707,532854],ON:[1092,598960,784131],MB:[110,551503,677200],AB:[283,567668,793662],BC:[381,512797,646458],CA:[2610,524864,680695]},
+  surg: {NL:[243,531848,709904],PE:[71,475018,733268],NS:[490,514704,642513],NB:[337,547968,741121],QC:[2660,523447,666565],ON:[4586,685748,928048],MB:[487,553348,782327],AB:[1172,687251,984461],BC:[1731,629931,869665],CA:[11490,619000,855262]},
+};
+/* Specialties CIHI doesn’t list separately use the closest group it does. Imaging, lab and mixed-background fields get no comparison. */
+const PROVROW = {nephrology:"im",endo:"im",rheum:"im",heme:"im",medonc:"im",id:"im",geri:"im",allergy:"im",respirology:"im",pedsneuro:"peds",vascular:"surg"};
 /* PARO–CAHO resident salaries, PGY1–9, effective July 1, 2025. */
 const PGYPAY = [73367.35,79669.97,85564.01,92700.65,98566.96,104167.39,109250.12,115826.24,120082.47];
 /* Royal College Employment Study 2019: [no job at certification, respondents]. */
@@ -15515,10 +15571,34 @@ const noDist = (name) => `<figure class="dist nodist"><div class="nodata"><b>No 
 const incomeTop = (cards, plot, note) => `<div class="inctop${plot ? "" : " noplot"}"><div class="statrow">${cards}</div>${plot}</div><p class="note">${note}</p>`;
 /* Shown at the top of every Income tab */
 const ONTARIO_NOTE = `<div class="callout provnote"><svg class="warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 1.8 20.5h20.4L12 3.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg><span><b>Ontario only.</b> These figures are for Ontario. We’re working on adding estimates and financial breakdowns for the other provinces.</span></div>`;
+function provCompare(sp) {
+  const key = PROVPCT[sp.id] ? sp.id : PROVROW[sp.id],
+    P = key && PROVPCT[key],
+    head = `<details class="provcmp"><summary>Compare provinces</summary>`;
+  if (!P || !P.ON) {
+    const lab = ["radiology", "nucmed", "pathology", "neuropath"].includes(sp.id);
+    return `${head}<p class="pcline"><b>No data.</b> CIHI doesn’t publish ${sp.name} by province${lab ? ", and it leaves imaging and laboratory specialists out of its payment figures" : ", and it has no group that fits it"}.</p></details>`;
+  }
+  const grp = { im: "internal medicine", peds: "pediatrics", surg: "surgical specialties" }[key],
+    ALL = ["BC", "AB", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL", "YT"],
+    has = ALL.filter((k) => P[k]).sort((x, y) => P[y][1] - P[x][1]),
+    none = ALL.filter((k) => !P[k]),
+    top = Math.max(...Object.values(P).map((v) => v[2])) * 1.06,
+    pct = (v) => ((v / top) * 100).toFixed(1),
+    on = P.ON,
+    ca = P.CA,
+    why = (k) => (k === "SK" ? "Not reported" : k === "YT" ? "Mostly visiting physicians" : "Not published or too few physicians"),
+    row = (k) =>
+      P[k]
+        ? `<div class="pcrow${k === "ON" ? " on" : ""}${k === "CA" ? " ca" : ""}"><span class="pcn">${PROVNAME[k]}</span><span class="pct"><i class="pcband" style="left:${pct(P[k][1])}%;width:${(pct(P[k][2]) - pct(P[k][1])).toFixed(1)}%" title="${PROVNAME[k]}: ${P[k][0].toLocaleString()} physicians, 60th percentile ${fmtM(P[k][1])}, 80th ${fmtM(P[k][2])}"></i></span><span class="pcv">${fmtM(P[k][1])}–${fmtM(P[k][2])}</span></div>`
+        : `<div class="pcrow nd"><span class="pcn">${PROVNAME[k]}</span><span class="pct pcnd">${why(k)}</span><span class="pcv">No data</span></div>`,
+    d = Math.round(((on[1] - ca[1]) / ca[1]) * 100);
+  return `${head}${grp ? `<p class="pcgrp">Showing all of ${grp}, not ${sp.name} alone. CIHI doesn’t list ${sp.name} separately${key === "im" ? "; its internal medicine figures include nephrology and most other internal medicine subspecialties" : ""}.</p>` : ""}<p class="pcline">${grp ? `For ${grp}, Ontario’s` : "Ontario’s"} 60th–80th percentile is ${fmtM(on[1])}–${fmtM(on[2])}, against ${fmtM(ca[1])}–${fmtM(ca[2])} across Canada. Its 60th percentile is ${Math.abs(d)}% ${d >= 0 ? "above" : "below"} Canada’s.</p><figure class="pcfig"><figcaption>60th to 80th percentile of gross clinical payments${grp ? `, all ${grp}` : ""}, 2024–25</figcaption>${has.map(row).join("")}${none.map(row).join("")}${ca ? row("CA") : ""}</figure><p class="pcnote">Each line runs from a typical full-time physician (60th percentile) to a busy one (80th), counting everyone who billed. Smaller provinces have more part-time and visiting physicians, which pulls their lines down. Saskatchewan doesn’t report these figures, the Yukon’s are mostly short-term visiting physicians so they aren’t comparable, and CIHI publishes nothing where a province has no physicians in the field or too few to report. Everything else on this page is Ontario’s OHIP system. ${src("provcihi")}</p></details>`;
+}
 function moneyTab(sp) {
   const M = specModel(sp),
     I = income(sp);
-  return `${ONTARIO_NOTE}<h3>What ${sp.name} pays in Ontario</h3>${reportedBlock(sp)}
+  return `${ONTARIO_NOTE}<h3>What ${sp.name} pays in Ontario</h3>${provCompare(sp)}${reportedBlock(sp)}
  <h3>Streams of income breakdown</h3>${streamsTable(M, "Busy year")}
  <p class="note">${I.src === "cihi" ? `The public total is the 80th percentile of Ontario billings. ` : I.src === "pub" ? `The public total is the 80th percentile of the published distribution. ` : I.src === "est" ? `The public total is the busy end of the estimated range. ` : ""}${sp.cihiNat && I.src === "cihi" ? `National per-FTE average (CIHI 2023–24): ${fmt(sp.cihiNat)} <span class="tag s">Sourced</span>. ` : ""}Typical overhead: ${sp.ovh[0]}–${sp.ovh[1]}% <span class="tag e">Estimate</span>.</p>
  ${billTable(sp, M, "OHIP billing code breakdown")}${shiftCalc(sp)}${hoursTable(sp, M)}${srcList([I.src === "cihi" ? "cihi2425" : null, "rel"].filter(Boolean).concat(SPEC_SRC[sp.id] || []))}${locumSection(sp)}${privateSection(sp)}
