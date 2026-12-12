@@ -4055,7 +4055,7 @@ const S = [
     good: ["Stable, predictable income that doesn’t depend on OR time or referrals drying up.","Intellectually satisfying physiology, with long relationships with patients.","An above-average Ontario fee increase in 2026 (5.56%, versus a 5.37% average)."],
     bad: ["Patients are very sick, often diabetic, and many decline slowly; withdrawal-of-dialysis conversations are common.","Dialysis rounds are repetitive, with the same patients reviewed week after week.","Income plateaus: it’s hard to scale beyond your patient panel."],
     us: ["US nephrology pays roughly US$350k–450k, more with dialysis-company joint ventures.","US nephrology fellowships are less competitive than many Canadians expect."],
-    subs: [{name:"Transplant Nephrology",len:"1 yr (AFC)",comp:"Moderate",market:"Academic transplant centres only (Toronto, Hamilton, London, Ottawa, Kingston); jobs open rarely.",money:"Moderate, largely academic income, with fewer dialysis-based payments than general nephrology.",inc:"$690k–990k",real:"Immunosuppression management, rejection workups and long-term follow-up with transplant surgeons.",good:"Patients who get their lives back after years on dialysis.",bad:"Few jobs, concentrated in a handful of centres.",us:"Similar US structure, with more transplant centres.",tag:"E",out:"→ Transplant numbers depend on donation policy and xenotransplant research."},{name:"Glomerular Diseases",len:"1 yr (AFC)",comp:"Low",market:"Academic centres, often within general nephrology departments.",money:"Moderate billing through clinic visits and biopsies.",inc:"$630k–900k",real:"Kidney biopsies, immunosuppression for glomerular disease, and collaboration with rheumatology.",good:"An intellectually rich niche with new targeted therapies.",bad:"A small academic field with few dedicated jobs.",us:"US glomerular disease specialists are mostly academic, with pay similar to general nephrology.",tag:"S",out:"→ Steady academic niche."},{name:"Home Dialysis",len:"Optional",comp:"Low",market:"Growing, because provinces push home dialysis for cost and quality reasons.",money:"The same dialysis payments, with fewer in-centre rounds and a better lifestyle.",inc:"$830k–1.17M",real:"Running peritoneal dialysis and home hemodialysis programs, training patients and managing complications remotely.",good:"A better lifestyle than in-centre dialysis work, with more independent patients.",bad:"Programs are small, so dedicated jobs are limited.",us:"US home dialysis programs are growing, often run by dialysis companies.",tag:"E",out:"↗ Provinces push home dialysis for cost reasons."},{name:"Interventional Nephrology",len:"Optional",comp:"Low",market:"Rare in Canada; most dialysis access procedures are done by interventional radiology or vascular surgery.",money:"A procedural add-on to nephrology income, billed per access procedure.",inc:"$830k–1.17M",real:"Dialysis access procedures (angioplasty of fistulas, catheter placement).",good:"Procedures within nephrology, which is otherwise mostly cognitive.",bad:"Overlap with interventional radiology and vascular surgery.",us:"More common in the US, where nephrologists often run access centres.",tag:"E",out:"→ Small niche, with some scope overlap."}],
+    subs: [{name:"Transplant Nephrology",len:"1 yr (AFC)",comp:"Moderate",market:"Academic transplant centres only (Toronto, Hamilton, London, Ottawa, Kingston); jobs open rarely.",money:"Moderate, largely academic income, with fewer dialysis-based payments than general nephrology.",inc:"$430k–620k",real:"Immunosuppression management, rejection workups and long-term follow-up with transplant surgeons.",good:"Patients who get their lives back after years on dialysis.",bad:"Few jobs, concentrated in a handful of centres.",us:"Similar US structure, with more transplant centres.",tag:"E",out:"→ Transplant numbers depend on donation policy and xenotransplant research."},{name:"Glomerular Diseases",len:"1 yr (AFC)",comp:"Low",market:"Academic centres, often within general nephrology departments.",money:"Moderate billing through clinic visits and biopsies.",inc:"$390k–560k",real:"Kidney biopsies, immunosuppression for glomerular disease, and collaboration with rheumatology.",good:"An intellectually rich niche with new targeted therapies.",bad:"A small academic field with few dedicated jobs.",us:"US glomerular disease specialists are mostly academic, with pay similar to general nephrology.",tag:"S",out:"→ Steady academic niche."},{name:"Home Dialysis",len:"Optional",comp:"Low",market:"Growing, because provinces push home dialysis for cost and quality reasons.",money:"The same dialysis payments, with fewer in-centre rounds and a better lifestyle.",inc:"$520k–730k",real:"Running peritoneal dialysis and home hemodialysis programs, training patients and managing complications remotely.",good:"A better lifestyle than in-centre dialysis work, with more independent patients.",bad:"Programs are small, so dedicated jobs are limited.",us:"US home dialysis programs are growing, often run by dialysis companies.",tag:"E",out:"↗ Provinces push home dialysis for cost reasons."},{name:"Interventional Nephrology",len:"Optional",comp:"Low",market:"Rare in Canada; most dialysis access procedures are done by interventional radiology or vascular surgery.",money:"A procedural add-on to nephrology income, billed per access procedure.",inc:"$520k–730k",real:"Dialysis access procedures (angioplasty of fistulas, catheter placement).",good:"Procedures within nephrology, which is otherwise mostly cognitive.",bad:"Overlap with interventional radiology and vascular surgery.",us:"More common in the US, where nephrologists often run access centres.",tag:"E",out:"→ Small niche, with some scope overlap."}],
     out: {m:0,j:1,tech:"SGLT2 inhibitors and new drugs slowing CKD, home dialysis growth, wearable artificial kidney research, xenotransplantation research.",money:"Ontario gave nephrology a 5.56% increase in 2026, slightly above average. Dialysis volume grows with diabetes and aging, and dialysis-based payments keep income stable.",risks:"Better drugs (SGLT2 inhibitors and newer agents) could slow the growth in dialysis patients over time.",verdict:"Stable and predictable income, with steady demand and good job availability outside Toronto."}
   },
   {
@@ -7995,7 +7995,7 @@ const USO = {
 const GUIDES = {
   calc: {
     title: "Take-home calculator",
-    html: "<p class=\"lede\">A rough model. Gross, minus overhead, then corporate tax on what you keep in the corporation and personal tax on what you take out as salary. Uses approximate 2026 Ontario combined rates.</p><div class=\"calc\"><div><label for=\"g\">Gross billings ($)</label><input id=\"g\" type=\"number\" value=\"600000\"></div><div><label for=\"o\">Overhead (%)</label><input id=\"o\" type=\"number\" value=\"20\"></div><div><label for=\"d\">Salary you take out ($)</label><input id=\"d\" type=\"number\" value=\"250000\"></div></div><div class=\"tw\"><table id=\"calcout\"></table></div><p class=\"note\">Approximate. Ignores CPP, dividends, deductions and credits.</p>"
+    html: "<p class=\"lede\">A rough model. Gross, minus overhead, then corporate tax on what you keep in the corporation and personal tax on what you take out as salary. Uses approximate 2026 Ontario combined rates.</p><div class=\"calc\"><div><label for=\"g\">Gross billings ($)</label><input id=\"g\" type=\"number\" value=\"600000\"></div><div><label for=\"o\">Overhead (%)</label><input id=\"o\" type=\"number\" value=\"20\"></div><div><label for=\"d\">Salary you take out ($)</label><input id=\"d\" type=\"number\" value=\"250000\"></div></div><div class=\"tw\"><table id=\"calcout\"></table></div><p class=\"note\">Approximate. Counts the basic personal amounts but ignores CPP, the Ontario Health Premium, dividends and other deductions and credits.</p>"
   }
 };
 /* Every source: key → [label, url]. */
@@ -8013,6 +8013,7 @@ const SRC = {
   khscart: ["Kingston Health Sciences Centre: CAR-T therapy now available at KHSC","https://kingstonhsc.ca/node/4484"],
   fee26: ["Ontario Ministry of Health: Value changes to fee schedule codes, effective April 1, 2026 (INFOBulletin 260304)","https://www.ontario.ca/files/2026-04/moh-price-adjusted-fee-codes-en-2026-04-01.pdf"],
   omapall: ["OMA: OHIP Payments for Palliative Care Services, quick reference guide (2023)","https://www.oma.org/siteassets/oma/media/pagetree/pps/billing/ohip/ohip-payments-for-palliative-care-services.pdf"],
+  bcmsp25: ["BC Ministry of Health: MSP Physician Resource Report, 2015–16 to 2024–25 (fee-for-service payments by specialty)","https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/medical-services-plan/msp_physician_resource_report_20152016_to_20242025.pdf"],
   agbill16: ["Auditor General of Ontario: 2016 Annual Report, Section 3.11 Physician Billing","https://auditor.on.ca/en/content/annualreports/arreports/en16/v1_311en16.pdf"],
   cbc1m16: ["CBC News: Ontario health minister says more than 500 doctors billed over $1.00M (2016)","https://amp.cbc.ca/news/canada/toronto/ontario-health-minister-announcement-1.3548332"],
   oarvalue: ["Ontario Association of Radiologists: Radiologists deliver important value (2019)","https://oarinfo.ca/news/2019/05/radiologists-deliver-important-value"],
@@ -9613,32 +9614,32 @@ const SUBBILL = {
     note: "",
     why: "Transplant nephrologists are academic, with large clinics and post-transplant premiums.",
     full: true,
-    busy: 990000,
-    ft: 690000
+    busy: 620000,
+    ft: 430000
   },
   "nephrology|1": {
     rows: [["A165","Consultation",180.75,9.2,0,""],["A163","Medical specific assessment",95.95,45.8,0,""],["G860","Hospital haemodialysis supervision",135.8,27.5,0,""],["—","Academic income",1086.9565,1,1,"flat"]],
     note: "",
     why: "Glomerular disease is a clinic-based niche with long visits and some kidney biopsies.",
     full: true,
-    busy: 900000,
-    ft: 630000
+    busy: 560000,
+    ft: 390000
   },
   "nephrology|2": {
     rows: [["G860","Dialysis team fee, per patient-week",135.8,60,0,""],["A165","Consultation",180.75,6,1,""],["A163","Medical specific assessment",95.95,30,1,""]],
     note: "",
     why: "Home dialysis nephrologists bill per-patient team fees for peritoneal and home hemodialysis patients, which scale with program size.",
     full: true,
-    busy: 1170000,
-    ft: 830000
+    busy: 730000,
+    ft: 520000
   },
   "nephrology|3": {
     rows: [["R852","Peritoneal dialysis catheter insertion",352.5,1,0,""],["G860","Dialysis team fee, per patient-week",135.8,40,1,""],["A165","Consultation",180.75,8,1,""]],
     note: "",
     why: "Interventional nephrologists add catheter insertion, fistula procedures and kidney biopsies to a dialysis practice.",
     full: true,
-    busy: 1170000,
-    ft: 830000
+    busy: 730000,
+    ft: 520000
   },
   "endo|0": {
     rows: [["A155","Consultation",172.95,20,0,""],["A153","Medical specific assessment",95.95,60,0,""],["J149","Ultrasound guidance for thyroid biopsy",56.45,6,0,""]],
@@ -14054,6 +14055,10 @@ const PRIV_GATED = /fertility|IVF|oculoplastic|facial plastics|sleep lab|ketamin
 const privAddOns = (streams, sub) =>
   (streams || []).filter((r) => PRIV_RE.test(r[0]) && (sub || !PRIV_GATED.test(r[0]))).reduce((a, r) => a + privEst(r[0], r[2]) * Math.min(1, (r[1] || 3) / 5), 0);
 const incStarsOf = (v) => (v >= 1000000 ? 5 : v >= 750000 ? 4 : v >= 560000 ? 3 : v >= 450000 ? 2 : 1);
+/* The dollar figure behind each specialty's income stars (busy public income plus half the private add-ons), set by
+   setIncomeStars. Tier ranking uses it to order specialties with the same weighted score, so a ranking on income alone
+   follows income rather than the alphabet within each star level. */
+const INCV = {};
 /* Work-life stars where CMA data exists, led by hours: weekly hours excluding call count for half, on-call hours in
    direct patient care for a quarter and the share satisfied with work-life balance for a quarter, rounded to the nearest star
    (a result exactly halfway rounds down when on-call work is heavy). */
@@ -14105,7 +14110,7 @@ function setIncomeStars() {
     // Estimates can't outscore the data: estimated work-life ratings are capped at 4 stars
     else if (OV[sp.id]) OV[sp.id].r[1] = Math.min(OV[sp.id].r[1], 4);
     const I = income(sp);
-    if (I.busy && OV[sp.id]) OV[sp.id].r[0] = incStarsOf(I.busy + 0.5 * privAddOns(sp.streams));
+    if (I.busy && OV[sp.id]) OV[sp.id].r[0] = incStarsOf((INCV[sp.id] = I.busy + 0.5 * privAddOns(sp.streams)));
     (sp.subs || []).forEach((x, i) => {
       const k = sp.id + "|" + i,
         SB = SUBBILL[k],
@@ -14151,8 +14156,8 @@ let MYW = (() => {
 const activeW = () => (MYW.on ? MYW.w : TIER_DEF);
 function tierRank(w) {
   const sc = S.map((s) => [s.id, tierFactors(s.id).reduce((a, v, i) => a + v * w[i], 0)]).sort(
-    (a, b) => b[1] - a[1] || (OV[b[0]] || { r: [] }).r[0] - (OV[a[0]] || { r: [] }).r[0] || (a[0] < b[0] ? -1 : 1),
-  ); // ties go to the higher income rating
+    (a, b) => b[1] - a[1] || (INCV[b[0]] || 0) - (INCV[a[0]] || 0) || (a[0] < b[0] ? -1 : 1),
+  ); // ties go to the higher income (the dollar figure behind the income stars)
   const T = {},
     n = sc.length;
   sc.forEach(([id, v], k) => (T[id] = { t: k < Math.round(n / 4) ? 4 : k < Math.round(n / 2) ? 3 : k < Math.round((3 * n) / 4) ? 2 : 1, v, k }));
@@ -15050,12 +15055,33 @@ const AG16 = {
   radonc: [448000, 611000, "Radiation oncologist"], medonc: [439000, 541000, "Medical oncologist"], critcare: [396000, 618000, "Critical care medicine specialist"],
   respirology: [351000, 649000, "Respirologist"], allergy: [321000, 732000, "Clinical immunologist"], rheum: [304000, 551000, "Rheumatologist"],
   heme: [304000, 520000, "Hematologist"], endo: [288000, 575000, "Endocrinologist"], geri: [266000, 470000, "Geriatric medicine specialist"],
-  id: [217000, 437000, "Infectious diseases specialist"], occmed: [80000, 296000, "Occupational medicine specialist"],
+  id: [217000, 437000, "Infectious diseases specialist"],
 };
+/* Occupational medicine was taken out of AG16: most of its income is paid by employers and the WSIB, not OHIP, so an OHIP-only
+   distribution (median $80,000 in 2014–15) badly understates it. It uses the reasoned estimate in its S entry instead. */
 /* Bringing 2014–15 figures forward: across the 19 specialties with both an Auditor General 2014–15 median and a CIHI 2024–25 median,
    the median rose by a factor of 1.46 (middle half 1.33–1.55). Emergency medicine is left out because most Ontario emergency
    physicians are paid through ED alternate funding agreements, which OHIP payment data largely misses. */
 const AG_ADJ = 1.456;
+/* British Columbia MSP fee-for-service payments, 2024–25 (Physician Resource Report): number of specialists paid and total paid.
+   Used to re-centre the Auditor General distribution for medical subspecialties whose Ontario 2014–15 median no longer fits:
+   Ontario cut nephrology's chronic disease premium in 2015, and newer data put these groups well below their adjusted 2014–15 figures.
+   Ontario medians ran 1.06× BC's average payment per physician in 2024–25 across the specialties both report cleanly
+   (cardiology 1.11, gastroenterology 1.05, dermatology 1.00, psychiatry 1.06, internal medicine 1.17). */
+const BC25 = {
+  nephrology: [97, 43622543, "nephrologists"], endo: [95, 39313392, "endocrinologists"], respirology: [124, 49010493, "respirologists"],
+  rheum: [115, 52944847, "rheumatologists"], allergy: [46, 21977246, "clinical immunologists and allergists"],
+};
+const BC_ADJ = 1.06;
+/* Median and 90th percentile used for an Auditor General specialty: the 2014–15 points × AG_ADJ, or, where BC25 has the
+   specialty, a median of BC's 2024–25 payment per physician × BC_ADJ with the Auditor General's 90th-to-median spread kept. */
+function agPts(id) {
+  const A = AG16[id], B = BC25[id];
+  if (!A) return null;
+  if (!B) return [[50, A[0] * AG_ADJ], [90, A[1] * AG_ADJ]];
+  const m = (B[1] / B[0]) * BC_ADJ;
+  return [[50, m], [90, (m * A[1]) / A[0]]];
+}
 function pubAt(P, p) {
   const Z = P.pts.map((k) => zq(k[0] / 100)),
     L = P.pts.map((k) => Math.log(k[1])),
@@ -15075,8 +15101,8 @@ function income(sp) {
   }
   const A = AG16[sp.id];
   if (A) {
-    const Pa = { pts: [[50, A[0] * AG_ADJ], [90, A[1] * AG_ADJ]] };
-    return { src: "est", ag: true, lo: pubAt(Pa, 60), ft: pubAt(Pa, 60), busy: pubAt(Pa, 80) };
+    const Pa = { pts: agPts(sp.id) };
+    return { src: "est", ag: true, bc: !!BC25[sp.id], lo: pubAt(Pa, 60), ft: pubAt(Pa, 60), busy: pubAt(Pa, 80) };
   }
   const o = ONT[sp.id];
   if (o)
@@ -15154,8 +15180,8 @@ function reportedBlock(sp) {
   if (I.src === "est")
     return incomeTop(
       `<div class="stat"><b>${fmtM(I.lo)}</b><span>Full-time Ontario gross <span class="tag e">Estimate</span></span></div><div class="stat"><b>${fmtM(I.busy)}</b><span>Busy Ontario gross <span class="tag e">Estimate</span></span></div>`,
-      AG16[sp.id] ? distPlot(sp.id, [[50, AG16[sp.id][0] * AG_ADJ], [90, AG16[sp.id][1] * AG_ADJ]], { tag: '<span class="tag e">Adjusted to 2024–25</span>' }) : noDist(sp.name),
-      `${AG16[sp.id] ? `The chart is based on the most recent published Ontario distribution: in its 2016 audit the Auditor General reported, from ICES data, a median OHIP payment of ${fmt(AG16[sp.id][0])} and a 90th percentile of ${fmtM(AG16[sp.id][1])} for ${AG16[sp.id][2].toLowerCase()}s in 2014–15 ${src("agbill16")}. To bring it to today, both points are multiplied by 1.46: the typical rise in medians between that audit and CIHI’s 2024–25 figures across the 19 specialties that appear in both (the middle half rose 1.33–1.55×), giving a median of about ${fmtM(AG16[sp.id][0] * AG_ADJ)} and a 90th percentile of about ${fmtM(AG16[sp.id][1] * AG_ADJ)}. That makes the chart an adjusted estimate, and physicians paid partly through alternate funding plans or stipends may still be undercounted. The two cards are this adjusted distribution’s 60th percentile (full-time) and 80th percentile (busy). ` : ""}${AG16[sp.id] ? "" : `CIHI’s Ontario table doesn’t publish ${sp.name} separately, so the full-time and busy figures are reasoned from fee codes, funding plans, job postings and physician reports.`} ${INCOME_WHY[sp.id] || ""} These cover public income only; private work and other add-ons are listed separately below.`,
+      AG16[sp.id] ? distPlot(sp.id, agPts(sp.id), { tag: '<span class="tag e">Adjusted to 2024–25</span>' }) : noDist(sp.name),
+      `${AG16[sp.id] ? `The chart is based on the most recent published Ontario distribution: in its 2016 audit the Auditor General reported, from ICES data, a median OHIP payment of ${fmt(AG16[sp.id][0])} and a 90th percentile of ${fmtM(AG16[sp.id][1])} for ${AG16[sp.id][2].toLowerCase()}s in 2014–15 ${src("agbill16")}. ${BC25[sp.id] ? `British Columbia publishes newer payments for ${BC25[sp.id][2]} on their own${sp.id === "nephrology" ? ", and Ontario’s figure has likely fallen since 2014–15: in 2015 it stopped paying nephrologists the chronic disease premium (E078) on their visits" : ""}, so the chart keeps the Auditor General’s spread but is re-centred on British Columbia’s 2024–25 payments, the most recent published figure for this specialty alone: ${BC25[sp.id][0]} ${BC25[sp.id][2]} were paid ${fmtM(BC25[sp.id][1])} fee-for-service, about ${fmtM(BC25[sp.id][1] / BC25[sp.id][0])} each ${src("bcmsp25")}. Ontario medians ran about 1.06× BC’s per-physician payment in 2024–25 across the specialties both report cleanly, giving a median of about ${fmtM(agPts(sp.id)[0][1])} and a 90th percentile of about ${fmtM(agPts(sp.id)[1][1])}.` : `To bring it to today, both points are multiplied by 1.46: the typical rise in medians between that audit and CIHI’s 2024–25 figures across the 19 specialties that appear in both (the middle half rose 1.33–1.55×), giving a median of about ${fmtM(agPts(sp.id)[0][1])} and a 90th percentile of about ${fmtM(agPts(sp.id)[1][1])}.`} That makes the chart an adjusted estimate, and physicians paid partly through alternate funding plans or stipends may still be undercounted. The two cards are this adjusted distribution’s 60th percentile (full-time) and 80th percentile (busy). ` : ""}${AG16[sp.id] ? "" : `CIHI’s Ontario table doesn’t publish ${sp.name} separately, so the full-time and busy figures are reasoned from fee codes, funding plans, job postings and physician reports.`} ${INCOME_WHY[sp.id] || ""} These cover public income only; private work and other add-ons are listed separately below.`,
     );
   return "";
 }
@@ -17195,17 +17221,22 @@ function addSiteFoot() {
   m.appendChild(f);
 }
 /* PRIVACY-JS-END */
+/* Ontario combined federal + provincial marginal rates for 2026 (federal lowest rate 14%), including the Ontario surtax and the
+   federal basic personal amount phase-out between $181,440 and $258,482. The first band is the income the two basic personal
+   amounts cover (about $2,959 of credits at 19.05%). CPP contributions and the Ontario Health Premium are not included. */
 function persTax(x) {
   const br = [
-    [16000, 0],
-    [53000, 0.2005],
-    [58500, 0.2415],
-    [107000, 0.2965],
-    [117000, 0.3148],
-    [150000, 0.3791],
-    [181000, 0.4341],
-    [220000, 0.4641],
-    [258000, 0.4797],
+    [15533, 0],
+    [53891, 0.1905],
+    [58523, 0.2315],
+    [94907, 0.2965],
+    [107785, 0.3148],
+    [111814, 0.3389],
+    [117045, 0.3791],
+    [150000, 0.4341],
+    [181440, 0.4497],
+    [220000, 0.4826],
+    [258482, 0.4982],
     [Infinity, 0.5353],
   ];
   let t = 0,
