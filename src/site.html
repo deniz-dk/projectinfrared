@@ -15632,7 +15632,7 @@ const briefNote = (note) => {
   return `<p class="note">${b}</p>${m ? `<details class="ptoggle readmore"><summary>Read more</summary><p class="note">${m.trim()}</p></details>` : ""}`;
 };
 const incomeTop = (cards, plot, note) => `<div class="inctop${plot ? "" : " noplot"}"><div class="statrow">${cards}</div>${plot}</div>${briefNote(note)}`;
-/* Shown at the top of every Income tab */
+/* Shown at the top of Income tabs that have no province comparison */
 const ONTARIO_NOTE = `<div class="callout provnote"><svg class="warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 1.8 20.5h20.4L12 3.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg><span><b>Ontario only.</b> These figures are for Ontario. We’re working on adding estimates and financial breakdowns for the other provinces.</span></div>`;
 function provCompare(sp) {
   const key = PROVPCT[sp.id] ? sp.id : PROVROW[sp.id],
@@ -15661,7 +15661,9 @@ function provCompare(sp) {
 function moneyTab(sp) {
   const M = specModel(sp),
     I = income(sp);
-  return `${ONTARIO_NOTE}<h3>What ${sp.name} pays in Ontario</h3>${provCompare(sp)}${reportedBlock(sp)}
+  // The Ontario-only note is only needed where the Compare provinces dropdown has no other provinces to show
+  const pk = PROVPCT[sp.id] ? sp.id : PROVROW[sp.id], hasProv = !!(pk && PROVPCT[pk] && PROVPCT[pk].ON);
+  return `${hasProv ? "" : ONTARIO_NOTE}<h3>What ${sp.name} pays in Ontario</h3>${provCompare(sp)}${reportedBlock(sp)}
  <h3>Streams of income breakdown</h3>${streamsTable(M, "Busy year")}
  <p class="note">${I.src === "cihi" ? `The public total is the 80th percentile of Ontario billings. ` : I.src === "pub" ? `The public total is the 80th percentile of the published distribution. ` : I.src === "est" ? `The public total is the busy end of the estimated range. ` : ""}${sp.cihiNat && I.src === "cihi" ? `National per-FTE average (CIHI 2023–24): ${fmt(sp.cihiNat)} <span class="tag s">Sourced</span>. ` : ""}Typical overhead: ${sp.ovh[0]}–${sp.ovh[1]}% <span class="tag e">Estimate</span>.</p>
  ${billTable(sp, M, "OHIP billing code breakdown")}${shiftCalc(sp)}${hoursTable(sp, M)}${srcList([I.src === "cihi" ? "cihi2425" : null, "rel"].filter(Boolean).concat(SPEC_SRC[sp.id] || []))}${locumSection(sp)}${privateSection(sp)}
