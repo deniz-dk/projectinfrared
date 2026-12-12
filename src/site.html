@@ -3085,7 +3085,9 @@ body.is-home .bglogo { display: none; }
 @media (prefers-reduced-motion: reduce) { .nv { --nvr: 260px; } }
 @media (max-width: 860px) {
   .nv { margin: -4px 0 80px; border-radius: 20px; height: clamp(480px, calc(78svh - var(--navh, 64px)), 590px); padding: 18px 18px 22px; gap: 12px; --nvr: 130px; }
-  .nv .herotitle .logo { display: none; }
+  /* the logo stays beside the title on phones, as on Project Gamma */
+  .nv .herotitle { gap: 10px; }
+  .nv .herotitle .logo { width: 38px; height: 38px; }
   .nvhead { gap: 14px; }
   .nvfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 18px; }
   .nvfacts { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-auto-rows: 38px !important; gap: 12px 12px !important; }
@@ -3495,6 +3497,7 @@ html.menu-open { overflow: hidden; }
   .mphone { display: flex; flex-direction: column; height: 100%; }
 }
 @media (max-width: 480px) { .tbbrand span { display: none; } }
+@media (max-width: 370px) { .nv .herotitle .logo { width: 32px; height: 32px; } .nv .herotitle { gap: 8px; } }
 @media (max-width: 370px) { .tbsignup { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mitem:hover, .cxcard:hover, .tblogin:hover, .tbbrand:hover, .tbbtn:hover, .tbfav:hover, .tbme:hover, .tbbtn:active, .tbfav:active, .tblogin:active, .tbme:active, .tbsearch:active, .tbsignup:active { transform: none; } }
 @media print { .topbar, .ctx, .finder { display: none !important; } }
