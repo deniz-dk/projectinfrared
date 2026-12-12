@@ -2674,6 +2674,11 @@ ul.b li { margin: 3px 0; }
 .qzsubs b{text-align:right;font-size:.85rem}
 .qzbestwhy{font-size:.9rem;margin:12px 0 4px;max-width:none}
 .qzdet .qzrow{margin-top:16px}
+/* Quiz result buttons: same size and shape, one line each, side by side */
+.qzbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
+.qzbtns .btn,.qzbtns .qzbtn2{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:46px;padding:11px 14px;border-radius:12px;font:inherit;font-size:.95rem;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;text-align:center}
+.qzbtns .qzbtn2{border:1.5px solid var(--scrub);color:var(--scrub);background:transparent;transition:background .15s}
+.qzbtns .qzbtn2:hover{background:var(--scrub-soft)}
 .qzextra{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 .qzextra section{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:4px 18px 14px}
 .qzextra h2{font-size:1.05rem;margin:14px 0 8px}
@@ -16769,7 +16774,7 @@ function qzDetail(x) {
     <div><h3 class="qzh3 warn">Possible friction</h3>${w.rubs.length ? `<ul class="qzwhy rub">${w.rubs.map((f) => `<li><b>${qzEsc(f.title)}.</b> ${qzEsc(f.text)}</li>`).join("")}</ul>` : `<p class="qznone">Nothing major. Your answers don’t clash with how this specialty works.</p>`}</div></div>
     <h3 class="qzh3">You vs. ${qzEsc(x.name)}</h3><div class="qzlegend"><span><i class="qzyou"></i>You</span><span><i class="qzthem"></i>${qzEsc(x.name)}</span></div><ul class="qzbars">${bars}</ul>
     ${subs}${bestWhy.length ? `<p class="qzbestwhy"><b>Why ${qzEsc(x.best.name)}:</b> ${qzEsc(bestWhy[0].text)}</p>` : ""}
-    <div class="qzrow"><a class="btn" href="#${x.id}">Open ${qzEsc(x.name)}</a>${x.best ? `<a class="tbtn" href="#sub-${x.id}-${x.best.i}">Open ${qzEsc(x.best.name)}</a>` : ""}</div></div>`;
+    <div class="qzrow qzbtns"><a class="btn" href="#${x.id}" title="Open ${qzEsc(x.name)}">Open specialty</a>${x.best ? `<a class="qzbtn2" href="#sub-${x.id}-${x.best.i}" title="Open ${qzEsc(x.best.name)}">Open best fit</a>` : ""}</div></div>`;
 }
 
 /* QUIZ-JS-END */
