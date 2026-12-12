@@ -13,11 +13,16 @@ const acctEsc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<"
 const acctHome = () => location.origin + location.pathname;
 
 /* ---------- sync ---------- */
+/* Only the fields this tab actually changed are sent. Before, every save wrote the whole row from this tab's
+   copy, so a tab opened before you took the quiz (or edited notes) on another device would wipe that out the
+   next time it saved anything. Acct.synced holds what the account had at the last read or save. */
+const acctKey = (v) => JSON.stringify(v === undefined ? null : v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, y) => ((o[y] = x[y]), o), {}) : x));
 let acctPushTimer = null;
 function acctPush() {
   if (!Acct.user || Acct.pulling) return;
   clearTimeout(acctPushTimer);
   acctPushTimer = setTimeout(async () => {
+    acctPushTimer = null;
     const sb = $("#sortby");
     const row = {
       user_id: Acct.user.id,
@@ -35,6 +40,11 @@ function acctPush() {
       });
       if (!Acct.noPrep) row.prep = Acct.prefs.prep || null;
     }
+    const synced = Acct.synced || {};
+    Object.keys(row).forEach((k) => {
+      if (k !== "user_id" && k !== "updated_at" && k in synced && acctKey(synced[k]) === acctKey(row[k])) delete row[k];
+    });
+    Acct.pushing = true;
     let { error } = await Acct.sb.from("user_prefs").upsert(row);
     if (error && "prep" in row && /prep/i.test(error.message)) {
       // The residency-prep database column hasn't been added yet: save everything else.
@@ -49,7 +59,12 @@ function acctPush() {
       ({ error } = await Acct.sb.from("user_prefs").upsert(row));
       if (hashParts()[0] === "account") renderAccount();
     }
+    Acct.pushing = false;
     if (error) console.warn("Couldn't save to your account:", error.message);
+    else {
+      Acct.synced = Acct.synced || {};
+      Object.keys(row).forEach((k) => k !== "user_id" && k !== "updated_at" && (Acct.synced[k] = row[k]));
+    }
   }, 500);
 }
 window.acctPush = acctPush;
@@ -82,6 +97,9 @@ async function acctPull() {
     const { data, error } = await Acct.sb.from("user_prefs").select("*").eq("user_id", Acct.user.id).maybeSingle();
     if (error) throw error;
     if (data) Acct.legacy = !("top_picks" in data);
+    Acct.synced = {};
+    if (data) ["shortlist", "weights", "sort", "top_picks", "notes", "quiz", "prep"].forEach((k) => k in data && (Acct.synced[k] = data[k]));
+    Acct.pulledAt = Date.now();
     Acct.prefs = {
       username: (data && data.username) || null,
       top_picks: (data && Array.isArray(data.top_picks) && data.top_picks) || [],
@@ -110,6 +128,12 @@ async function acctPull() {
   refreshAll();
   hubLoadReports();
 }
+// Coming back to a tab that has sat open a while: reload the account first, so it shows what you did on other devices.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !Acct.sb || !Acct.user || Acct.pulling || Acct.pushing || acctPushTimer || QZ_STATE) return;
+  if (Date.now() - (Acct.pulledAt || 0) < 60000) return;
+  acctPull();
+});
 function refreshAll() {
   const y = window.scrollY;
   buildNav();
