@@ -3311,6 +3311,9 @@ body.has-ctx main { margin: 0; }
   .mefoot button:hover .nico { color: #fff; }
 }
 .mefoot button:focus-visible, .mego:focus-visible, .meghost:focus-visible { outline: 2px solid var(--scrub); outline-offset: 2px; }
+.meback { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; padding: 8px 10px 8px 6px; border: 0; border-radius: 8px; background: none; font: 600 0.92rem var(--sans); color: inherit; cursor: pointer; min-height: 40px; }
+.meback:hover, .meback:focus-visible { background: rgba(255, 255, 255, 0.08); outline: none; }
+.mebackico { transform: rotate(90deg); width: 16px; height: 16px; }
 @media (max-width: 860px) { .memob { display: block; } .metiles .memob { display: grid; gap: 8px; } #mepop { width: auto; max-height: calc(100dvh - 76px); } }
 .mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .mhead b { font: 800 1.5rem/1 var(--serif); font-stretch: 70%; text-transform: uppercase; }
@@ -18265,9 +18268,19 @@ function openFavs() {
   closeMega();
   closeGuides();
   closeAcctMenu();
-  const p = $("#favpop"), L = shortlist();
-  p.innerHTML = `<p class="poplab">Favorites</p>${L.map((k) => { const x = slLabel(k); return x ? `<a class="popitem" href="${favHref(k)}"><span><b>${gEsc(x.name)}</b>${x.parent ? `<small>${gEsc(x.parent)}</small>` : ""}</span>${x.tier ? tierDots(x.tier, k) : ""}</a>` : ""; }).join("")}${L.length ? "" : `<p class="popempty">No favorites yet</p>`}<p class="popnote">Star any specialty or subspecialty to keep it here.</p>`;
+  // On a phone the favorites button is hidden, so the list opens inside the profile menu, with a way back
+  const phone = isPhone();
+  const p = phone ? $("#mepop") : $("#favpop"), L = shortlist();
+  p.innerHTML = `${phone ? `<button type="button" class="meback" data-favback>${nico("caret", "mebackico")}Back</button>` : ""}<p class="poplab">Favorites</p>${L.map((k) => { const x = slLabel(k); return x ? `<a class="popitem" href="${favHref(k)}"><span><b>${gEsc(x.name)}</b>${x.parent ? `<small>${gEsc(x.parent)}</small>` : ""}</span>${x.tier ? tierDots(x.tier, k) : ""}</a>` : ""; }).join("")}${L.length ? "" : `<p class="popempty">No favorites yet</p>`}<p class="popnote">Star any specialty or subspecialty to keep it here.</p>`;
   p.hidden = false;
+  if (phone) {
+    const b = p.querySelector("[data-favback]");
+    if (b) b.onclick = (e) => { e.stopPropagation(); closeAcctMenu(); typeof Acct !== "undefined" && Acct.user ? openAcctMenu() : openGuestMenu(); };
+    p.querySelectorAll("a.popitem").forEach((a) => a.addEventListener("click", () => closeAcctMenu()));
+    const mb = $("#mebtn") || $("#loginbtn");
+    if (mb) mb.setAttribute("aria-expanded", "true");
+    return;
+  }
   $("#favbtn").setAttribute("aria-expanded", "true");
 }
 function closeFavs() {
