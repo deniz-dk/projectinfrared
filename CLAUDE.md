@@ -30,4 +30,5 @@ Trends: when several stories over a few weeks point the same way (more privatiza
 ## Rules
 - Never commit secrets: no Resend key, no service-role key, no CRON_SECRET or NEWS_SECRET. The `sb_publishable_…` key in build.py is public and fine.
 - Commit messages: plain English about what changed for visitors.
+- Explanations on the site stay brief (Nali, Dec 12, 2026). If one runs long, keep the key point visible and fold the rest into a Read more toggle; in Income notes, text after `<!--more-->` folds automatically (see `briefNote`).
 - `old/` and `deploy/` are ignored. Don't commit zips.
