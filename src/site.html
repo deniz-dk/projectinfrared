@@ -8382,6 +8382,8 @@ const SRC = {
     "https://www.wireservice.ca/ontario-invests-80-million-to-reduce-emergency-department-wait-times/"
   ],
   carms26ov: ["CaRMS 2026 R-1 match data overview","https://www.carms.ca/pdfs/2026-R-1-match-data-overview.pdf"],
+  carmsio: ["CaRMS R-1 interview offer data by discipline","https://carms.ca/data-reports/r1-data-reports/interview-offers/"],
+  carmsfx: ["CaRMS 2026 Forum: discipline competitiveness and application strategies","https://www.carms.ca/pdfs/2026-CaRMS-Forum.pdf"],
   rmc: [
     "Residency Match Canada: verified, anonymized matched-resident research profiles",
     "https://residencymatch.ca/"
@@ -11060,7 +11062,7 @@ const TIPS = {
   Income: "The busy-year Ontario gross on the Income tab (CIHI’s 80th percentile, another published distribution, or an estimate) plus half of the listed private add-ons, since most physicians use only some of them. $1.00M+ = 5 stars, $750k = 4, $560k = 3, $450k = 2, below = 1. Gross, before overhead.",
   "Work-life balance": "Where CMA data exists, mostly hours: weekly hours excluding call count for half (48 or fewer = 5 stars, 51 = 4, 54 = 3, 58 = 2, more = 1), on-call hours in direct patient care for a quarter (3 or fewer = 5, 6 = 4, 10 = 3, 14 = 2) and the share satisfied with work-life balance for a quarter (58%+ = 5, 52% = 4, 46% = 3, 40% = 2), rounded to the nearest star. These are the same figures shown under Work-life balance on the Overview. Estimated otherwise, and capped at 4 stars so an estimate never outranks surveyed fields.",
   "Job market": "Where CAPER data exists: full-time job postings per 10 graduates (15+ = 5 stars, 10 = 4, 6 = 3, 3 = 2, fewer = 1), capped at 2 stars for fields the Royal College flagged for graduate unemployment. Estimated otherwise.",
-  "Ease of matching": "From 2026 CaRMS seats per first-choice applicant: 1.5+ = 5 stars, 1.0 = 4, 0.8 = 3, 0.6 = 2, below 0.6 = 1.",
+  "Ease of matching": "From 2026 CaRMS seats per first-choice applicant: 1.5+ = 5 stars, 1.0 = 4, 0.8 = 3, 0.6 = 2, below 0.6 = 1. Only first choices count, so applicants who got no interview are missed and the most competitive fields look easier than they are.",
   "Locum demand": "From how often the field needs locum coverage, use of Ontario’s locum programs, and typical locum income.",
   Satisfaction: "From the CMA share satisfied with professional life where available (85%+ = 5 stars, 77% = 4, 70% = 3, 63% = 2, below = 1); estimated otherwise.",
   "Ease of getting the fellowship": "From reported fellowship competitiveness, the number of positions and applicant commentary.",
@@ -16000,7 +16002,7 @@ const CMP = {
   match: {
     title: "Match Competitiveness",
     icon: "match",
-    blurb: "2026 CaRMS seats per first-choice Canadian applicant. Below 1 means more applicants than seats.",
+    blurb: "2026 CaRMS seats per Canadian applicant who ranked the specialty first. Below 1 means more first-choice applicants than seats.",
     cols: [
       ["Seats per first-choice applicant", (m) => m.ratio, (n) => (n == null ? "—" : n), 1],
       ["2026 seats", (m) => m.pos, (n) => (n == null ? "—" : n)],
@@ -16008,7 +16010,7 @@ const CMP = {
     sort: 0,
     asc: 1,
     intro: (m) =>
-      `<p>Dermatology (0.41), plastics (0.48) and ophthalmology (0.49) had roughly two first-choice applicants per seat in 2026; family medicine had about two seats per applicant. The ratio understates difficulty for tiny programs, where one program director’s opinion decides a whole cohort. ${src("carms")}</p>`,
+      `<p>Dermatology (0.41), plastics (0.48) and ophthalmology (0.49) had roughly two first-choice applicants per seat in 2026; family medicine had about two seats per applicant. The ratio understates difficulty for tiny programs, where one program director’s opinion decides a whole cohort. ${src("carms")}</p><p class="note"><b>Only first choices count.</b> Applicants who got no interview can’t rank a specialty, so they drop out of these numbers and the most competitive fields look easier than they are.</p><details class="ptoggle readmore"><summary>Read more</summary><p class="note">CaRMS counts a first choice from each applicant’s final rank list, after interviews. Someone who applied to dermatology, got no interview and ranked family medicine first counts toward family medicine. CaRMS publishes applications and interview offers by specialty only as charts, without the numbers needed for a fairer “everyone who applied, per seat” figure. In 2026, only 60% of applicants who applied only to competitive specialties and ranked dermatology, plastics or ophthalmology first matched. ${src("carmsio")} ${src("carmsfx")}</p></details>`,
   },
   sat: {
     title: "Physician Satisfaction",
