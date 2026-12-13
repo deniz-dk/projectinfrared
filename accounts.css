@@ -32,6 +32,9 @@
 .acctsis{text-align:center;font-size:.84rem;color:var(--muted);margin:12px 0 0;line-height:1.45}
 .acctalt{text-align:center;font-size:.86rem;color:var(--muted);margin:14px 0 0}
 .acctalt button{border:0;background:0 0;padding:0;color:var(--scrub);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.acctsislogos{display:flex;justify-content:center;gap:12px;margin:14px 0 0}
+.acctsislogos a{display:inline-flex;opacity:.75;transition:opacity .15s}
+.acctsislogos a:hover,.acctsislogos a:focus-visible{opacity:1}
 @media print{.acctbar,#acctdlg{display:none!important}}
 /* ---- account hub ---- */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -13,6 +13,19 @@ const ACCT_CFG = {
 const ACCT_SITE = "infrared";
 const ACCT_SISTERS = ["Project UltraViolet", "Project Gamma"];
 const ACCT_SISTER_TXT = ACCT_SISTERS.join(" or ");
+
+/* Small logos of the sister sites, under log-in and sign-up. Each opens that site in a new tab. */
+const ACCT_SIS_LOGOS = [
+  { name: "Project UltraViolet", url: "https://projectuv.com", svg: (g) => `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#6366f1"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#${g})" stroke-width="5"/><text x="32" y="41.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" style="font-stretch:112%" font-size="26" fill="url(#${g})">uV</text>` },
+  { name: "Project Gamma", url: "https://deniz-dk.github.io/projectgamma/", svg: (g) => `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4ff3a"/><stop offset=".55" stop-color="#22c55e"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="none" stroke="url(#${g})" stroke-width="5"/><path d="M21.6 41.71Q16.74 41.71 14.26 39.42Q11.77 37.14 11.77 32.46Q11.77 29.39 13.03 27.33Q14.29 25.28 16.7 24.25Q19.1 23.23 22.46 23.23Q24.51 23.23 26.31 23.64Q28.1 24.06 29.45 24.88Q30.8 25.7 31.55 26.94Q32.29 28.19 32.29 29.88H27.45Q27.45 29.15 27.06 28.61Q26.67 28.06 26.01 27.71Q25.34 27.36 24.49 27.18Q23.63 27 22.67 27Q21.29 27 20.2 27.31Q19.1 27.62 18.36 28.27Q17.62 28.92 17.25 29.86Q16.87 30.79 16.87 32.01V32.9Q16.87 34.61 17.51 35.73Q18.14 36.85 19.36 37.4Q20.59 37.94 22.38 37.94Q23.89 37.94 25.03 37.59Q26.18 37.24 26.81 36.58Q27.45 35.91 27.45 34.98V34.85H21.94V31.52H32.31V41.4H29.4L28.93 39.4Q28.05 40.18 26.93 40.7Q25.81 41.22 24.5 41.46Q23.19 41.71 21.6 41.71ZM40.4 41.71Q39.36 41.71 38.4 41.53Q37.43 41.35 36.68 40.91Q35.93 40.46 35.51 39.7Q35.09 38.93 35.09 37.76Q35.09 36.2 35.85 35.25Q36.6 34.3 38.02 33.82Q39.44 33.34 41.37 33.17Q43.31 33 45.7 33V32.38Q45.7 31.68 45.39 31.25Q45.08 30.82 44.45 30.6Q43.83 30.38 42.89 30.38Q42.14 30.38 41.5 30.52Q40.87 30.66 40.49 30.95Q40.11 31.23 40.11 31.68V31.88H35.59Q35.56 31.78 35.56 31.69Q35.56 31.6 35.56 31.47Q35.56 30.25 36.42 29.32Q37.28 28.4 38.95 27.89Q40.63 27.39 43.02 27.39Q45.26 27.39 46.87 27.84Q48.48 28.3 49.35 29.28Q50.23 30.27 50.23 31.88V37.55Q50.23 37.99 50.45 38.27Q50.67 38.54 51.08 38.54H52.23V41.24Q51.89 41.37 51.19 41.54Q50.49 41.71 49.6 41.71Q48.51 41.71 47.8 41.46Q47.08 41.22 46.68 40.8Q46.27 40.39 46.09 39.84H45.91Q45.29 40.39 44.48 40.81Q43.67 41.24 42.66 41.48Q41.65 41.71 40.4 41.71ZM41.88 38.72Q42.48 38.72 43.14 38.57Q43.8 38.41 44.39 38.1Q44.97 37.79 45.34 37.33Q45.7 36.88 45.7 36.28V35.42Q43.67 35.42 42.32 35.63Q40.97 35.84 40.29 36.27Q39.62 36.69 39.62 37.4Q39.62 37.89 39.93 38.19Q40.24 38.49 40.76 38.61Q41.28 38.72 41.88 38.72Z" fill="url(#${g})"/>` }
+];
+let acctSisLogosN = 0;
+function acctSisLogos() {
+  return `<p class="acctsislogos">` + ACCT_SIS_LOGOS.map((s) => {
+    const g = "sislg" + (++acctSisLogosN);
+    return `<a href="${s.url}" target="_blank" rel="noopener" title="${s.name}" aria-label="${s.name} (opens in a new tab)"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">${s.svg(g)}</svg></a>`;
+  }).join("") + `</p>`;
+}
 const Acct = { sb: null, user: null, on: false, pulling: false, prefs: {}, legacy: false, reports: [], reportsErr: null };
 const acctEsc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const acctHome = () => location.origin + location.pathname;
@@ -250,13 +263,13 @@ const VIEWS = {
     <form data-f="login"><label class="acctf"><span>Email</span><input id="a_email" type="email" autocomplete="email" required></label>${pwField("a_pw", "Password", "current-password")}
     <p class="accterr" role="alert"></p><button class="btn acctgo" type="submit">Log in</button></form>
     <p class="acctsis">Have an account on ${ACCT_SISTER_TXT}? It works here too.</p>
-    <p class="acctalt"><button type="button" data-go="forgot">Forgot your password?</button> · <button type="button" data-go="signup">Create an account</button></p>`,
+    <p class="acctalt"><button type="button" data-go="forgot">Forgot your password?</button> · <button type="button" data-go="signup">Create an account</button></p>${acctSisLogos()}`,
   signup: (why) => `<h2 id="accttitle">Create your account</h2><p class="acctnote">${why ? acctEsc(why) + " " : ""}Free. Your favorites, notes and tiers follow you to any device, and you can send feedback and corrections.</p>
     <form data-f="signup"><label class="acctf"><span>Email</span><input id="a_email" type="email" autocomplete="email" required></label>${pwField("a_pw", "Password (8+ characters)", "new-password")}
     <label class="acctcheck"><input id="a_terms" type="checkbox" required><span>I’m 16 or older and agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a>. I understand this site gives general information, not career, financial or legal advice.</span></label>
     <label class="acctcheck"><input id="a_mail" type="checkbox" checked><span>Email me the Sunday newsletter with news for my favorite specialties. You can turn this off any time.</span></label>
     <p class="accterr" role="alert"></p><button class="btn acctgo" type="submit">Create account</button></form>
-    <p class="acctalt">Already have an account here, or on ${ACCT_SISTER_TXT}? <button type="button" data-go="login">Log in</button></p>`,
+    <p class="acctalt">Already have an account here, or on ${ACCT_SISTER_TXT}? <button type="button" data-go="login">Log in</button></p>${acctSisLogos()}`,
   // First time an account made on a sister site is used here: accept this site's terms before anything is saved.
   join: (from) => `<h2 id="accttitle">Welcome to Project Infrared</h2><p class="acctnote">You’re signed in with ${from ? `the account you made on <b>${acctEsc(from)}</b>` : "your account"}. Same email and password; your Project Infrared favorites, notes and tiers are kept separately.</p>
     <form data-f="join"><label class="acctcheck"><input id="a_terms" type="checkbox" required><span>I’m 16 or older and agree to Project Infrared’s <a href="#terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a>. I understand this site gives general information, not career, financial or legal advice.</span></label>
