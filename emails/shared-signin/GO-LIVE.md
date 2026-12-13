@@ -27,8 +27,7 @@ Every step waits on Nali's yes.
 
 ## Phase 3: switch over
 6. Copy UltraViolet's data (step 2b in 04-uv-move.sql): its 3 accounts (2 already exist on Infrared by
-   email and are matched; 1 is new), profiles, prefs, newsletter log and events. Authenticator apps
-   don't move: the one person with one sets it up again.
+   email and are matched; 1 is new), profiles, prefs, newsletter log and events. The admin's two-step sign-in already exists on Infrared (same account), so nothing to set up again.
 7. Deploy the uv-newsletter function to Infrared's project with its RESEND_API_KEY secret, and move
    the Sunday cron jobs.
 8. Merge the three branches to main (UltraViolet and Infrared deploy on Netlify, Gamma on GitHub Pages).
