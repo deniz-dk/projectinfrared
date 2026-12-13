@@ -157,7 +157,7 @@ $$;
 
 create policy "read own profile" on uv.profiles for select to authenticated using (((select auth.uid()) = id) or (select uv.is_admin()));
 create policy "update own name" on uv.profiles for update to authenticated using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
-create policy "insert own prefs" on uv.user_prefs for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "insert own prefs" on uv.user_prefs for insert to authenticated with check ((select auth.uid()) = user_id and exists (select 1 from public.site_members m where m.user_id = (select auth.uid()) and m.site = 'ultraviolet'));
 create policy "read own prefs" on uv.user_prefs for select to authenticated using ((select auth.uid()) = user_id);
 create policy "update own prefs" on uv.user_prefs for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "edit when info requested" on uv.coach_applications for update to authenticated
@@ -165,14 +165,14 @@ create policy "edit when info requested" on uv.coach_applications for update to 
   with check (((select auth.uid()) = user_id) and status = 'pending' and (proof_path is null or split_part(proof_path, '/', 1) = ((select auth.uid()))::text));
 create policy "read own or admin" on uv.coach_applications for select to authenticated using (((select auth.uid()) = user_id) or (select uv.is_admin()));
 create policy "submit own application" on uv.coach_applications for insert to authenticated
-  with check (((select auth.uid()) = user_id) and status = 'pending' and reviewer_note is null and reviewed_by is null and reviewed_at is null
+  with check (((select auth.uid()) = user_id) and exists (select 1 from public.site_members m where m.user_id = (select auth.uid()) and m.site = 'ultraviolet') and status = 'pending' and reviewer_note is null and reviewed_by is null and reviewed_at is null
               and (proof_path is null or split_part(proof_path, '/', 1) = ((select auth.uid()))::text));
 create policy "coach edits own profile" on uv.coaches for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "members see visible, own, or all if admin" on uv.coaches for select to authenticated using (visible or (select auth.uid()) = user_id or (select uv.is_admin()));
 create policy "visitors see visible coaches" on uv.coaches for select to anon using (visible);
 create policy "anyone adds events" on uv.events for insert to anon, authenticated with check (true);
 create policy "read own feedback" on uv.feedback for select to authenticated using (((select auth.uid()) = user_id) or (select uv.is_admin()));
-create policy "send feedback" on uv.feedback for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "send feedback" on uv.feedback for insert to authenticated with check ((select auth.uid()) = user_id and exists (select 1 from public.site_members m where m.user_id = (select auth.uid()) and m.site = 'ultraviolet'));
 create policy "admins add news" on uv.news for insert to authenticated with check ((select uv.is_admin()));
 create policy "admins delete news" on uv.news for delete to authenticated using ((select uv.is_admin()));
 create policy "admins edit news" on uv.news for update to authenticated using ((select uv.is_admin())) with check ((select uv.is_admin()));
