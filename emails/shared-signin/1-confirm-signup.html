@@ -1,0 +1,117 @@
+{{ $site := "" }}{{ if eq (printf "%.27s" .RedirectTo) "https://projectinfrared.org" }}{{ $site = "ir" }}{{ else if eq (printf "%.21s" .RedirectTo) "https://projectuv.com" }}{{ $site = "uv" }}{{ else if eq (printf "%.39s" .RedirectTo) "https://deniz-dk.github.io/projectgamma" }}{{ $site = "ga" }}{{ else if .Data.site }}{{ $site = .Data.site }}{{ end }}{{ if eq $site "ir" }}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Confirm your account</title></head>
+<body style="margin:0;padding:0;background:#f4f4f5;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #dddde1;border-radius:16px;overflow:hidden;font-family:'Public Sans',Helvetica,Arial,sans-serif;color:#141416;">
+<tr><td style="background:#0b0b0d;padding:22px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="vertical-align:middle;"><img src="https://projectinfrared.org/icon-192.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:9px;"></td>
+<td style="vertical-align:middle;padding-left:12px;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:19px;letter-spacing:0.5px;text-transform:uppercase;color:#ffffff;">Project Infrared</td>
+</tr></table>
+</td></tr>
+<tr><td style="padding:30px 28px 8px;">
+<p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#c8102e;">Welcome</p>
+<h1 style="margin:0 0 14px;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:30px;line-height:1.05;text-transform:uppercase;color:#141416;">Confirm your email</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.55;color:#3d4047;">Thanks for signing up. Confirm your email to save your favorites, notes, quiz results and residency prep to your account.</p>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#c8102e;box-shadow:0 3px 8px rgba(200,16,46,0.32);">
+<a href="https://projectinfrared.org/?token_hash={{ .TokenHash }}&amp;type=signup" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Confirm my email</a>
+</td></tr></table>
+<p style="margin:24px 0 8px;font-size:14px;line-height:1.5;color:#3d4047;">Or type this code on the sign-up screen:</p>
+<p style="margin:0;font-family:Menlo,Consolas,'Courier New',monospace;font-size:28px;font-weight:700;letter-spacing:6px;color:#141416;">{{ .Token }}</p>
+<p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#5e6168;">If the button doesn’t work, paste this link into your browser:<br><a href="https://projectinfrared.org/?token_hash={{ .TokenHash }}&amp;type=signup" style="color:#1f5f9e;word-break:break-all;">https://projectinfrared.org/?token_hash={{ .TokenHash }}&amp;type=signup</a></p>
+<p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#5e6168;">The link and code work once and expire after an hour.</p>
+</td></tr>
+<tr><td style="padding:22px 28px 26px;">
+<p style="margin:0;padding-top:16px;border-top:1px solid #ececef;font-size:12px;line-height:1.5;color:#8a8d94;">You’re getting this because someone signed up with this address. If it wasn’t you, ignore this email.<br>Project Infrared · <a href="https://projectinfrared.org" style="color:#8a8d94;">projectinfrared.org</a></p>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>
+{{ else if eq $site "uv" }}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Confirm your account</title></head>
+<body style="margin:0;padding:0;background:#f4f4f5;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #dddde1;border-radius:16px;overflow:hidden;font-family:'Public Sans',Helvetica,Arial,sans-serif;color:#141416;">
+<tr><td style="background:#0b0b0d;padding:22px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="vertical-align:middle;"><img src="https://projectuv.com/icon-192.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:9px;"></td>
+<td style="vertical-align:middle;padding-left:12px;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:19px;letter-spacing:0.5px;text-transform:uppercase;color:#ffffff;">Project UltraViolet</td>
+</tr></table>
+</td></tr>
+<tr><td style="padding:30px 28px 8px;">
+<p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#7c3aed;">Welcome</p>
+<h1 style="margin:0 0 14px;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:30px;line-height:1.05;text-transform:uppercase;color:#141416;">Confirm your email</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.55;color:#3d4047;">Thanks for signing up. Confirm your email to save your schools, deadlines and checklist to your account.</p>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#7c3aed;box-shadow:0 3px 8px rgba(124,58,237,0.32);">
+<a href="https://projectuv.com/?token_hash={{ .TokenHash }}&amp;type=signup" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Confirm my email</a>
+</td></tr></table>
+<p style="margin:24px 0 8px;font-size:14px;line-height:1.5;color:#3d4047;">Or type this code on the sign-up screen:</p>
+<p style="margin:0;font-family:Menlo,Consolas,'Courier New',monospace;font-size:28px;font-weight:700;letter-spacing:6px;color:#141416;">{{ .Token }}</p>
+<p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#5e6168;">If the button doesn’t work, paste this link into your browser:<br><a href="https://projectuv.com/?token_hash={{ .TokenHash }}&amp;type=signup" style="color:#1f5f9e;word-break:break-all;">https://projectuv.com/?token_hash={{ .TokenHash }}&amp;type=signup</a></p>
+<p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#5e6168;">The link and code work once and expire after an hour.</p>
+</td></tr>
+<tr><td style="padding:22px 28px 26px;">
+<p style="margin:0;padding-top:16px;border-top:1px solid #ececef;font-size:12px;line-height:1.5;color:#8a8d94;">You’re getting this because someone signed up with this address. If it wasn’t you, ignore this email.<br>Project UltraViolet · <a href="https://projectuv.com" style="color:#8a8d94;">projectuv.com</a></p>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>
+{{ else if eq $site "ga" }}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Confirm your account</title></head>
+<body style="margin:0;padding:0;background:#f4f4f5;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #dddde1;border-radius:16px;overflow:hidden;font-family:'Public Sans',Helvetica,Arial,sans-serif;color:#141416;">
+<tr><td style="background:#0b0b0d;padding:22px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="vertical-align:middle;"><img src="https://deniz-dk.github.io/projectgamma/icon-192.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:9px;"></td>
+<td style="vertical-align:middle;padding-left:12px;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:19px;letter-spacing:0.5px;text-transform:uppercase;color:#ffffff;">Project Gamma</td>
+</tr></table>
+</td></tr>
+<tr><td style="padding:30px 28px 8px;">
+<p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#15803d;">Welcome</p>
+<h1 style="margin:0 0 14px;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:30px;line-height:1.05;text-transform:uppercase;color:#141416;">Confirm your email</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.55;color:#3d4047;">Thanks for signing up. Confirm your email to save your progress through the Schulich notes to your account.</p>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#22c55e;background-image:linear-gradient(120deg,#c9f53b 0%,#2fcd66 52%,#17bba6 100%);box-shadow:0 3px 8px rgba(34,197,94,0.32);">
+<a href="https://deniz-dk.github.io/projectgamma/?token_hash={{ .TokenHash }}&amp;type=signup" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:#06220f;text-decoration:none;border-radius:10px;">Confirm my email</a>
+</td></tr></table>
+<p style="margin:24px 0 8px;font-size:14px;line-height:1.5;color:#3d4047;">Or type this code on the sign-up screen:</p>
+<p style="margin:0;font-family:Menlo,Consolas,'Courier New',monospace;font-size:28px;font-weight:700;letter-spacing:6px;color:#141416;">{{ .Token }}</p>
+<p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#5e6168;">If the button doesn’t work, paste this link into your browser:<br><a href="https://deniz-dk.github.io/projectgamma/?token_hash={{ .TokenHash }}&amp;type=signup" style="color:#1f5f9e;word-break:break-all;">https://deniz-dk.github.io/projectgamma/?token_hash={{ .TokenHash }}&amp;type=signup</a></p>
+<p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#5e6168;">The link and code work once and expire after an hour.</p>
+</td></tr>
+<tr><td style="padding:22px 28px 26px;">
+<p style="margin:0;padding-top:16px;border-top:1px solid #ececef;font-size:12px;line-height:1.5;color:#8a8d94;">You’re getting this because someone signed up with this address. If it wasn’t you, ignore this email.<br>Project Gamma · <a href="https://deniz-dk.github.io/projectgamma/" style="color:#8a8d94;">deniz-dk.github.io/projectgamma</a></p>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>
+{{ else }}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Confirm your email</title></head>
+<body style="margin:0;padding:0;background:#f2f2f2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f2;padding:32px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #d9d9d9;border-radius:14px;overflow:hidden;font-family:'Public Sans',Helvetica,Arial,sans-serif;color:#111111;">
+<tr><td style="padding:24px 28px 20px;border-bottom:1px solid #ececec;"><table role="presentation" cellpadding="0" cellspacing="0"><tr>{{ if eq $site "ir" }}<td style="vertical-align:middle;padding-right:12px;"><img src="https://projectinfrared.org/mail-mark.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:9px;"></td><td style="vertical-align:middle;"><span style="font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:17px;letter-spacing:0.6px;text-transform:uppercase;color:#111111;">Project Infrared</span></td>{{ else if eq $site "uv" }}<td style="vertical-align:middle;padding-right:12px;"><img src="https://projectuv.com/mail-mark.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:9px;"></td><td style="vertical-align:middle;"><span style="font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:17px;letter-spacing:0.6px;text-transform:uppercase;color:#111111;">Project UltraViolet</span></td>{{ else if eq $site "ga" }}<td style="vertical-align:middle;padding-right:12px;"><img src="https://deniz-dk.github.io/projectgamma/mail-mark.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:9px;"></td><td style="vertical-align:middle;"><span style="font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:17px;letter-spacing:0.6px;text-transform:uppercase;color:#111111;">Project Gamma</span></td>{{ else }}<td style="vertical-align:middle;"><span style="font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:17px;letter-spacing:0.6px;text-transform:uppercase;color:#111111;">Your account</span></td>{{ end }}</tr></table></td></tr>
+<tr><td style="padding:30px 28px 8px;">
+<h1 style="margin:0 0 14px;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:30px;line-height:1.05;text-transform:uppercase;color:#111111;">Confirm your email</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.55;color:#333333;">Thanks for signing up{{ if eq $site "ir" }} for Project Infrared{{ else if eq $site "uv" }} for Project UltraViolet{{ else if eq $site "ga" }} for Project Gamma{{ else }}{{ end }}. Confirm your email to finish making your account.</p>
+{{ if eq .RedirectTo .SiteURL }}<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#111111" style="border-radius:8px;background:#111111;"><a href="{{ .SiteURL }}/?token_hash={{ .TokenHash }}&amp;type=signup" style="display:inline-block;padding:13px 22px;font-family:'Public Sans',Helvetica,Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">Confirm my email</a></td></tr></table><p style="margin:24px 0 8px;font-size:14px;line-height:1.5;color:#333333;">Or type this code on the sign-up screen:</p><p style="margin:0;font-family:Menlo,Consolas,'Courier New',monospace;font-size:28px;font-weight:700;letter-spacing:6px;color:#111111;">{{ .Token }}</p><p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#666666;">If the button doesn’t work, paste this link into your browser:<br><a href="{{ .SiteURL }}/?token_hash={{ .TokenHash }}&amp;type=signup" style="color:#111111;word-break:break-all;">{{ .SiteURL }}/?token_hash={{ .TokenHash }}&amp;type=signup</a></p>{{ else }}<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#111111" style="border-radius:8px;background:#111111;"><a href="{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=signup" style="display:inline-block;padding:13px 22px;font-family:'Public Sans',Helvetica,Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">Confirm my email</a></td></tr></table><p style="margin:24px 0 8px;font-size:14px;line-height:1.5;color:#333333;">Or type this code on the sign-up screen:</p><p style="margin:0;font-family:Menlo,Consolas,'Courier New',monospace;font-size:28px;font-weight:700;letter-spacing:6px;color:#111111;">{{ .Token }}</p><p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#666666;">If the button doesn’t work, paste this link into your browser:<br><a href="{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=signup" style="color:#111111;word-break:break-all;">{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=signup</a></p>{{ end }}<p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#666666;">The link and code work once and expire after an hour.</p>
+</td></tr>
+<tr><td style="padding:18px 28px 26px;">
+<p style="margin:0;padding-top:16px;border-top:1px solid #ececec;font-size:12px;line-height:1.5;color:#888888;">You’re getting this because someone signed up{{ if eq $site "ir" }} for Project Infrared{{ else if eq $site "uv" }} for Project UltraViolet{{ else if eq $site "ga" }} for Project Gamma{{ else }}{{ end }} with this address. If it wasn’t you, ignore this email.<br>{{ if eq $site "ir" }}<a href="https://projectinfrared.org/" style="color:#888888;">Project Infrared</a>{{ else if eq $site "uv" }}<a href="https://projectuv.com/" style="color:#888888;">Project UltraViolet</a>{{ else if eq $site "ga" }}<a href="https://deniz-dk.github.io/projectgamma/" style="color:#888888;">Project Gamma</a>{{ else }}{{ end }}</p>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>
+{{ end }}

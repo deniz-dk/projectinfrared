@@ -324,10 +324,10 @@ Object.assign(VIEWS, {
     <form data-f="note" data-key="${acctEsc(k)}"><label class="acctf"><span class="sr">Note</span><textarea id="a_note" rows="7" maxlength="2000" placeholder="What draws you to it, who to talk to, electives to book, questions to ask…">${acctEsc((Acct.prefs.notes || {})[k] || "")}</textarea></label>
     <p class="accterr" role="alert"></p><button class="btn acctgo" type="submit">Save note</button></form>`;
   },
-  email: () => `<h2 id="accttitle">Change your email</h2><p class="acctnote">Currently <b>${acctEsc(Acct.user.email)}</b>. We’ll send confirmation links; the change takes effect once you confirm.</p>
+  email: () => `<h2 id="accttitle">Change your email</h2><p class="acctnote">Currently <b>${acctEsc(Acct.user.email)}</b>. We’ll send confirmation links; the change takes effect once you confirm.${acctOther() ? ` It changes on ${acctEsc(acctOther())} too, since it’s the same account.` : ""}</p>
     <form data-f="email"><label class="acctf"><span>New email</span><input id="a_email" type="email" autocomplete="email" required></label>
     <p class="accterr" role="alert"></p><button class="btn acctgo" type="submit">Send confirmation</button></form>`,
-  delete: () => `<h2 id="accttitle">Delete your account?</h2><p class="acctnote">This permanently removes your account, quiz results, favorites, top picks, notes and tiers. Reports you sent are kept without your name so corrections can still be made. This can’t be undone.</p>
+  delete: () => `<h2 id="accttitle">Delete your account?</h2><p class="acctnote">This permanently removes your ${acctOther() ? "Project Infrared" : "account,"} quiz results, favorites, top picks, notes and tiers. Reports you sent are kept without your name so corrections can still be made. This can’t be undone.${acctOther() ? ` Your account and what you saved on ${acctEsc(acctOther())} stay as they are.` : ""}</p>
     <form data-f="delete"><label class="acctf"><span>Type DELETE to confirm</span><input id="a_confirm" type="text" autocomplete="off" required></label>
     <p class="accterr" role="alert"></p><button class="btn acctgo dangerbtn" type="submit">Delete my account</button></form>`,
 });
@@ -363,9 +363,10 @@ submitAcct = async function (kind, f) {
       if (f.querySelector("#a_confirm").value.trim() !== "DELETE") throw new Error("Type DELETE in capitals to confirm.");
       const { error } = await Acct.sb.rpc("delete_my_account");
       if (error) throw new Error(/function|schema/i.test(error.message) ? "Account deletion turns on after the setup step on your profile page. Nothing was deleted." : error.message);
+      const other = acctOther();
       await Acct.sb.auth.signOut({ scope: "local" });
       acctAfterSignOut();
-      openAcct("msg", ["Your account is deleted", "Everything saved to it has been removed. Thanks for using Project Infrared."]);
+      openAcct("msg", other ? ["Your Project Infrared data is deleted", `Everything you saved here has been removed. Your account still works on ${acctEsc(other)}.`] : ["Your account is deleted", "Everything saved to it has been removed. Thanks for using Project Infrared."]);
       return;
     }
   } catch (e) {
@@ -409,7 +410,9 @@ const STAGES = ["Pre-med", "Medical school, year 1", "Medical school, year 2", "
 function emailOn() {
   const P = prepState();
   P.notify = P.notify || {};
-  if (P.notify.email == null && Acct.user && Acct.user.user_metadata && Acct.user.user_metadata.email_ok === true) P.notify.email = true;
+  const meta = (Acct.user && Acct.user.user_metadata) || {};
+  // The sign-up box only counts for Infrared if the account was made here (UltraViolet has its own newsletter box)
+  if (P.notify.email == null && meta.email_ok === true && (!meta.site || meta.site === "infrared")) P.notify.email = true;
   return P.notify.email === true;
 }
 const hubSw = (key, on, label, sub, off) => `<label class="setrow${off ? " setoff" : ""}"><span><b>${label}</b><small>${sub}</small></span><span class="prepswitch"><input type="checkbox" data-set="${key}"${on ? " checked" : ""}${off ? " disabled" : ""}><span aria-hidden="true"></span><span class="sr">${label}</span></span></label>`;

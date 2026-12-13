@@ -99,10 +99,11 @@ async function unsubscribe(token: string, t: string) {
   return true;
 }
 
-// Consent: send nothing unless the member turned email on in Notifications, or ticked the box at sign-up.
+// Consent: send nothing unless the member turned email on in Notifications, or ticked the box at sign-up on Infrared.
 const emailOk = (prep: any, meta: any) => {
   const e = prep && prep.notify ? prep.notify.email : undefined;
-  return e === true || (e == null && !!meta && meta.email_ok === true);
+  // The sign-up box counts only for accounts made on Infrared (UltraViolet and Gamma sign-ups share this account list)
+  return e === true || (e == null && !!meta && meta.email_ok === true && (!meta.site || meta.site === "infrared"));
 };
 
 /* ---------- Daily: CaRMS deadline and interview reminders ---------- */

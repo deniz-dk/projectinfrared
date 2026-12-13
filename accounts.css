@@ -29,6 +29,7 @@
 .accterr{color:var(--scrub);font-size:.86rem;min-height:1.2em;margin:0 0 8px}
 .acctgo{width:100%;padding:11px 14px;font-size:.95rem}
 .acctgo:disabled{opacity:.6;cursor:wait}
+.acctsis{text-align:center;font-size:.84rem;color:var(--muted);margin:12px 0 0;line-height:1.45}
 .acctalt{text-align:center;font-size:.86rem;color:var(--muted);margin:14px 0 0}
 .acctalt button{border:0;background:0 0;padding:0;color:var(--scrub);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 @media print{.acctbar,#acctdlg{display:none!important}}
