@@ -78,6 +78,7 @@
 .admlinkbtn{all:unset;cursor:pointer;color:var(--scrub);font-weight:600}
 .admlinkbtn:hover{text-decoration:underline}
 .admanon{color:var(--muted);font-weight:600}
+.admdevf{margin:0}
 .admlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .admlist li{padding:7px 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .admlist li:last-child{border-bottom:0}

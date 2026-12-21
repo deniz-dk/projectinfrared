@@ -270,8 +270,68 @@ begin
   );
 end $$;
 
+-- Devices that keep coming back, with or without an account (added 2026-12-21).
+-- A device is the random browser id (vid). "Coming back" means visits on two or more different days, Toronto time.
+create or replace function public.admin_devices() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare zone text := 'America/Toronto';
+begin
+  if not public.is_admin() then raise exception 'forbidden'; end if;
+  return (
+    with ev as (select * from public.events where vid not in (select vid from public.excluded_vids)),
+    dev as (
+      select e.vid, min(e.at) first, max(e.at) last,
+             count(distinct (e.at at time zone zone)::date) days,
+             count(distinct (e.at at time zone zone)::date) filter (where e.at >= now() - interval '30 days') days30,
+             count(distinct e.sid) visits,
+             count(*) filter (where e.kind = 'view') views,
+             coalesce(sum(e.secs) filter (where e.kind = 'time' and e.secs between 2 and 1800), 0) secs,
+             (array_agg(e.device order by e.at desc))[1] device,
+             (array_agg(e.browser order by e.at desc))[1] browser,
+             (array_agg(e.os order by e.at desc))[1] os,
+             (array_agg(e.tz order by e.at desc))[1] tz,
+             (array_agg(e.ref order by e.at) filter (where e.ref <> ''))[1] ref,
+             (array_agg(e.user_id order by e.at desc) filter (where e.user_id is not null))[1] user_id
+      from ev e group by e.vid),
+    fav as (
+      select distinct on (vid) vid, page from (
+        select vid, page, count(*) n from ev where kind = 'view' and page not in ('#home', '#account') group by vid, page) p
+      order by vid, n desc, page)
+    select jsonb_build_object(
+      'total', (select count(*) from dev),
+      'returning', (select count(*) from dev where days >= 2),
+      'returning_anon', (select count(*) from dev where days >= 2 and user_id is null),
+      'active7', (select count(*) from dev where days >= 2 and last >= now() - interval '7 days'),
+      'list', (select coalesce(jsonb_agg(x order by x.days desc, x.last desc), '[]') from (
+                 select d.*, f.page top, u.email, p.username
+                 from dev d left join fav f on f.vid = d.vid
+                 left join auth.users u on u.id = d.user_id
+                 left join public.user_prefs p on p.user_id = d.user_id
+                 where d.days >= 2 order by d.days desc, d.last desc limit 1000) x)));
+end $$;
+
+-- One device's history. Works for any browser that has been counted, signed in or not.
+create or replace function public.admin_device(p_vid text) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.is_admin() then raise exception 'forbidden'; end if;
+  return jsonb_build_object(
+    'vid', p_vid,
+    'totals', (select to_jsonb(x) from (
+                 select min(at) first, max(at) last, count(distinct (at at time zone 'America/Toronto')::date) days,
+                        count(distinct sid) visits, count(*) filter (where kind = 'view') views
+                 from public.events where vid = p_vid) x),
+    'member', (select to_jsonb(x) from (
+                 select e.user_id id, u.email, p.username from public.events e
+                 join auth.users u on u.id = e.user_id left join public.user_prefs p on p.user_id = e.user_id
+                 where e.vid = p_vid order by e.at desc limit 1) x),
+    'events', (select coalesce(jsonb_agg(x order by x.at desc), '[]') from (
+                 select at, sid, kind, page, label, ref, device, browser, os, tz, secs, user_id is not null signed_in
+                 from public.events where vid = p_vid order by at desc limit 1000) x));
+end $$;
+
 do $$ declare f text; begin
-  foreach f in array array['admin_overview(int)', 'admin_live()', 'admin_feed(int, text)', 'admin_users()', 'admin_user(uuid)', 'admin_feedback()', 'admin_feedback_set(bigint, text, text)', 'admin_content()'] loop
+  foreach f in array array['admin_overview(int)', 'admin_live()', 'admin_feed(int, text)', 'admin_users()', 'admin_user(uuid)', 'admin_feedback()', 'admin_feedback_set(bigint, text, text)', 'admin_content()', 'admin_devices()', 'admin_device(text)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;

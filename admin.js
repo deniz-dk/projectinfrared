@@ -1,6 +1,6 @@
 /* Project Infrared: admin panel (Profile → Admin). Shown only to accounts in public.admins;
    every number comes from admin_* database functions that refuse anyone else. */
-const ADM = { view: "overview", days: 30, cache: {}, at: {}, uq: "", usort: ["created_at", -1], uid: null, fb: "open", pq: "", feed: "", liveTimer: null };
+const ADM = { view: "overview", days: 30, cache: {}, at: {}, uq: "", usort: ["created_at", -1], uid: null, vid: null, dq: "", df: "all", dsort: ["days", -1], fb: "open", pq: "", feed: "", liveTimer: null };
 const admE = (t) => (t == null ? "" : acctEsc(t));
 const admN = (n) => (n == null || isNaN(n) ? "–" : Number(n).toLocaleString("en-CA"));
 const admPct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
@@ -104,7 +104,7 @@ const admCard = (title, body, cls) => `<section class="admcard${cls ? " " + cls 
 function adminTab() {
   return `<section class="adm" data-adm><p class="admnone">Loading the admin panel…</p></section>`;
 }
-const ADM_VIEWS = [["overview", "Overview"], ["live", "Live"], ["users", "Users"], ["pages", "Pages"], ["feedback", "Feedback"], ["email", "Email and news"]];
+const ADM_VIEWS = [["overview", "Overview"], ["live", "Live"], ["users", "Users"], ["devices", "Devices"], ["pages", "Pages"], ["feedback", "Feedback"], ["email", "Email and news"]];
 function adminMount() {
   const box = document.querySelector("#main .hubpanel [data-adm]");
   if (!box || !Acct.admin) return;
@@ -115,12 +115,12 @@ function adminMount() {
       <div class="admtools">${["overview", "pages"].includes(ADM.view) ? `<select data-admdays aria-label="Date range">${[[1, "Today and yesterday"], [7, "Last 7 days"], [30, "Last 30 days"], [90, "Last 90 days"], [365, "Last year"]].map(([d, t]) => `<option value="${d}"${ADM.days === d ? " selected" : ""}>${t}</option>`).join("")}</select>` : ""}
       <button type="button" class="admbtn" data-admrefresh>Refresh</button></div></div>
     <div class="admbody"><p class="admnone">Loading…</p></div>`;
-  box.querySelectorAll("[data-admv]").forEach((b) => (b.onclick = () => { ADM.view = b.dataset.admv; ADM.uid = null; adminMount(); }));
+  box.querySelectorAll("[data-admv]").forEach((b) => (b.onclick = () => { ADM.view = b.dataset.admv; ADM.uid = null; ADM.vid = null; adminMount(); }));
   const ds = box.querySelector("[data-admdays]");
   if (ds) ds.onchange = () => { ADM.days = +ds.value; adminMount(); };
   box.querySelector("[data-admrefresh]").onclick = () => { ADM.cache = {}; ADM.at = {}; adminMount(); };
   const body = box.querySelector(".admbody");
-  const views = { overview: admOverview, live: admLive, users: admUsers, pages: admPages, feedback: admFeedback, email: admEmail };
+  const views = { overview: admOverview, live: admLive, users: admUsers, devices: admDevices, pages: admPages, feedback: admFeedback, email: admEmail };
   views[ADM.view](body).catch((e) => (body.innerHTML = `<p class="admerr">Couldn’t load this: ${admE(e.message || e)}</p>`));
 }
 
@@ -195,6 +195,7 @@ async function admOverview(el) {
 function admWire(el) {
   el.querySelectorAll("[data-admgo]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); ADM.view = a.dataset.admgo; adminMount(); }));
   el.querySelectorAll("[data-admuser]").forEach((b) => (b.onclick = () => { ADM.view = "users"; ADM.uid = b.dataset.admuser; adminMount(); }));
+  el.querySelectorAll("[data-admvid]").forEach((b) => (b.onclick = () => { ADM.view = "devices"; ADM.vid = b.dataset.admvid; adminMount(); }));
 }
 
 /* ---------- Live ---------- */
@@ -208,10 +209,10 @@ async function admLive(el) {
     const what = (e) => e.kind === "save" || e.kind === "unsave" || e.kind === "quiz" ? admE(admKeyName(e.label)) : e.kind === "view" ? admLink(e.page) + (e.label ? ` <small>/${admE(e.label)}</small>` : "") : e.kind === "tab" ? `${admE(e.label)} <small>on ${admE(admPage(e.page))}</small>` : e.label ? admE(e.label) + (["share", "note", "print", "report"].includes(e.kind) ? "" : "") : ["share", "note", "print", "report"].includes(e.kind) ? admLink(e.page) : "";
     el.innerHTML = `<div class="admkpis small">${admKpi("Online now", admN(now.length), "active in the last 5 minutes")}${admKpi("Last 30 minutes", admN(live.length), "visitors")}${admKpi("Pages in 30 minutes", admN(live.reduce((a, v) => a + v.views, 0)), "views")}</div>
       ${admCard("Who’s on the site", live.length ? `<div class="admscroll"><table class="admtable admlive"><thead><tr><th>Visitor</th><th>Now on</th><th>Views</th><th>Device</th><th>Came from</th><th>Last seen</th></tr></thead><tbody>${live
-        .map((v) => `<tr class="${Date.now() - new Date(v.last) < 5 * 60000 ? "on" : ""}"><td>${v.user_id ? `<button type="button" class="admlinkbtn" data-admuser="${v.user_id}">${admE((v.email || "").split("@")[0])}</button>` : `<span class="admanon">Visitor ${admE(v.vid.slice(0, 5))}</span>`}</td><td>${v.page ? admLink(v.page) : "–"}</td><td>${v.views}</td><td>${admE(v.device || "")}<small>${admE((v.tz || "").replace(/_/g, " "))}</small></td><td>${admE(v.ref || "direct")}</td><td>${admAgo(v.last)}</td></tr>`)
+        .map((v) => `<tr class="${Date.now() - new Date(v.last) < 5 * 60000 ? "on" : ""}"><td>${v.user_id ? `<button type="button" class="admlinkbtn" data-admuser="${v.user_id}">${admE((v.email || "").split("@")[0])}</button>` : `<button type="button" class="admlinkbtn admanon" data-admvid="${admE(v.vid)}">Visitor ${admE(v.vid.slice(0, 5))}</button>`}</td><td>${v.page ? admLink(v.page) : "–"}</td><td>${v.views}</td><td>${admE(v.device || "")}<small>${admE((v.tz || "").replace(/_/g, " "))}</small></td><td>${admE(v.ref || "direct")}</td><td>${admAgo(v.last)}</td></tr>`)
         .join("")}</tbody></table></div>` : `<p class="admnone">Nobody in the last 30 minutes.</p>`, "wide")}
       ${admCard("Activity feed", `<div class="admfilters">${kinds.map((x) => `<button type="button" data-admfeed="${x}" aria-pressed="${ADM.feed === x}">${x || "Everything"}</button>`).join("")}</div>
-        <ol class="admfeed">${feed.map((e) => `<li><time>${admTime(e.at)}</time><span>${e.email ? `<button type="button" class="admlinkbtn" data-admuser="${e.user_id}">${admE(e.email.split("@")[0])}</button>` : `<span class="admanon">Visitor ${admE(e.vid.slice(0, 5))}</span>`} ${desc(e)} ${what(e)}${e.ref ? ` <small>from ${admE(e.ref)}</small>` : ""}</span><small>${admE(e.device || "")}</small></li>`).join("") || `<li class="admnone">Nothing yet.</li>`}</ol>`, "wide")}
+        <ol class="admfeed">${feed.map((e) => `<li><time>${admTime(e.at)}</time><span>${e.email ? `<button type="button" class="admlinkbtn" data-admuser="${e.user_id}">${admE(e.email.split("@")[0])}</button>` : `<button type="button" class="admlinkbtn admanon" data-admvid="${admE(e.vid)}">Visitor ${admE(e.vid.slice(0, 5))}</button>`} ${desc(e)} ${what(e)}${e.ref ? ` <small>from ${admE(e.ref)}</small>` : ""}</span><small>${admE(e.device || "")}</small></li>`).join("") || `<li class="admnone">Nothing yet.</li>`}</ol>`, "wide")}
       <p class="admhint">Updates every 15 seconds while this section is open.</p>`;
     el.querySelectorAll("[data-admfeed]").forEach((b) => (b.onclick = () => { ADM.feed = b.dataset.admfeed; draw(); }));
     admWire(el);
@@ -255,11 +256,8 @@ async function admUsers(el) {
     setTimeout(() => (URL.revokeObjectURL(a.href), a.remove()), 500);
   };
 }
-async function admUser(el, id) {
-  const d = await admRpc("admin_user", { p_id: id }, "user" + id, 30000);
-  const u = d.user || {};
-  const p = d.prefs || {};
-  const ev = d.events || [];
+/* Visit timeline, shared by the member and device pages */
+function admVisits(ev) {
   // Group the timeline into visits
   const visits = [];
   ev.slice().reverse().forEach((e) => {
@@ -271,13 +269,9 @@ async function admUser(el, id) {
     else v.items.push(e);
   });
   visits.reverse();
-  const n = p.notify || {};
-  const favs = Array.isArray(p.shortlist) ? p.shortlist : [];
-  const pagesSeen = {};
-  ev.filter((e) => e.kind === "view").forEach((e) => (pagesSeen[e.page] = (pagesSeen[e.page] || 0) + 1));
-  const topSeen = Object.entries(pagesSeen).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  const firstSeen = ev.length ? ev[ev.length - 1].at : null;
-  const beforeSignup = ev.filter((e) => e.kind === "view" && !e.signed_in && new Date(e.at) < new Date(u.created_at)).length;
+  return visits;
+}
+function admVisitList(visits) {
   const item = (e) => {
     const t = `<time>${new Date(e.at).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", ...admTZ })}</time>`;
     if (e.kind === "view") return `<li>${t}${admLink(e.page)}${e.label ? ` <small>/${admE(e.label)}</small>` : ""}</li>`;
@@ -287,6 +281,21 @@ async function admUser(el, id) {
     if (e.kind === "outbound") return `<li class="sub">${t}opened ${admE(e.label)}</li>`;
     return `<li class="act">${t}${admE(e.kind)}${e.label ? ": " + admE(e.kind === "quiz" ? admKeyName(e.label) : e.label) : ""}</li>`;
   };
+  return visits.length ? visits.slice(0, 40).map((v) => `<details class="admvisit"${visits.indexOf(v) < 2 ? " open" : ""}><summary><b>${admTime(v.start)}</b> · ${v.items.filter((e) => e.kind === "view").length} pages · ${admSecs(v.secs)} reading · ${admE([v.device, v.browser, v.os].filter(Boolean).join(", "))}${v.ref ? " · from " + admE(v.ref) : ""}</summary><ol class="admtl">${v.items.map(item).join("")}</ol></details>`).join("") : `<p class="admnone">No visits recorded yet. Counting started on November 27, 2026.</p>`;
+}
+async function admUser(el, id) {
+  const d = await admRpc("admin_user", { p_id: id }, "user" + id, 30000);
+  const u = d.user || {};
+  const p = d.prefs || {};
+  const ev = d.events || [];
+  const visits = admVisits(ev);
+  const n = p.notify || {};
+  const favs = Array.isArray(p.shortlist) ? p.shortlist : [];
+  const pagesSeen = {};
+  ev.filter((e) => e.kind === "view").forEach((e) => (pagesSeen[e.page] = (pagesSeen[e.page] || 0) + 1));
+  const topSeen = Object.entries(pagesSeen).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const firstSeen = ev.length ? ev[ev.length - 1].at : null;
+  const beforeSignup = ev.filter((e) => e.kind === "view" && !e.signed_in && new Date(e.at) < new Date(u.created_at)).length;
   el.innerHTML = `<p><button type="button" class="admbtn" data-admback>← All members</button></p>
     <div class="admuserhead"><span class="hubinit">${admE(((p.username || u.email || "?")[0] || "?").toUpperCase())}</span><div><h3>${admE(p.username || (u.email || "").split("@")[0])}</h3><p>${admE(u.email)} · joined ${admDate(u.created_at)} · last signed in ${admAgo(u.last_sign_in_at)}${u.email_confirmed_at ? "" : " · <b>email not confirmed</b>"}</p></div></div>
     <div class="admkpis small">${admKpi("Page views", admN(ev.filter((e) => e.kind === "view").length), firstSeen ? "since " + admDate(firstSeen) : "none recorded yet")}${admKpi("Visits", admN(visits.length), `${d.devices} device${d.devices === 1 ? "" : "s"}`)}${admKpi("Before signing up", admN(beforeSignup), "page views")}${admKpi("Favorites", admN(favs.length), `${(p.note_keys || []).length} notes`)}</div>
@@ -299,9 +308,62 @@ async function admUser(el, id) {
       ${admCard("Most-viewed pages", admBars(topSeen.map(([pg, c]) => [admLink(pg), c]), { empty: "No page views recorded yet." }))}
       ${admCard("Emails sent", (d.emails || []).length ? `<ul class="admlist">${d.emails.map((m) => `<li>${admE(m.key)}<small>${admTime(m.sent_at)}</small></li>`).join("")}</ul>` : `<p class="admnone">No emails logged.</p>`)}
       ${(d.feedback || []).length ? admCard("Their feedback", `<ul class="admlist">${d.feedback.map((f) => `<li><b>${admE((typeof HUB_KIND !== "undefined" && HUB_KIND[f.kind]) || f.kind)}</b> · ${admE(f.status || "new")}<small>${admE(f.page || "")} · ${admDate(f.created_at)}</small><p>${admE(f.message)}</p></li>`).join("")}</ul>`, "wide") : ""}
-      ${admCard("Visits, newest first", visits.length ? visits.slice(0, 40).map((v) => `<details class="admvisit"${visits.indexOf(v) < 2 ? " open" : ""}><summary><b>${admTime(v.start)}</b> · ${v.items.filter((e) => e.kind === "view").length} pages · ${admSecs(v.secs)} reading · ${admE([v.device, v.browser, v.os].filter(Boolean).join(", "))}${v.ref ? " · from " + admE(v.ref) : ""}</summary><ol class="admtl">${v.items.map(item).join("")}</ol></details>`).join("") : `<p class="admnone">No visits recorded yet. Counting started on November 27, 2026.</p>`, "wide")}
+      ${admCard("Visits, newest first", admVisitList(visits), "wide")}
     </div>`;
   el.querySelector("[data-admback]").onclick = () => { ADM.uid = null; admUsers(el); };
+}
+
+/* ---------- Devices that keep coming back ---------- */
+const admDevName = (v) => [v.device && v.device[0].toUpperCase() + v.device.slice(1), v.browser, v.os].filter(Boolean).join(" · ");
+const admGap = (v) => {
+  const g = (new Date(v.last) - new Date(v.first)) / 864e5 / Math.max(1, v.days - 1);
+  return g < 1.5 ? "daily" : "every " + Math.round(g) + " d";
+};
+async function admDevices(el) {
+  if (ADM.vid) return admDevice(el, ADM.vid);
+  const o = await admRpc("admin_devices");
+  const list = (o.list || []).map((v) => ({ ...v, gap: (new Date(v.last) - new Date(v.first)) / Math.max(1, v.days - 1) }));
+  const q = ADM.dq.toLowerCase();
+  const [col, dir] = ADM.dsort;
+  const filt = { all: () => true, anon: (v) => !v.user_id, member: (v) => v.user_id, quiet: (v) => Date.now() - new Date(v.last) > 14 * 864e5 };
+  const rows = list
+    .filter(filt[ADM.df])
+    .filter((v) => !q || [v.vid.slice(0, 5), v.email, v.username, admDevName(v), v.tz, v.ref, v.top && admPage(v.top)].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => { const x = a[col], y = b[col]; return (x == null) - (y == null) || (x > y ? 1 : x < y ? -1 : 0) * dir; });
+  const th = (c, t) => `<th><button type="button" data-admsort="${c}" class="${col === c ? "on" : ""}">${t}${col === c ? (dir > 0 ? " ▲" : " ▼") : ""}</button></th>`;
+  el.innerHTML = `<div class="admkpis small">${admKpi("Keep coming back", admN(o.returning), `${admPct(o.returning, o.total)}% of ${admN(o.total)} devices`)}${admKpi("Without an account", admN(o.returning_anon), `${admPct(o.returning_anon, o.returning)}% of returning devices`)}${admKpi("Back this week", admN(o.active7), "returning devices seen in 7 days")}${admKpi("5 or more days", admN(list.filter((v) => v.days >= 5).length), "your regulars")}</div>
+    <div class="admfilters admdevf">${[["all", "All"], ["anon", "No account"], ["member", "Members"], ["quiet", "Gone quiet (14 days)"]].map(([k, t]) => `<button type="button" data-admdf="${k}" aria-pressed="${ADM.df === k}">${t} ${admN(list.filter(filt[k]).length)}</button>`).join("")}</div>
+    <div class="admrow"><input type="search" class="admsearch" data-admdq placeholder="Search by visitor, device, page or source" value="${admE(ADM.dq)}"></div>
+    <div class="admscroll"><table class="admtable admusers"><thead><tr>${th("vid", "Visitor")}${th("days", "Days here")}${th("visits", "Visits")}${th("last", "Last seen")}${th("gap", "Comes back")}${th("first", "First seen")}${th("views", "Pages")}${th("top", "Reads most")}${th("ref", "Came from")}</tr></thead>
+    <tbody>${rows
+      .map((v) => `<tr data-admvid="${admE(v.vid)}" tabindex="0"><td>${v.user_id ? `<b>${admWho(v)}</b>` : `<b>Visitor ${admE(v.vid.slice(0, 5))}</b>`}<small>${admE(admDevName(v))}</small></td><td><b>${admN(v.days)}</b><small>${admN(v.days30)} in 30 d</small></td><td>${admN(v.visits)}</td><td>${admAgo(v.last)}</td><td>${admGap(v)}</td><td>${admDate(v.first)}</td><td>${admN(v.views)}</td><td>${v.top ? admE(admPage(v.top)) : "–"}</td><td>${admE((v.ref || "direct").replace(/^utm:/, "campaign: "))}</td></tr>`)
+      .join("") || `<tr><td colspan="9" class="admnone">No devices match.</td></tr>`}</tbody></table></div>
+    <p class="admhint">Devices seen on two or more days since November 27, 2026. One person on a phone and a laptop counts as two devices. Someone who clears their browser, browses privately or hasn’t opened the site in Safari for a week can show up as new.</p>`;
+  const s = el.querySelector("[data-admdq]");
+  s.oninput = () => { ADM.dq = s.value; const pos = s.selectionStart; admDevices(el).then(() => { const n = el.querySelector("[data-admdq]"); n.focus(); n.setSelectionRange(pos, pos); }); };
+  el.querySelectorAll("[data-admdf]").forEach((b) => (b.onclick = () => { ADM.df = b.dataset.admdf; admDevices(el); }));
+  el.querySelectorAll("[data-admsort]").forEach((b) => (b.onclick = () => { const c = b.dataset.admsort; ADM.dsort = [c, ADM.dsort[0] === c ? -ADM.dsort[1] : ["vid", "top", "ref", "gap"].includes(c) ? 1 : -1]; admDevices(el); }));
+  el.querySelectorAll("tr[data-admvid]").forEach((r) => (r.onclick = r.onkeydown = (e) => { if (e.type === "keydown" && e.key !== "Enter") return; ADM.vid = r.dataset.admvid; admDevices(el); }));
+}
+async function admDevice(el, vid) {
+  const d = await admRpc("admin_device", { p_vid: vid }, "device" + vid, 30000);
+  const ev = d.events || [];
+  const t = d.totals || {};
+  const m = d.member;
+  const visits = admVisits(ev);
+  const count = (kind, key) => Object.entries(ev.filter((e) => e.kind === kind && e[key]).reduce((a, e) => ((a[e[key]] = (a[e[key]] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const ref = (ev.slice().reverse().find((e) => e.ref) || {}).ref;
+  const now = ev[0] || {};
+  el.innerHTML = `<p><button type="button" class="admbtn" data-admback>← All devices</button></p>
+    <div class="admuserhead"><div><h3>${m ? `${admWho(m)}’s ${admE(now.device || "device")}` : `Visitor ${admE(vid.slice(0, 5))}`}</h3><p>${admE(admDevName(now))}${now.tz ? " · " + admE(now.tz.replace(/_/g, " ")) : ""} · ${m ? `<button type="button" class="admlinkbtn" data-admuser="${m.id}">Open member page</button>` : "no account"}</p></div></div>
+    <div class="admkpis small">${admKpi("Days here", admN(t.days), t.days > 1 ? "comes back " + admGap(t) : "one day so far")}${admKpi("Visits", admN(t.visits), `${admN(t.views)} page views`)}${admKpi("Last seen", admAgo(t.last), "")}${admKpi("First seen", admDate(t.first), "from " + admE((ref || "direct").replace(/^utm:/, "campaign: ")))}</div>
+    <div class="admgrid">
+      ${admCard("Most-viewed pages", admBars(count("view", "page").map(([p, n]) => [admLink(p), n]), { empty: "No page views recorded." }))}
+      ${admCard("Searches and saves", `<h4>Searched for</h4>${admBars(count("search", "label").map(([k, n]) => [admE(k), n]), { empty: "No searches." })}<h4>Saved</h4>${admBars(count("save", "label").map(([k, n]) => [admE(admKeyName(k)), n]), { empty: "Nothing saved." })}`)}
+      ${admCard("Visits, newest first", admVisitList(visits), "wide")}
+    </div>`;
+  admWire(el);
+  el.querySelector("[data-admback]").onclick = () => { ADM.vid = null; admDevices(el); };
 }
 
 /* ---------- Pages ---------- */
