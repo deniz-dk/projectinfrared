@@ -1,6 +1,6 @@
 /* Project Infrared: admin panel (Profile → Admin). Shown only to accounts in public.admins;
    every number comes from admin_* database functions that refuse anyone else. */
-const ADM = { view: "overview", days: 30, cache: {}, at: {}, uq: "", usort: ["created_at", -1], uid: null, vid: null, dq: "", df: "all", dsort: ["days", -1], fb: "open", pq: "", feed: "", liveTimer: null };
+const ADM = { view: "overview", days: 30, cache: {}, at: {}, uq: "", usort: ["created_at", -1], uid: null, vid: null, dq: "", dmin: 0, df: "all", dsort: ["days", -1], fb: "open", pq: "", feed: "", liveTimer: null };
 const admE = (t) => (t == null ? "" : acctEsc(t));
 const admN = (n) => (n == null || isNaN(n) ? "–" : Number(n).toLocaleString("en-CA"));
 const admPct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
@@ -319,28 +319,34 @@ const admGap = (v) => {
   const g = (new Date(v.last) - new Date(v.first)) / 864e5 / Math.max(1, v.days - 1);
   return g < 1.5 ? "daily" : "every " + Math.round(g) + " d";
 };
+const ADM_DMIN = [2, 3, 5, 7, 10]; // choices for "how many different days counts as coming back"
 async function admDevices(el) {
+  if (!ADM.dmin) { let m = 0; try { m = +localStorage.getItem("ir-admdmin"); } catch (e) {} ADM.dmin = ADM_DMIN.includes(m) ? m : 3; }
   if (ADM.vid) return admDevice(el, ADM.vid);
   const o = await admRpc("admin_devices");
-  const list = (o.list || []).map((v) => ({ ...v, gap: (new Date(v.last) - new Date(v.first)) / Math.max(1, v.days - 1) }));
+  // One visit that runs past midnight touches two days, so two-day devices also need two separate visits
+  const list = (o.list || []).filter((v) => v.days >= ADM.dmin && (v.days > 2 || v.visits > 1)).map((v) => ({ ...v, gap: (new Date(v.last) - new Date(v.first)) / Math.max(1, v.days - 1) }));
   const q = ADM.dq.toLowerCase();
   const [col, dir] = ADM.dsort;
   const filt = { all: () => true, anon: (v) => !v.user_id, member: (v) => v.user_id, quiet: (v) => Date.now() - new Date(v.last) > 14 * 864e5 };
+  const anon = list.filter(filt.anon).length;
   const rows = list
     .filter(filt[ADM.df])
     .filter((v) => !q || [v.vid.slice(0, 5), v.email, v.username, admDevName(v), v.tz, v.ref, v.top && admPage(v.top)].join(" ").toLowerCase().includes(q))
     .sort((a, b) => { const x = a[col], y = b[col]; return (x == null) - (y == null) || (x > y ? 1 : x < y ? -1 : 0) * dir; });
   const th = (c, t) => `<th><button type="button" data-admsort="${c}" class="${col === c ? "on" : ""}">${t}${col === c ? (dir > 0 ? " ▲" : " ▼") : ""}</button></th>`;
-  el.innerHTML = `<div class="admkpis small">${admKpi("Keep coming back", admN(o.returning), `${admPct(o.returning, o.total)}% of ${admN(o.total)} devices`)}${admKpi("Without an account", admN(o.returning_anon), `${admPct(o.returning_anon, o.returning)}% of returning devices`)}${admKpi("Back this week", admN(o.active7), "returning devices seen in 7 days")}${admKpi("5 or more days", admN(list.filter((v) => v.days >= 5).length), "your regulars")}</div>
+  el.innerHTML = `<div class="admkpis small">${admKpi("Keep coming back", admN(list.length), `${admPct(list.length, o.total)}% of ${admN(o.total)} devices`)}${admKpi("Without an account", admN(anon), `${admPct(anon, list.length)}% of these`)}${admKpi("Back this week", admN(list.filter((v) => Date.now() - new Date(v.last) < 7 * 864e5).length), "seen in the last 7 days")}${admKpi("Left out", admN(o.total - list.length), `seen on fewer than ${ADM.dmin} days`)}</div>
     <div class="admfilters admdevf">${[["all", "All"], ["anon", "No account"], ["member", "Members"], ["quiet", "Gone quiet (14 days)"]].map(([k, t]) => `<button type="button" data-admdf="${k}" aria-pressed="${ADM.df === k}">${t} ${admN(list.filter(filt[k]).length)}</button>`).join("")}</div>
-    <div class="admrow"><input type="search" class="admsearch" data-admdq placeholder="Search by visitor, device, page or source" value="${admE(ADM.dq)}"></div>
+    <div class="admrow"><select data-admdmin aria-label="How many days counts as coming back">${ADM_DMIN.map((n) => `<option value="${n}"${ADM.dmin === n ? " selected" : ""}>Came on ${n}+ days</option>`).join("")}</select><input type="search" class="admsearch" data-admdq placeholder="Search by visitor, device, page or source" value="${admE(ADM.dq)}"></div>
     <div class="admscroll"><table class="admtable admusers"><thead><tr>${th("vid", "Visitor")}${th("days", "Days here")}${th("visits", "Visits")}${th("last", "Last seen")}${th("gap", "Comes back")}${th("first", "First seen")}${th("views", "Pages")}${th("top", "Reads most")}${th("ref", "Came from")}</tr></thead>
     <tbody>${rows
       .map((v) => `<tr data-admvid="${admE(v.vid)}" tabindex="0"><td>${v.user_id ? `<b>${admWho(v)}</b>` : `<b>Visitor ${admE(v.vid.slice(0, 5))}</b>`}<small>${admE(admDevName(v))}</small></td><td><b>${admN(v.days)}</b><small>${admN(v.days30)} in 30 d</small></td><td>${admN(v.visits)}</td><td>${admAgo(v.last)}</td><td>${admGap(v)}</td><td>${admDate(v.first)}</td><td>${admN(v.views)}</td><td>${v.top ? admE(admPage(v.top)) : "–"}</td><td>${admE((v.ref || "direct").replace(/^utm:/, "campaign: "))}</td></tr>`)
       .join("") || `<tr><td colspan="9" class="admnone">No devices match.</td></tr>`}</tbody></table></div>
-    <p class="admhint">Devices seen on two or more days since November 27, 2026. One person on a phone and a laptop counts as two devices. Someone who clears their browser, browses privately or hasn’t opened the site in Safari for a week can show up as new.</p>`;
+    <p class="admhint">Counted by different days, not visits, since November 27, 2026, so one-time and private-browsing visits stay out. One person on a phone and a laptop counts as two devices. Someone who clears their browser or hasn’t opened the site in Safari for a week can show up as new.</p>`;
   const s = el.querySelector("[data-admdq]");
   s.oninput = () => { ADM.dq = s.value; const pos = s.selectionStart; admDevices(el).then(() => { const n = el.querySelector("[data-admdq]"); n.focus(); n.setSelectionRange(pos, pos); }); };
+  const mn = el.querySelector("[data-admdmin]");
+  mn.onchange = () => { ADM.dmin = +mn.value; try { localStorage.setItem("ir-admdmin", mn.value); } catch (e) {} admDevices(el); };
   el.querySelectorAll("[data-admdf]").forEach((b) => (b.onclick = () => { ADM.df = b.dataset.admdf; admDevices(el); }));
   el.querySelectorAll("[data-admsort]").forEach((b) => (b.onclick = () => { const c = b.dataset.admsort; ADM.dsort = [c, ADM.dsort[0] === c ? -ADM.dsort[1] : ["vid", "top", "ref", "gap"].includes(c) ? 1 : -1]; admDevices(el); }));
   el.querySelectorAll("tr[data-admvid]").forEach((r) => (r.onclick = r.onkeydown = (e) => { if (e.type === "keydown" && e.key !== "Enter") return; ADM.vid = r.dataset.admvid; admDevices(el); }));

@@ -14,7 +14,7 @@ The site at projectinfrared.org is built by Netlify from `main`. A push to `main
 ## Admin panel and visit counting
 - `track.js` counts page views, tabs, searches, favorites, outbound clicks and sign-ins on projectinfrared.org only (not on file:// or test browsers, not with Global Privacy Control). It posts to the Supabase function `track()`; the raw `events` table can't be read from the site.
 - `admin.js` / `admin.css` add an Admin tab to the profile for accounts listed in `public.admins` (currently Nali's). All data comes from `admin_*` database functions that refuse anyone else. Schema and functions: `emails/admin-panel.sql`. Never put the admin email in the repo.
-- Admin → Devices lists browsers seen on two or more days, with or without an account, using only the random `ir-vid` id the privacy policy describes. Don't add fingerprinting or IP addresses to recognize people who cleared it: the policy says we don't.
+- Admin → Devices lists browsers seen on 3+ different days (adjustable, 2 to 10; one visit past midnight doesn't count), with or without an account, using only the random `ir-vid` id the privacy policy describes. Don't add fingerprinting or IP addresses to recognize people who cleared it: the policy says we don't.
 - Admins' browsers are left out of every statistic. Visit records are kept two years (the privacy policy says so); keep the policy in step if tracking changes.
 
 ## Weekly news
