@@ -11313,7 +11313,7 @@ function appsSection(sp, H) {
   if (i < 0) return "";
   const y = CAPPS_YRS[i], first = a.f[i] ? fmtRatio(a.q[i] / a.f[i]) : "—";
   return `<${H} id="apps">Who applies</${H}>
- <div class="statrow"><div class="stat"><b>${a.t[i]}</b><span>Canadian graduates applied in ${y}, for ${a.q[i]} seats <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.f[i] ?? "—"}</b><span>Ranked it first <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtRatio(a.q[i] / a.t[i])}</b><span>Seats per applicant, counting everyone who applied (vs ${first} per first-choice applicant) <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.o[i] ?? "—"}</b><span>Applied to ${sp.name} only <span class="tag s">Sourced</span></span></div></div>
+ <div class="statrow"><div class="stat"><b>${a.t[i]}</b><span>Canadian graduates applied in ${y}, for ${a.q[i]} seats <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.f[i] ?? "—"}</b><span>Ranked it first <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtRatio(a.q[i] / a.t[i])}</b><span>Seats per applicant (${first} per first-choice applicant) <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.o[i] ?? "—"}</b><span>Applied to ${sp.name} only <span class="tag s">Sourced</span></span></div></div>
  <details class="sub"><summary><span>Year by year, 2018–2026</span></summary><div class="in">${cappsTable(a)}</div></details>${why}`;
 }
 /* Verified matched-resident research profiles (per program and year; auto = Project Infrared automated roster count; basis "found" = Project Infrared hand-checked research, averaged over residents with a paper found). */
@@ -14806,7 +14806,7 @@ function statRow(sp) {
   ${
     sp.pos != null
       ? `<div class="stat"><b>${sp.pos}</b><span>2026 national seats <span class="tag s">Sourced</span></span></div>
-  <div class="stat"><b>${fmtRatio(sp.ratio)}</b><span>Seats per first-choice applicant ${sp.ratio ? '<span class="tag s">Sourced</span>' : ""}</span></div>${cappsRatio(sp.id) != null ? `<div class="stat"><b>${fmtRatio(cappsRatio(sp.id))}</b><span>Seats per applicant, counting everyone who applied <span class="tag s">Sourced</span></span></div>` : ""}`
+  <div class="stat"><b>${fmtRatio(sp.ratio)}</b><span>Seats per first-choice applicant ${sp.ratio ? '<span class="tag s">Sourced</span>' : ""}</span></div>${cappsRatio(sp.id) != null ? `<div class="stat"><b>${fmtRatio(cappsRatio(sp.id))}</b><span>Seats per applicant <span class="tag s">Sourced</span></span></div>` : ""}`
       : FSRM[sp.id]
         ? `<div class="stat"><b>${FSRM[sp.id].q}</b><span>2026 subspecialty match seats <span class="tag s">Sourced</span></span></div>
   <div class="stat"><b>${fmtRatio(fsrmRatio(sp.id))}</b><span>Seats per first-choice applicant <span class="tag s">Sourced</span></span></div>`
@@ -16605,13 +16605,13 @@ const CMP = {
     blurb: "2026 CaRMS seats per Canadian applicant, counting first-choice applicants and everyone who applied. Below 1 means more applicants than seats.",
     cols: [
       ["Seats per first-choice applicant", (m) => m.ratio, (n) => (n == null ? "—" : n), 1],
-      ["Seats per applicant (all who applied)", (m) => cappsRatio(m.id), (n) => (n == null ? "—" : fmtRatio(n)), 1],
+      ["Seats per applicant", (m) => cappsRatio(m.id), (n) => (n == null ? "—" : fmtRatio(n)), 1],
       ["2026 seats", (m) => m.pos, (n) => (n == null ? "—" : n)],
     ],
     sort: 0,
     asc: 1,
     intro: (m) =>
-      `<p>Dermatology (0.41), plastics (0.48) and ophthalmology (0.49) had roughly two first-choice applicants per seat in 2026; family medicine had about two seats per applicant. Counting everyone who applied, not only first choices, every match looks tighter: dermatology had 0.28 seats per applicant, plastics 0.31, otolaryngology 0.39 and ophthalmology 0.41, and family medicine 0.86. The ratio understates difficulty for tiny programs, where one program director’s opinion decides a whole cohort. ${src("carms")} ${src("carmsapps")}</p>`,
+      `<p>Dermatology (0.41), plastics (0.48) and ophthalmology (0.49) had roughly two first-choice applicants per seat in 2026; family medicine had about two seats per applicant. With all applicants in the count rather than only first choices, every ratio drops: dermatology had 0.28 seats per applicant, plastics 0.31, otolaryngology 0.39 and ophthalmology 0.41, and family medicine 0.86. The ratio understates difficulty for tiny programs, where one program director’s opinion decides a whole cohort. ${src("carms")} ${src("carmsapps")}</p>`,
   },
   sat: {
     title: "Physician Satisfaction",
