@@ -8087,6 +8087,7 @@ const SRC = {
   h1btn: ["RJ Immigration Law: Avoiding the new $100,000 H-1B fee for Canadians","https://rjimmigrationlaw.com/resources/avoiding-the-new-100000-h-1b-fee-for-canadians/"],
   fsmbitp: ["FSMB: States with enacted licensure pathways for internationally trained physicians (October 2026)","https://production.fsmb.org/siteassets/advocacy/policies/states-with-enacted-and-proposed-additional-img-licensure-pathways-key-issue-chart.pdf"],
   ohipfsm: ["OHIP Physician Fee Schedule Master, effective October 1, 2026","https://ontario.ca/files/2026-10/moh-ohip-fee-schedule-master-text-2026-10-02.txt"],
+  carmsapps: ["CaRMS R-1 data reports, 2018–2026 (Tables 9, 11 and 12)","https://www.carms.ca/data-reports/r1-data-reports/"],
   carms: ["CaRMS 2026 R-1 match data","https://www.carms.ca/pdfs/2026-R-1-match-data-overview.pdf"],
   fsrm26: ["CaRMS 2026 Fall Subspecialty Residency Match, Table 3: matched applicants by first-choice discipline and quota","https://www.carms.ca/wp-content/uploads/2026/11/fsrm3e.xlsx"],
   cihi: ["CIHI 2023–24 payments, via MD Financial","https://invested.mdm.ca/how-much-do-doctors-make-in-canada/"],
@@ -11288,6 +11289,33 @@ const LETB = {
   med: "Three letters, ideally including a physician in the fellowship area who supervised you clinically.",
   prim: "Two or three letters from physicians who supervised you, ideally including one in the area."
 };
+/* CaRMS R-1 match, first iteration, Canadian medical graduates only, 2018–2026 (index 0 = 2018). t = applicants to the discipline (CaRMS Table 9, everyone who applied to at least one of its programs), o = applied to this discipline only, f = ranked it first (Table 11), q = CMG quota offered (Table 12). Pages that cover several disciplines list them in parts. */
+const CAPPS_YRS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+const CAPPS = {"anesthesia":{"t":[200,210,227,224,269,299,297,322,301],"o":[30,22,25,19,30,39,31,51,40],"f":[146,151,154,155,184,203,210,214,210],"q":[103,108,115,120,127,138,148,151,154]},"cardiacsurg":{"t":[17,16,22,16,23,17,21,20,29],"o":[2,5,5,4,4,7,6,5,14],"f":[10,12,17,11,16,13,16,16,23],"q":[8,11,9,11,11,9,13,12,12]},"derm":{"t":[87,81,73,87,76,83,80,101,107],"o":[1,4,1,1,2,0,6,4,7],"f":[60,57,55,51,56,52,60,76,74],"q":[27,29,29,26,28,28,29,30,30]},"radiology":{"t":[115,112,144,116,143,183,176,155,138],"o":[24,13,16,29,27,29,29,25,16],"f":[81,76,92,88,104,125,121,112,103],"q":[83,80,81,79,76,79,81,88,92]},"em":{"t":[228,208,219,189,208,207,194,188,220],"o":[8,3,3,0,4,7,8,12,16],"f":[123,120,126,124,121,113,113,129,132],"q":[66,70,72,71,70,77,85,94,100]},"fm":{"t":[1992,2150,2125,2021,1991,1908,1999,1883,1848],"o":[645,666,640,668,659,656,687,596,562],"f":[970,974,953,914,890,891,943,863,817],"q":[1353,1385,1421,1436,1399,1430,1484,1567,1598]},"gensurg":{"t":[204,171,153,173,190,171,176,181,191],"o":[66,34,40,38,36,43,33,48,43],"f":[121,93,92,101,97,104,90,100,97],"q":[82,79,81,79,80,85,87,91,93]},"im":{"t":[850,886,885,881,869,793,864,903,929],"o":[138,154,148,178,148,168,184,219,254],"f":[416,460,453,466,469,416,475,462,522],"q":[453,458,466,456,461,479,490,507,516]},"genetics":{"t":[16,19,14,22,18,14,12,10,12],"o":[2,1,0,1,0,1,2,0,1],"f":[6,8,3,10,7,7,9,6,7],"q":[7,8,8,8,8,9,11,12,11]},"neurology":{"t":[104,94,107,112,87,96,95,127,106],"o":[12,11,12,6,3,12,10,16,20],"f":[55,55,59,60,38,48,44,61,65],"q":[44,49,48,49,49,53,57,60,64]},"pedsneuro":{"t":[29,35,48,28,17,25,23,22,27],"o":[0,0,0,0,0,0,0,0,0],"f":[8,7,13,13,6,9,10,9,11],"q":[9,9,8,8,6,7,8,8,8]},"neuropath":{"t":[9,10,8,7,6,null,3,2,6],"o":[0,0,0,0,1,null,0,0,1],"f":[2,null,1,1,2,null,null,null,1],"q":[4,4,4,4,4,null,4,4,4]},"neurosurgery":{"t":[33,30,35,33,25,29,32,36,40],"o":[9,12,12,6,8,17,13,18,20],"f":[26,25,27,21,20,24,23,31,36],"q":[19,17,17,18,22,20,21,23,21]},"nucmed":{"t":[25,30,41,26,34,47,45,48,48],"o":[0,0,0,0,0,0,0,1,1],"f":[3,5,12,2,9,14,10,10,10],"q":[8,8,9,9,9,9,10,11,11]},"obgyn":{"t":[178,176,167,146,174,187,157,171,176],"o":[17,11,11,9,26,22,22,26,34],"f":[112,118,111,110,111,132,99,114,117],"q":[78,80,81,84,85,93,94,97,100]},"ophthalmology":{"t":[86,72,94,83,88,95,94,99,96],"o":[24,20,27,15,25,21,12,22,27],"f":[71,58,75,67,76,77,69,79,79],"q":[37,38,37,38,36,38,38,43,39]},"orthopedics":{"t":[82,85,63,93,90,94,85,107,133],"o":[26,23,20,29,27,30,30,41,44],"f":[56,59,45,61,65,61,64,81,98],"q":[49,47,49,48,52,52,57,63,65]},"ent":{"t":[75,57,64,66,61,68,57,72,93],"o":[4,5,10,9,7,4,10,9,13],"f":[53,40,43,49,41,50,37,59,69],"q":[28,28,29,24,28,27,31,34,36]},"peds":{"t":[297,300,305,298,255,247,273,281,266],"o":[30,25,17,13,16,35,39,49,39],"f":[156,187,177,175,166,153,151,155,129],"q":[131,128,137,132,140,143,139,150,153]},"pmr":{"t":[46,49,53,48,44,54,59,64,49],"o":[2,3,4,7,4,4,4,2,4],"f":[31,34,29,37,30,41,41,44,34],"q":[30,28,30,29,29,33,31,31,31]},"plastics":{"t":[78,58,59,68,81,72,82,103,94],"o":[1,15,3,6,3,7,19,22,20],"f":[52,52,38,41,51,50,60,70,60],"q":[19,25,23,24,23,24,27,29,29]},"psych":{"t":[285,316,331,291,265,257,294,324,306],"o":[49,53,53,49,38,56,62,67,71],"f":[190,205,220,205,182,192,208,224,212],"q":[182,181,182,179,180,180,188,203,211]},"radonc":{"t":[51,39,38,36,36,59,58,57,53],"o":[5,3,2,5,1,5,5,7,9],"f":[27,25,28,23,19,29,33,34,40],"q":[23,21,23,22,21,22,24,25,27]},"urology":{"t":[71,58,44,65,68,58,48,58,73],"o":[13,11,10,13,11,10,12,18,19],"f":[48,46,32,50,45,42,32,38,60],"q":[29,32,30,32,30,30,36,34,35]},"vascular":{"t":[29,14,26,31,45,31,27,25,28],"o":[2,1,3,2,1,2,4,5,5],"f":[14,6,13,14,22,21,13,17,19],"q":[9,9,10,11,10,11,11,13,12]},"pathology":{"parts":[{"n":"Diagnostic and Molecular Pathology","t":[61,43,50,42,44,53,55,61,57],"o":[5,1,11,7,3,10,11,6,5],"f":[38,18,28,20,21,29,27,32,32],"q":[39,40,40,32,34,33,33,32,32]},{"n":"Diagnostic and Clinical Pathology","t":[30,27,15,12,16,16,11,21,19],"o":[0,0,0,0,0,0,0,0,0],"f":[null,3,2,1,2,5,3,4,4],"q":[7,7,6,7,8,8,7,8,8]},{"n":"Hematological Pathology","t":[8,5,10,9,7,6,9,8,9],"o":[0,0,0,0,0,1,0,0,0],"f":[4,null,3,4,1,1,1,3,2],"q":[5,3,5,4,5,5,6,4,5]},{"n":"Medical Microbiology","t":[4,5,12,8,7,3,3,5,4],"o":[0,0,1,2,1,0,1,1,0],"f":[3,1,3,3,4,2,2,3,1],"q":[7,7,7,7,7,7,7,6,6]}]},"phpm":{"parts":[{"n":"Public Health and Preventive Medicine","t":[14,24,24,17,21,20,17,10,11],"o":[0,0,1,1,0,3,1,1,0],"f":[7,6,8,5,6,7,2,2,3],"q":[9,8,7,8,9,10,10,9,10]},{"n":"Public Health and Preventive Medicine with Family Medicine","t":[31,29,39,31,22,21,15,23,13],"o":[1,0,0,0,0,0,1,1,1],"f":[null,null,null,null,null,9,null,null,null],"q":[13,14,15,16,15,15,14,14,15]}]}};
+const cappsI = (a) => { for (let i = a.t.length - 1; i >= 0; i--) if (a.t[i] != null && a.q[i] != null) return i; return -1; };
+const cappsRatio = (id) => { const a = CAPPS[id]; if (!a || a.parts) return null; const i = cappsI(a); return i < 0 || !a.t[i] ? null : Math.round((100 * a.q[i]) / a.t[i]) / 100; };
+function cappsTable(a) {
+  const n = (v) => (v == null ? "—" : v), r = (q, d) => (q == null || !d ? "—" : fmtRatio(q / d));
+  const rows = CAPPS_YRS.map((y, i) => (a.t[i] == null ? "" : `<tr><td>${y}</td><td class="num">${n(a.q[i])}</td><td class="num">${n(a.t[i])}</td><td class="num">${n(a.f[i])}</td><td class="num">${n(a.o[i])}</td><td class="num">${r(a.q[i], a.t[i])}</td><td class="num">${r(a.q[i], a.f[i])}</td></tr>`)).reverse().join("");
+  return `<div class="tw"><table><tr><th>Year</th><th class="num">Seats</th><th class="num">Applied</th><th class="num">Ranked it first</th><th class="num">Applied only here</th><th class="num">Seats per applicant</th><th class="num">Seats per first-choice</th></tr>${rows}</table></div>`;
+}
+function appsSection(sp, H) {
+  const a = CAPPS[sp.id];
+  if (!a) return "";
+  const why = `<p class="note">“Applied” counts every Canadian graduate who applied to at least one ${sp.name} program; “ranked it first” counts only those who put it first on their rank list. Many applicants who don’t get interviews never rank the specialty at all, so seats per first-choice applicant makes a match look easier than seats per applicant. Canadian medical graduates only, first iteration. ${src("carmsapps")}</p>`;
+  if (a.parts) {
+    const last = (p) => cappsI(p);
+    const rows = a.parts.map((p) => { const i = last(p); return i < 0 ? "" : `<tr><td>${p.n}</td><td class="num">${p.q[i] ?? "—"}</td><td class="num">${p.t[i]}</td><td class="num">${p.f[i] ?? "—"}</td><td class="num">${p.q[i] != null && p.t[i] ? fmtRatio(p.q[i] / p.t[i]) : "—"}</td><td class="num">${p.q[i] != null && p.f[i] ? fmtRatio(p.q[i] / p.f[i]) : "—"}</td></tr>`; }).join("");
+    const yrs = a.parts.map((p) => `<h4>${p.n}</h4>${cappsTable(p)}`).join("");
+    return `<${H} id="apps">Who applies</${H}><p>Each discipline is a separate CaRMS match, so applicants can't be added up across them (many apply to more than one).</p><div class="tw"><table><tr><th>2026 discipline</th><th class="num">Seats</th><th class="num">Applied</th><th class="num">Ranked it first</th><th class="num">Seats per applicant</th><th class="num">Seats per first-choice</th></tr>${rows}</table></div><details class="sub"><summary><span>Year by year, 2018–2026</span></summary><div class="in">${yrs}</div></details>${why}`;
+  }
+  const i = cappsI(a);
+  if (i < 0) return "";
+  const y = CAPPS_YRS[i], first = a.f[i] ? fmtRatio(a.q[i] / a.f[i]) : "—";
+  return `<${H} id="apps">Who applies</${H}>
+ <div class="statrow"><div class="stat"><b>${a.t[i]}</b><span>Canadian graduates applied in ${y}, for ${a.q[i]} seats <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.f[i] ?? "—"}</b><span>Ranked it first <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtRatio(a.q[i] / a.t[i])}</b><span>Seats per applicant, counting everyone who applied (vs ${first} per first-choice applicant) <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.o[i] ?? "—"}</b><span>Applied to ${sp.name} only <span class="tag s">Sourced</span></span></div></div>
+ <details class="sub"><summary><span>Year by year, 2018–2026</span></summary><div class="in">${cappsTable(a)}</div></details>${why}`;
+}
 /* Verified matched-resident research profiles (per program and year; auto = Project Infrared automated roster count; basis "found" = Project Infrared hand-checked research, averaged over residents with a paper found). */
 const MRD = [
   {
@@ -14778,7 +14806,7 @@ function statRow(sp) {
   ${
     sp.pos != null
       ? `<div class="stat"><b>${sp.pos}</b><span>2026 national seats <span class="tag s">Sourced</span></span></div>
-  <div class="stat"><b>${fmtRatio(sp.ratio)}</b><span>Seats per first-choice applicant ${sp.ratio ? '<span class="tag s">Sourced</span>' : ""}</span></div>`
+  <div class="stat"><b>${fmtRatio(sp.ratio)}</b><span>Seats per first-choice applicant ${sp.ratio ? '<span class="tag s">Sourced</span>' : ""}</span></div>${cappsRatio(sp.id) != null ? `<div class="stat"><b>${fmtRatio(cappsRatio(sp.id))}</b><span>Seats per applicant, counting everyone who applied <span class="tag s">Sourced</span></span></div>` : ""}`
       : FSRM[sp.id]
         ? `<div class="stat"><b>${FSRM[sp.id].q}</b><span>2026 subspecialty match seats <span class="tag s">Sourced</span></span></div>
   <div class="stat"><b>${fmtRatio(fsrmRatio(sp.id))}</b><span>Seats per first-choice applicant <span class="tag s">Sourced</span></span></div>`
@@ -14787,7 +14815,7 @@ function statRow(sp) {
   ${incomeCard(sp)}
   
   <div class="stat"><b>${typeof sp.rel === "number" || /\d/.test(sp.rel) ? fmtRel(sp.rel) + "%" : "Base rate"}</b><span>${typeof sp.rel === "number" ? "Ontario 2026 fee increase" : /\d/.test(sp.rel) ? (sp.id === "fm" ? "Ontario 2026 fee increase, by payment model" : "Ontario 2026 fee increase, depending on base specialty") : "2026 fee increase follows each physician’s base specialty"} ${typeof sp.rel === "number" || /\d/.test(sp.rel) ? '<span class="tag s">Sourced</span>' : ""}</span></div></div>
-  <div class="srcrow">${srcList([sp.pos ? "carms" : FSRM[sp.id] ? "fsrm26" : null, ONT[sp.id] ? "cihi2425" : null, typeof sp.rel === "number" || /\d/.test(sp.rel) ? "rel" : null].filter(Boolean))}${trCard(trSpec(sp))}</div>`;
+  <div class="srcrow">${srcList([sp.pos ? "carms" : FSRM[sp.id] ? "fsrm26" : null, CAPPS[sp.id] ? "carmsapps" : null, ONT[sp.id] ? "cihi2425" : null, typeof sp.rel === "number" || /\d/.test(sp.rel) ? "rel" : null].filter(Boolean))}${trCard(trSpec(sp))}</div>`;
 }
 function entryCards(sp) {
   const n = RESIDENCIES.filter((r) => (PATHS2[r] || []).some((e) => e.t === "p" && e.id === sp.id)).length;
@@ -15243,7 +15271,7 @@ function gettingIn(sp, H) {
 function residencyBody(sp, H) {
   const id = sp.id;
   const policy = APP[id] || ENTRYCOMP[id] ? (BASERES[id] ? SUBPOLICY(id) : POLICY) : "";
-  return `${gettingIn(sp, H)}${mrdSection(id, sp.name, H, false)}${progSection(id, sp.name, H, false)}${policy}<${H}>Year by year</${H}>${timeline(sp)}`;
+  return `${gettingIn(sp, H)}${appsSection(sp, H)}${mrdSection(id, sp.name, H, false)}${progSection(id, sp.name, H, false)}${policy}<${H}>Year by year</${H}>${timeline(sp)}`;
 }
 /* Residency tab. For direct-entry residencies it also shows where graduates go and every path out of the residency. */
 function residencyTab(sp) {
@@ -16574,15 +16602,16 @@ const CMP = {
   match: {
     title: "Match Competitiveness",
     icon: "match",
-    blurb: "2026 CaRMS seats per first-choice Canadian applicant. Below 1 means more applicants than seats.",
+    blurb: "2026 CaRMS seats per Canadian applicant, counting first-choice applicants and everyone who applied. Below 1 means more applicants than seats.",
     cols: [
       ["Seats per first-choice applicant", (m) => m.ratio, (n) => (n == null ? "—" : n), 1],
+      ["Seats per applicant (all who applied)", (m) => cappsRatio(m.id), (n) => (n == null ? "—" : fmtRatio(n)), 1],
       ["2026 seats", (m) => m.pos, (n) => (n == null ? "—" : n)],
     ],
     sort: 0,
     asc: 1,
     intro: (m) =>
-      `<p>Dermatology (0.41), plastics (0.48) and ophthalmology (0.49) had roughly two first-choice applicants per seat in 2026; family medicine had about two seats per applicant. The ratio understates difficulty for tiny programs, where one program director’s opinion decides a whole cohort. ${src("carms")}</p>`,
+      `<p>Dermatology (0.41), plastics (0.48) and ophthalmology (0.49) had roughly two first-choice applicants per seat in 2026; family medicine had about two seats per applicant. Counting everyone who applied, not only first choices, every match looks tighter: dermatology had 0.28 seats per applicant, plastics 0.31, otolaryngology 0.39 and ophthalmology 0.41, and family medicine 0.86. The ratio understates difficulty for tiny programs, where one program director’s opinion decides a whole cohort. ${src("carms")} ${src("carmsapps")}</p>`,
   },
   sat: {
     title: "Physician Satisfaction",
