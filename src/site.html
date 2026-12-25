@@ -3805,6 +3805,36 @@ h4.vh{margin:14px 0 2px}
 .cmpdet span{display:flex;flex-direction:column;font-size:.76rem;color:var(--muted)}
 .cmpdet b{font-size:.95rem;color:var(--text,inherit)}
 @media (max-width:600px){.vbrow{padding:8px 6px}.vbl{font-size:.88rem}.vcchart{height:120px;gap:3px}.vcy{font-size:.68rem}.vsum b{font-size:1.25rem}}
+
+/* line chart: match history */
+.vline{margin:12px 0 6px;padding-top:10px}
+.vlplot{position:relative;height:190px;margin:10px 4px 0 30px}
+.vlgrid span{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--muted) 25%,transparent)}
+.vlgrid span:first-child{border-top:1px solid color-mix(in srgb,var(--muted) 40%,transparent)}
+.vlgrid em{position:absolute;right:calc(100% + 6px);top:-.6em;font-style:normal;font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.vlplot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vlplot path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.vlplot path.se{stroke:#9aa0a8}
+.vlplot path.ap{stroke:#f48c9b}
+.vlplot path.fc{stroke:#c8102e}
+.vldot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--surface,#fff);border:2px solid;pointer-events:none;transition:transform .15s}
+.vldot.se{border-color:#9aa0a8}.vldot.ap{border-color:#f48c9b}.vldot.fc{border-color:#c8102e}
+.vldot.on{transform:scale(1.5)}.vldot.on.se{background:#9aa0a8}.vldot.on.ap{background:#f48c9b}.vldot.on.fc{background:#c8102e}
+.vlyr{all:unset;position:absolute;top:-6px;bottom:-22px;width:30px;margin-left:-15px;cursor:pointer;border-radius:8px}
+.vlyr:hover,.vlyr[aria-expanded="true"]{background:color-mix(in srgb,var(--scrub) 9%,transparent)}
+.vlyr:focus-visible{outline:2px solid var(--scrub)}
+.vlx{position:relative;height:20px;margin:4px 4px 0 30px}
+.vlx span{position:absolute;transform:translateX(-50%);font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
+.vlpop{position:absolute;top:4px;z-index:3;min-width:180px;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);box-shadow:0 10px 30px -8px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--muted) 18%,transparent);font-size:.82rem;display:flex;flex-direction:column;gap:4px;animation:vlpop .15s ease-out}
+@keyframes vlpop{from{opacity:0;transform:translateY(4px)}}
+.vlpy{font-size:1rem;margin-bottom:2px}
+.vlpr{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.vlpr b{margin-left:auto;color:var(--text,inherit);font-variant-numeric:tabular-nums;padding-left:12px}
+.vlpr i{width:10px;height:3px;border-radius:2px}
+.vlpr i.se,.vline .vkey i.se{background:#9aa0a8}.vlpr i.ap,.vline .vkey i.ap{background:#f48c9b}.vlpr i.fc,.vline .vkey i.fc{background:#c8102e}
+.vline .vkey i{height:3px;width:16px}
+.vlpx{margin-top:3px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted);font-size:.76rem}
+@media (max-width:600px){.vlplot{height:160px;margin-left:26px}.vlx{margin-left:26px}.vlyr{width:24px;margin-left:-12px}.vlpop{min-width:165px;font-size:.78rem}}
 </style>
 </head>
 <body>
@@ -11510,12 +11540,24 @@ document.addEventListener("click", (e) => {
     if (d) d.hidden = !open;
     return;
   }
-  const c = e.target.closest && e.target.closest(".vcol");
-  if (c) {
-    const wrap = c.closest(".vcols");
-    wrap.querySelectorAll(".vcol").forEach((x) => x.setAttribute("aria-pressed", x === c));
-    const out = wrap.querySelector(".vcdet");
-    if (out) out.innerHTML = c.dataset.det;
+  const y = e.target.closest && e.target.closest(".vlyr");
+  document.querySelectorAll(".vline").forEach((w) => {
+    if (y && w.contains(y)) return;
+    w.querySelectorAll(".vlyr").forEach((x) => x.setAttribute("aria-expanded", "false"));
+    w.querySelectorAll(".vldot.on").forEach((d) => d.classList.remove("on"));
+    const p = w.querySelector(".vlpop"); if (p) p.hidden = true;
+  });
+  if (y) {
+    const w = y.closest(".vline"), p = w.querySelector(".vlpop"), was = y.getAttribute("aria-expanded") === "true";
+    w.querySelectorAll(".vlyr").forEach((x) => x.setAttribute("aria-expanded", "false"));
+    w.querySelectorAll(".vldot").forEach((d) => d.classList.toggle("on", !was && d.dataset.j === y.dataset.j));
+    if (was) { p.hidden = true; return; }
+    y.setAttribute("aria-expanded", "true");
+    p.innerHTML = y.dataset.pop; p.hidden = false;
+    const L = parseFloat(y.style.left);
+    p.classList.toggle("r", L > 60);
+    p.style.left = L > 60 ? "" : `calc(${L}% + 12px)`;
+    p.style.right = L > 60 ? `calc(${100 - L}% + 12px)` : "";
   }
 });
 /* Income streams as bars: public income in red, add-ons paid privately in violet */
@@ -11569,16 +11611,48 @@ function billBlock(sp, m, title) {
   const note = rest.match(/^<p class="note">[\s\S]*?<\/p>/);
   return `${head ? head[0] : ""}${note ? note[0] : ""}${v}${asTable(note ? rest.slice(note[0].length) : rest)}`;
 }
-/* Match history: applicants and seats per year as columns; tap a year for its numbers */
+/* Match history: one line each for applied, first choice and seats; tap a year for its numbers */
 function cappsViz(a, name) {
   const idx = CAPPS_YRS.map((y, i) => i).filter((i) => a.t[i] != null);
   if (!idx.length) return "";
-  const max = Math.max(...idx.map((i) => a.t[i]));
-  const det = (i) => `<b>${CAPPS_YRS[i]}</b> ${a.t[i]} applied for ${a.q[i] ?? "—"} seats${a.f[i] != null ? `, ${a.f[i]} ranked it first` : ""}${a.q[i] != null && a.t[i] ? `. ${fmtRatio(a.q[i] / a.t[i])} seats per applicant` : ""}${a.q[i] != null && a.f[i] ? `, ${fmtRatio(a.q[i] / a.f[i])} per first-choice applicant` : ""}.`;
-  const last = idx[idx.length - 1];
-  return `<div class="vcols" role="group" aria-label="${name} applicants and seats by year"><div class="vcchart">${idx
-    .map((i) => `<button type="button" class="vcol" aria-pressed="${i === last}" data-det="${det(i).replace(/"/g, "&quot;")}" aria-label="${CAPPS_YRS[i]}"><span class="vcbars"><i class="ap" style="height:${((100 * a.t[i]) / max).toFixed(1)}%"></i>${a.f[i] != null ? `<i class="fc" style="height:${((100 * a.f[i]) / max).toFixed(1)}%"></i>` : ""}<i class="se" style="height:${(((a.q[i] || 0) * 100) / max).toFixed(1)}%"></i></span><span class="vcy">${String(CAPPS_YRS[i]).slice(2)}</span></button>`)
-    .join("")}</div>${vkey([["Applied", "ap"], ["Ranked it first", "fc"], ["Seats", "se"]])}<p class="vcdet" aria-live="polite">${det(last)}</p></div>`;
+  const top = Math.max(...idx.map((i) => Math.max(a.t[i] || 0, a.f[i] || 0, a.q[i] || 0)));
+  const step = [5, 10, 20, 25, 50, 100, 200, 250, 500].find((s) => top / s <= 4) || 1000;
+  const ymax = Math.ceil(top / step) * step || step;
+  const n = idx.length,
+    X = (k) => (n === 1 ? 50 : 4 + (92 * k) / (n - 1)),
+    Y = (v) => 100 - (100 * v) / ymax;
+  const series = [
+    ["t", "Applied", "ap"],
+    ["f", "Ranked it first", "fc"],
+    ["q", "Seats", "se"],
+  ].filter(([k]) => idx.some((i) => a[k][i] != null));
+  const path = (k) => {
+    let d = "", pen = false;
+    idx.forEach((i, j) => {
+      const v = a[k][i];
+      if (v == null) { pen = false; return; }
+      d += `${pen ? "L" : "M"}${X(j).toFixed(2)} ${Y(v).toFixed(2)}`;
+      pen = true;
+    });
+    return d;
+  };
+  const ticks = [];
+  for (let v = 0; v <= ymax; v += step) ticks.push(v);
+  const pop = (i) => {
+    const r = (x, y) => (x != null && y ? fmtRatio(x / y) : "—");
+    return `<b class="vlpy">${CAPPS_YRS[i]}</b><span class="vlpr"><i class="ap"></i>Applied<b>${a.t[i] ?? "—"}</b></span>${a.f[i] != null ? `<span class="vlpr"><i class="fc"></i>Ranked it first<b>${a.f[i]}</b></span>` : ""}<span class="vlpr"><i class="se"></i>Seats<b>${a.q[i] ?? "—"}</b></span><span class="vlpx">${r(a.q[i], a.t[i])} seats per applicant${a.f[i] != null ? ` · ${r(a.q[i], a.f[i])} per first choice` : ""}</span>`;
+  };
+  return `<div class="vline" role="group" aria-label="${name} applicants and seats by year">
+  <div class="vlplot">
+   <div class="vlgrid">${ticks.map((v) => `<span style="bottom:${(100 * v) / ymax}%"><em>${v}</em></span>`).join("")}</div>
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${series.map(([k, , c]) => `<path class="${c}" d="${path(k)}"/>`).join("")}</svg>
+   ${series.map(([k, , c]) => idx.map((i, j) => (a[k][i] == null ? "" : `<i class="vldot ${c}" data-j="${j}" style="left:${X(j)}%;top:${Y(a[k][i])}%"></i>`)).join("")).join("")}
+   ${idx.map((i, j) => `<button type="button" class="vlyr" data-j="${j}" style="left:${X(j)}%" aria-label="${CAPPS_YRS[i]}: ${a.t[i]} applied, ${a.q[i] ?? "unknown"} seats" aria-expanded="false" data-pop="${pop(i).replace(/"/g, "&quot;")}"></button>`).join("")}
+   <div class="vlpop" hidden role="status"></div>
+  </div>
+  <div class="vlx">${idx.map((i, j) => `<span style="left:${X(j)}%">${n > 6 ? "’" + String(CAPPS_YRS[i]).slice(2) : CAPPS_YRS[i]}</span>`).join("")}</div>
+  ${vkey(series.map(([, l, c]) => [l, c]))}<p class="note vtap">Tap a year for its numbers.</p>
+ </div>`;
 }
 /* Matched-resident research: one bar per program, split into relevant and other papers */
 function mrdViz(rows, name) {
