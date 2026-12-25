@@ -14878,12 +14878,18 @@ function fixUnknown() {
 }
 /* Explanations stay brief: a paragraph longer than about four lines shows its first three, with Read more for the rest.
    Text already inside a toggle, a popup or a card is left alone. */
-const FOLD_AT = 420;
+const FOLD_AT = 260; // visible characters before a paragraph is even measured
 function foldLong(root) {
-  root.querySelectorAll("p").forEach((p) => {
-    if (p.dataset.fold || p.textContent.length < FOLD_AT || p.closest("details, .vbdet, .vlpop, .callout, .stat, .gc, .hw, .nv, .lockcard, .mlock, .qzdet, .tl")) return;
-    p.dataset.fold = "1";
+  root.querySelectorAll("p:not([data-fold])").forEach((p) => {
+    if (p.classList.contains("clamp") || p.closest("details, .vbdet, .vlpop, .callout, .stat, .gc, .hw, .nv, .lockcard, .mlock, .qzdet, .tl")) return; // .clamp intros have their own More toggle
+    if (!p.offsetParent || p.innerText.trim().length < FOLD_AT) return; // hidden or short: check again on the next redraw
     p.classList.add("fold");
+    // Fold only when the clamp actually hides something
+    if (p.scrollHeight <= p.clientHeight + 4) {
+      p.classList.remove("fold");
+      return;
+    }
+    p.dataset.fold = "1";
     const b = document.createElement("button");
     b.type = "button";
     b.className = "foldbtn";
@@ -14897,6 +14903,20 @@ function foldLong(root) {
     p.after(b);
   });
 }
+// After a resize, drop folds that no longer hide anything
+let foldRT;
+window.addEventListener("resize", () => {
+  clearTimeout(foldRT);
+  foldRT = setTimeout(() => {
+    document.querySelectorAll("#main p.fold:not(.open)").forEach((p) => {
+      if (p.scrollHeight <= p.clientHeight + 4) {
+        p.classList.remove("fold");
+        delete p.dataset.fold;
+        if (p.nextElementSibling && p.nextElementSibling.classList.contains("foldbtn")) p.nextElementSibling.remove();
+      }
+    });
+  }, 200);
+});
 /* Reapply the Unknown tag after any redraw (for example, sorting comparison tables). */
 (function () {
   try {
