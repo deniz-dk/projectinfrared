@@ -3825,6 +3825,7 @@ h4.vh{margin:14px 0 2px}
 .vlyr:focus-visible{outline:2px solid var(--scrub)}
 .vlx{position:relative;height:20px;margin:4px 4px 0 30px}
 .vlx span{position:absolute;transform:translateX(-50%);font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
+.vlpop[hidden]{display:none!important}
 .vlpop{position:absolute;top:4px;z-index:3;min-width:180px;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);box-shadow:0 10px 30px -8px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--muted) 18%,transparent);font-size:.82rem;display:flex;flex-direction:column;gap:4px;animation:vlpop .15s ease-out}
 @keyframes vlpop{from{opacity:0;transform:translateY(4px)}}
 .vlpy{font-size:1rem;margin-bottom:2px}
@@ -3835,6 +3836,13 @@ h4.vh{margin:14px 0 2px}
 .vline .vkey i{height:3px;width:16px}
 .vlpx{margin-top:3px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted);font-size:.76rem}
 @media (max-width:600px){.vlplot{height:160px;margin-left:26px}.vlx{margin-left:26px}.vlyr{width:24px;margin-left:-12px}.vlpop{min-width:165px;font-size:.78rem}}
+
+/* long explanations fold to three lines */
+p.fold:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-bottom:2px}
+.foldbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;margin:0 0 12px;font-size:.82rem;font-weight:600;color:var(--scrub)}
+.foldbtn::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.foldbtn[aria-expanded="true"]::after{transform:rotate(225deg) translate(-1px,-1px)}
+.foldbtn:focus-visible{outline:2px solid var(--scrub);outline-offset:2px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -7793,9 +7801,9 @@ const DS = {
   "fm|7": {
     r: [4,3,4,2,3,4],
     hrs: 36,
-    ov: "CCFP-EM physicians are family physicians who complete an extra year of emergency medicine training, through the Family Medicine and Enhanced Skills match after two years of family medicine or through an integrated 2 + 1 stream. They staff emergency departments across Canada, especially community and rural hospitals, and many keep part of a family practice.",
+    ov: "CCFP-EM physicians are family physicians who complete an extra year of emergency medicine training, entered through the CaRMS Family Medicine and Enhanced Skills match during the second year of family medicine residency. They staff emergency departments across Canada, especially community and rural hospitals, and many keep part of a family practice.",
     week: "Emergency shifts (often 12–16 a month), sometimes combined with clinic days, hospitalist weeks or rural generalist work. Nights, weekends and holidays are shared across the group.",
-    getIn: ["Most physicians enter through the CaRMS Family Medicine and Enhanced Skills match in the second year of family medicine residency; the CCFP-EM year is one of the most competitive enhanced-skills programs.","The integrated 2 + 1 stream had 11 R-1 seats in 2026 at about two applicants per seat.","A few schools offer an integrated 2 + 1 stream in the R-1 match, which commits to the emergency year from the start; those programs are listed below.","Strong emergency electives during family medicine residency, emergency physician letters and evidence of procedural and resuscitation skills matter most."],
+    getIn: ["Family medicine residents apply in PGY2 through the CaRMS Family Medicine and Enhanced Skills match; the CCFP-EM year is one of the most competitive enhanced-skills programs.","Any Canadian family medicine residency qualifies, so the year is open to residents from every school.","Strong emergency electives during family medicine residency, emergency physician letters and evidence of procedural and resuscitation skills matter most."],
     train: "The year covers resuscitation, trauma, pediatric emergencies, procedures and point-of-care ultrasound, with shifts in academic and community departments.",
     jobs: ["Community and rural emergency departments across Ontario recruit CCFP-EM physicians steadily, and the Emergency Department Locum Program funds rural coverage.","Large urban academic departments increasingly prefer five-year Royal College graduates for new full-time positions."],
     streams: [["Emergency shift income",5,"Hourly pay through ED alternate funding agreements plus shadow-billing premiums; busy sites pay the most per hour."],["Family practice days",3,"Some keep a few family practice days."],["Rural emergency locums",5,"Rural and northern ED locums pay well with travel and lodging covered, typically $80k–250k a year for those who take several a month."]]
@@ -8286,6 +8294,7 @@ const SRC = {
   ohipfsm: ["OHIP Physician Fee Schedule Master, effective October 1, 2026","https://ontario.ca/files/2026-10/moh-ohip-fee-schedule-master-text-2026-10-02.txt"],
   carmsapps: ["CaRMS R-1 data reports, 2018–2026 (Tables 9, 11 and 12)","https://www.carms.ca/data-reports/r1-data-reports/"],
   carms: ["CaRMS 2026 R-1 match data","https://www.carms.ca/pdfs/2026-R-1-match-data-overview.pdf"],
+  carmssnap26: ["CaRMS 2026 R-1 match data snapshot","https://www.carms.ca/pdfs/2026-R-1-data-snapshot.pdf"],
   fsrm26: ["CaRMS 2026 Fall Subspecialty Residency Match, Table 3: matched applicants by first-choice discipline and quota","https://www.carms.ca/wp-content/uploads/2026/11/fsrm3e.xlsx"],
   cihi: ["CIHI 2023–24 payments, via MD Financial","https://invested.mdm.ca/how-much-do-doctors-make-in-canada/"],
   rel: [
@@ -8934,11 +8943,10 @@ const PATHS2 = {
     {t:"p",id:"sportsmed",how:"Sport and Exercise Medicine: an Area of Focused Competence."},
     {t:"p",id:"addiction",how:"Addiction Medicine: a one-year Area of Focused Competence."},
     {t:"p",id:"palliative",how:"Palliative Medicine, a two-year Royal College subspecialty."},
-    {t:"t",name:"Clinician Investigator Program",how:"A Royal College program open from any Royal College residency: at least two years of protected research training, often a master’s or PhD, built into residency."},
-    {t:"q",id:"fm",i:7,how:"Family medicine plus one year of emergency medicine (CCFP-EM), a shorter route into emergency practice."}
+    {t:"t",name:"Clinician Investigator Program",how:"A Royal College program open from any Royal College residency: at least two years of protected research training, often a master’s or PhD, built into residency."}
   ],
   fm: [
-    {t:"q",id:"fm",i:7,how:"Emergency Medicine (CCFP-EM): a one-year enhanced skills program, or an integrated 2 + 1 stream."},
+    {t:"q",id:"fm",i:7,how:"Emergency Medicine (CCFP-EM): a one-year enhanced skills program after PGY2."},
     {t:"p",id:"palliative",how:"Palliative Care: a one-year enhanced skills program, or the Royal College route."},
     {t:"p",id:"addiction",how:"Addiction Medicine: a one-year enhanced skills program."},
     {t:"p",id:"sportsmed",how:"Sport and Exercise Medicine: a one-year enhanced skills program."},
@@ -11488,7 +11496,7 @@ const LETB = {
 };
 /* CaRMS R-1 match, first iteration, Canadian medical graduates only, 2018–2026 (index 0 = 2018). t = applicants to the discipline (CaRMS Table 9, everyone who applied to at least one of its programs), o = applied to this discipline only, f = ranked it first (Table 11), q = CMG quota offered (Table 12). Pages that cover several disciplines list them in parts. */
 const CAPPS_YRS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
-const CAPPS = {"anesthesia":{"t":[200,210,227,224,269,299,297,322,301],"o":[30,22,25,19,30,39,31,51,40],"f":[146,151,154,155,184,203,210,214,210],"q":[103,108,115,120,127,138,148,151,154]},"cardiacsurg":{"t":[17,16,22,16,23,17,21,20,29],"o":[2,5,5,4,4,7,6,5,14],"f":[10,12,17,11,16,13,16,16,23],"q":[8,11,9,11,11,9,13,12,12]},"derm":{"t":[87,81,73,87,76,83,80,101,107],"o":[1,4,1,1,2,0,6,4,7],"f":[60,57,55,51,56,52,60,76,74],"q":[27,29,29,26,28,28,29,30,30]},"radiology":{"t":[115,112,144,116,143,183,176,155,138],"o":[24,13,16,29,27,29,29,25,16],"f":[81,76,92,88,104,125,121,112,103],"q":[83,80,81,79,76,79,81,88,92]},"em":{"t":[228,208,219,189,208,207,194,188,220],"o":[8,3,3,0,4,7,8,12,16],"f":[123,120,126,124,121,113,113,129,132],"q":[66,70,72,71,70,77,85,94,100]},"fm":{"t":[1992,2150,2125,2021,1991,1908,1999,1883,1848],"o":[645,666,640,668,659,656,687,596,562],"f":[970,974,953,914,890,891,943,863,817],"q":[1353,1385,1421,1436,1399,1430,1484,1567,1598]},"gensurg":{"t":[204,171,153,173,190,171,176,181,191],"o":[66,34,40,38,36,43,33,48,43],"f":[121,93,92,101,97,104,90,100,97],"q":[82,79,81,79,80,85,87,91,93]},"im":{"t":[850,886,885,881,869,793,864,903,929],"o":[138,154,148,178,148,168,184,219,254],"f":[416,460,453,466,469,416,475,462,522],"q":[453,458,466,456,461,479,490,507,516]},"genetics":{"t":[16,19,14,22,18,14,12,10,12],"o":[2,1,0,1,0,1,2,0,1],"f":[6,8,3,10,7,7,9,6,7],"q":[7,8,8,8,8,9,11,12,11]},"neurology":{"t":[104,94,107,112,87,96,95,127,106],"o":[12,11,12,6,3,12,10,16,20],"f":[55,55,59,60,38,48,44,61,65],"q":[44,49,48,49,49,53,57,60,64]},"pedsneuro":{"t":[29,35,48,28,17,25,23,22,27],"o":[0,0,0,0,0,0,0,0,0],"f":[8,7,13,13,6,9,10,9,11],"q":[9,9,8,8,6,7,8,8,8]},"neuropath":{"t":[9,10,8,7,6,null,3,2,6],"o":[0,0,0,0,1,null,0,0,1],"f":[2,null,1,1,2,null,null,null,1],"q":[4,4,4,4,4,null,4,4,4]},"neurosurgery":{"t":[33,30,35,33,25,29,32,36,40],"o":[9,12,12,6,8,17,13,18,20],"f":[26,25,27,21,20,24,23,31,36],"q":[19,17,17,18,22,20,21,23,21]},"nucmed":{"t":[25,30,41,26,34,47,45,48,48],"o":[0,0,0,0,0,0,0,1,1],"f":[3,5,12,2,9,14,10,10,10],"q":[8,8,9,9,9,9,10,11,11]},"obgyn":{"t":[178,176,167,146,174,187,157,171,176],"o":[17,11,11,9,26,22,22,26,34],"f":[112,118,111,110,111,132,99,114,117],"q":[78,80,81,84,85,93,94,97,100]},"ophthalmology":{"t":[86,72,94,83,88,95,94,99,96],"o":[24,20,27,15,25,21,12,22,27],"f":[71,58,75,67,76,77,69,79,79],"q":[37,38,37,38,36,38,38,43,39]},"orthopedics":{"t":[82,85,63,93,90,94,85,107,133],"o":[26,23,20,29,27,30,30,41,44],"f":[56,59,45,61,65,61,64,81,98],"q":[49,47,49,48,52,52,57,63,65]},"ent":{"t":[75,57,64,66,61,68,57,72,93],"o":[4,5,10,9,7,4,10,9,13],"f":[53,40,43,49,41,50,37,59,69],"q":[28,28,29,24,28,27,31,34,36]},"peds":{"t":[297,300,305,298,255,247,273,281,266],"o":[30,25,17,13,16,35,39,49,39],"f":[156,187,177,175,166,153,151,155,129],"q":[131,128,137,132,140,143,139,150,153]},"pmr":{"t":[46,49,53,48,44,54,59,64,49],"o":[2,3,4,7,4,4,4,2,4],"f":[31,34,29,37,30,41,41,44,34],"q":[30,28,30,29,29,33,31,31,31]},"plastics":{"t":[78,58,59,68,81,72,82,103,94],"o":[1,15,3,6,3,7,19,22,20],"f":[52,52,38,41,51,50,60,70,60],"q":[19,25,23,24,23,24,27,29,29]},"psych":{"t":[285,316,331,291,265,257,294,324,306],"o":[49,53,53,49,38,56,62,67,71],"f":[190,205,220,205,182,192,208,224,212],"q":[182,181,182,179,180,180,188,203,211]},"radonc":{"t":[51,39,38,36,36,59,58,57,53],"o":[5,3,2,5,1,5,5,7,9],"f":[27,25,28,23,19,29,33,34,40],"q":[23,21,23,22,21,22,24,25,27]},"urology":{"t":[71,58,44,65,68,58,48,58,73],"o":[13,11,10,13,11,10,12,18,19],"f":[48,46,32,50,45,42,32,38,60],"q":[29,32,30,32,30,30,36,34,35]},"vascular":{"t":[29,14,26,31,45,31,27,25,28],"o":[2,1,3,2,1,2,4,5,5],"f":[14,6,13,14,22,21,13,17,19],"q":[9,9,10,11,10,11,11,13,12]},"pathology":{"parts":[{"n":"Diagnostic and Molecular Pathology","t":[61,43,50,42,44,53,55,61,57],"o":[5,1,11,7,3,10,11,6,5],"f":[38,18,28,20,21,29,27,32,32],"q":[39,40,40,32,34,33,33,32,32]},{"n":"Diagnostic and Clinical Pathology","t":[30,27,15,12,16,16,11,21,19],"o":[0,0,0,0,0,0,0,0,0],"f":[null,3,2,1,2,5,3,4,4],"q":[7,7,6,7,8,8,7,8,8]},{"n":"Hematological Pathology","t":[8,5,10,9,7,6,9,8,9],"o":[0,0,0,0,0,1,0,0,0],"f":[4,null,3,4,1,1,1,3,2],"q":[5,3,5,4,5,5,6,4,5]},{"n":"Medical Microbiology","t":[4,5,12,8,7,3,3,5,4],"o":[0,0,1,2,1,0,1,1,0],"f":[3,1,3,3,4,2,2,3,1],"q":[7,7,7,7,7,7,7,6,6]}]},"phpm":{"parts":[{"n":"Public Health and Preventive Medicine","t":[14,24,24,17,21,20,17,10,11],"o":[0,0,1,1,0,3,1,1,0],"f":[7,6,8,5,6,7,2,2,3],"q":[9,8,7,8,9,10,10,9,10]},{"n":"Public Health and Preventive Medicine with Family Medicine","t":[31,29,39,31,22,21,15,23,13],"o":[1,0,0,0,0,0,1,1,1],"f":[null,null,null,null,null,9,null,null,null],"q":[13,14,15,16,15,15,14,14,15]}]}};
+const CAPPS = {"fmem":{"t":[109,96,81,80,112,99,82,79,82],"o":[0,0,0,0,0,0,0,0,0],"f":[10,14,7,13,19,17,19,20,22],"q":[2,2,2,2,4,4,6,8,11]},"anesthesia":{"t":[200,210,227,224,269,299,297,322,301],"o":[30,22,25,19,30,39,31,51,40],"f":[146,151,154,155,184,203,210,214,210],"q":[103,108,115,120,127,138,148,151,154]},"cardiacsurg":{"t":[17,16,22,16,23,17,21,20,29],"o":[2,5,5,4,4,7,6,5,14],"f":[10,12,17,11,16,13,16,16,23],"q":[8,11,9,11,11,9,13,12,12]},"derm":{"t":[87,81,73,87,76,83,80,101,107],"o":[1,4,1,1,2,0,6,4,7],"f":[60,57,55,51,56,52,60,76,74],"q":[27,29,29,26,28,28,29,30,30]},"radiology":{"t":[115,112,144,116,143,183,176,155,138],"o":[24,13,16,29,27,29,29,25,16],"f":[81,76,92,88,104,125,121,112,103],"q":[83,80,81,79,76,79,81,88,92]},"em":{"t":[228,208,219,189,208,207,194,188,220],"o":[8,3,3,0,4,7,8,12,16],"f":[123,120,126,124,121,113,113,129,132],"q":[66,70,72,71,70,77,85,94,100]},"fm":{"t":[1992,2150,2125,2021,1991,1908,1999,1883,1848],"o":[645,666,640,668,659,656,687,596,562],"f":[970,974,953,914,890,891,943,863,817],"q":[1353,1385,1421,1436,1399,1430,1484,1567,1598]},"gensurg":{"t":[204,171,153,173,190,171,176,181,191],"o":[66,34,40,38,36,43,33,48,43],"f":[121,93,92,101,97,104,90,100,97],"q":[82,79,81,79,80,85,87,91,93]},"im":{"t":[850,886,885,881,869,793,864,903,929],"o":[138,154,148,178,148,168,184,219,254],"f":[416,460,453,466,469,416,475,462,522],"q":[453,458,466,456,461,479,490,507,516]},"genetics":{"t":[16,19,14,22,18,14,12,10,12],"o":[2,1,0,1,0,1,2,0,1],"f":[6,8,3,10,7,7,9,6,7],"q":[7,8,8,8,8,9,11,12,11]},"neurology":{"t":[104,94,107,112,87,96,95,127,106],"o":[12,11,12,6,3,12,10,16,20],"f":[55,55,59,60,38,48,44,61,65],"q":[44,49,48,49,49,53,57,60,64]},"pedsneuro":{"t":[29,35,48,28,17,25,23,22,27],"o":[0,0,0,0,0,0,0,0,0],"f":[8,7,13,13,6,9,10,9,11],"q":[9,9,8,8,6,7,8,8,8]},"neuropath":{"t":[9,10,8,7,6,null,3,2,6],"o":[0,0,0,0,1,null,0,0,1],"f":[2,null,1,1,2,null,null,null,1],"q":[4,4,4,4,4,null,4,4,4]},"neurosurgery":{"t":[33,30,35,33,25,29,32,36,40],"o":[9,12,12,6,8,17,13,18,20],"f":[26,25,27,21,20,24,23,31,36],"q":[19,17,17,18,22,20,21,23,21]},"nucmed":{"t":[25,30,41,26,34,47,45,48,48],"o":[0,0,0,0,0,0,0,1,1],"f":[3,5,12,2,9,14,10,10,10],"q":[8,8,9,9,9,9,10,11,11]},"obgyn":{"t":[178,176,167,146,174,187,157,171,176],"o":[17,11,11,9,26,22,22,26,34],"f":[112,118,111,110,111,132,99,114,117],"q":[78,80,81,84,85,93,94,97,100]},"ophthalmology":{"t":[86,72,94,83,88,95,94,99,96],"o":[24,20,27,15,25,21,12,22,27],"f":[71,58,75,67,76,77,69,79,79],"q":[37,38,37,38,36,38,38,43,39]},"orthopedics":{"t":[82,85,63,93,90,94,85,107,133],"o":[26,23,20,29,27,30,30,41,44],"f":[56,59,45,61,65,61,64,81,98],"q":[49,47,49,48,52,52,57,63,65]},"ent":{"t":[75,57,64,66,61,68,57,72,93],"o":[4,5,10,9,7,4,10,9,13],"f":[53,40,43,49,41,50,37,59,69],"q":[28,28,29,24,28,27,31,34,36]},"peds":{"t":[297,300,305,298,255,247,273,281,266],"o":[30,25,17,13,16,35,39,49,39],"f":[156,187,177,175,166,153,151,155,129],"q":[131,128,137,132,140,143,139,150,153]},"pmr":{"t":[46,49,53,48,44,54,59,64,49],"o":[2,3,4,7,4,4,4,2,4],"f":[31,34,29,37,30,41,41,44,34],"q":[30,28,30,29,29,33,31,31,31]},"plastics":{"t":[78,58,59,68,81,72,82,103,94],"o":[1,15,3,6,3,7,19,22,20],"f":[52,52,38,41,51,50,60,70,60],"q":[19,25,23,24,23,24,27,29,29]},"psych":{"t":[285,316,331,291,265,257,294,324,306],"o":[49,53,53,49,38,56,62,67,71],"f":[190,205,220,205,182,192,208,224,212],"q":[182,181,182,179,180,180,188,203,211]},"radonc":{"t":[51,39,38,36,36,59,58,57,53],"o":[5,3,2,5,1,5,5,7,9],"f":[27,25,28,23,19,29,33,34,40],"q":[23,21,23,22,21,22,24,25,27]},"urology":{"t":[71,58,44,65,68,58,48,58,73],"o":[13,11,10,13,11,10,12,18,19],"f":[48,46,32,50,45,42,32,38,60],"q":[29,32,30,32,30,30,36,34,35]},"vascular":{"t":[29,14,26,31,45,31,27,25,28],"o":[2,1,3,2,1,2,4,5,5],"f":[14,6,13,14,22,21,13,17,19],"q":[9,9,10,11,10,11,11,13,12]},"pathology":{"parts":[{"n":"Diagnostic and Molecular Pathology","t":[61,43,50,42,44,53,55,61,57],"o":[5,1,11,7,3,10,11,6,5],"f":[38,18,28,20,21,29,27,32,32],"q":[39,40,40,32,34,33,33,32,32]},{"n":"Diagnostic and Clinical Pathology","t":[30,27,15,12,16,16,11,21,19],"o":[0,0,0,0,0,0,0,0,0],"f":[null,3,2,1,2,5,3,4,4],"q":[7,7,6,7,8,8,7,8,8]},{"n":"Hematological Pathology","t":[8,5,10,9,7,6,9,8,9],"o":[0,0,0,0,0,1,0,0,0],"f":[4,null,3,4,1,1,1,3,2],"q":[5,3,5,4,5,5,6,4,5]},{"n":"Medical Microbiology","t":[4,5,12,8,7,3,3,5,4],"o":[0,0,1,2,1,0,1,1,0],"f":[3,1,3,3,4,2,2,3,1],"q":[7,7,7,7,7,7,7,6,6]}]},"phpm":{"parts":[{"n":"Public Health and Preventive Medicine","t":[14,24,24,17,21,20,17,10,11],"o":[0,0,1,1,0,3,1,1,0],"f":[7,6,8,5,6,7,2,2,3],"q":[9,8,7,8,9,10,10,9,10]},{"n":"Public Health and Preventive Medicine with Family Medicine","t":[31,29,39,31,22,21,15,23,13],"o":[1,0,0,0,0,0,1,1,1],"f":[null,null,null,null,null,9,null,null,null],"q":[13,14,15,16,15,15,14,14,15]}]}};
 const cappsI = (a) => { for (let i = a.t.length - 1; i >= 0; i--) if (a.t[i] != null && a.q[i] != null) return i; return -1; };
 const cappsRatio = (id) => { const a = CAPPS[id]; if (!a || a.parts) return null; const i = cappsI(a); return i < 0 || !a.t[i] ? null : Math.round((100 * a.q[i]) / a.t[i]) / 100; };
 function cappsTable(a) {
@@ -11510,7 +11518,7 @@ function appsSection(sp, H) {
   if (i < 0) return "";
   const y = CAPPS_YRS[i], first = a.f[i] ? fmtRatio(a.q[i] / a.f[i]) : "—";
   return `<${H} id="apps">Who applies</${H}>
- <div class="statrow"><div class="stat"><b>${a.t[i]}</b><span>Canadian graduates applied in ${y}, for ${a.q[i]} seats <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.f[i] ?? "—"}</b><span>Ranked it first <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtRatio(a.q[i] / a.t[i])}</b><span>Seats per applicant (${first} per first-choice applicant) <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.o[i] ?? "—"}</b><span>Applied to ${sp.name} only <span class="tag s">Sourced</span></span></div></div>
+ <div class="statrow"><div class="stat"><b>${a.t[i]}</b><span>Canadian graduates applied in ${y}, for ${a.q[i]} seats <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.f[i] ?? "—"}</b><span>Ranked it first <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtRatio(a.q[i] / a.t[i])}</b><span>Seats per applicant (${first} per first-choice applicant) <span class="tag s">Sourced</span></span></div>${a.o[i] ? `<div class="stat"><b>${a.o[i] ?? "—"}</b><span>Applied to ${sp.name} only <span class="tag s">Sourced</span></span></div>` : ""}</div>
  ${memberOnly(`<h4 class="vh">Year by year, 2018–2026</h4>${cappsViz(a, sp.name)}${asTable(cappsTable(a))}`, "", "Year by year, 2018–2026", "Seats, applicants and first choices for every year since 2018.")}${why}`;
 }
 /* ============================================================
@@ -14568,6 +14576,7 @@ function render() {
   if (id === "quiz") renderQuiz();
   else if (id === "tiers") renderTiers();
   else if (id === "vs" || id.startsWith("vs-")) renderVs(id.slice(3).split("-").filter((k) => S.find((x) => x.id === k)));
+  else if (id === "res-fmem") renderFmemRes();
   else if (id.startsWith("res-") && S.find((s) => s.id === id.slice(4))) {
     tab = 1;
     renderSpec(S.find((s) => s.id === id.slice(4)));
@@ -14867,12 +14876,33 @@ function fixUnknown() {
     if (el.textContent.trim() === "—" && !el.querySelector(".tag")) el.innerHTML = UNK;
   });
 }
+/* Explanations stay brief: a paragraph longer than about four lines shows its first three, with Read more for the rest.
+   Text already inside a toggle, a popup or a card is left alone. */
+const FOLD_AT = 420;
+function foldLong(root) {
+  root.querySelectorAll("p").forEach((p) => {
+    if (p.dataset.fold || p.textContent.length < FOLD_AT || p.closest("details, .vbdet, .vlpop, .callout, .stat, .gc, .hw, .nv, .lockcard, .mlock, .qzdet, .tl")) return;
+    p.dataset.fold = "1";
+    p.classList.add("fold");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "foldbtn";
+    b.setAttribute("aria-expanded", "false");
+    b.textContent = "Read more";
+    b.onclick = () => {
+      const open = p.classList.toggle("open");
+      b.setAttribute("aria-expanded", open);
+      b.textContent = open ? "Show less" : "Read more";
+    };
+    p.after(b);
+  });
+}
 /* Reapply the Unknown tag after any redraw (for example, sorting comparison tables). */
 (function () {
   try {
     const m = document.querySelector("#main");
     if (m && typeof MutationObserver !== "undefined")
-      new MutationObserver(() => fixUnknown()).observe(m, { childList: true, subtree: true });
+      new MutationObserver(() => { fixUnknown(); foldLong(m); }).observe(m, { childList: true, subtree: true });
   } catch (e) {}
 })();
 
@@ -15320,6 +15350,77 @@ function yearsFor(sp) {
 }
 
 /* ============================================================
+   INTEGRATED FAMILY MEDICINE–EMERGENCY MEDICINE (2 + 1)
+   A direct-entry R-1 residency: two family medicine years and the CCFP-EM year in one match. Practice after
+   training is the same as the one-year CCFP-EM route, so jobs and income live on that subspecialty page.
+   ============================================================ */
+const FMEM = {
+  id: "fmem",
+  name: "Family Medicine–Emergency Medicine (integrated 2 + 1)",
+  short: "Family Medicine–EM (integrated 2 + 1)",
+  len: 3,
+  pos: 11,
+  ratio: 11 / 22,
+};
+function renderFmemRes() {
+  const sp = { id: "fmem", name: "integrated family medicine–emergency medicine" };
+  const em = window.FMEM_IDX, c = CPD2.fmem, a = CAPPS.fmem, i = a.t.length - 1;
+  const pgy = (k) => (PGYPAY[k - 1] ? pay$(PGYPAY[k - 1]) + " a year" : "");
+  const step = (tag, k, title, text) => `<li><span class="ytag">${tag}</span><div><b>${title}</b>${k ? `<span class="pgypay">${pgy(k)}</span>` : ""}<p>${text}</p></div></li>`;
+  const schools = [...new Set(c.programs.map((p) => p.school))];
+  const card = (h, t, b, href, cta) => `<a class="gc linkcard" href="${href}"><b>${h}</b><span>${t}</span>${b ? `<span>${b}</span>` : ""}<em>${cta}</em></a>`;
+  $("#main").innerHTML = `<p class="crumb"><a href="#home">Home</a> / <a href="#home" data-home-res>Residency programs</a></p>
+ <h1>${FMEM.name}</h1>
+ <p class="specmeta"><span class="tag t">CaRMS R-1</span> <span>Direct entry</span> · <span>Primary care and emergency</span></p>
+ <p class="lede">One R-1 match that commits to emergency medicine from the start: two years of family medicine, then the CCFP-EM year, at regional sites in ${schools.length} schools. Graduates hold the CCFP and the added competence in emergency medicine, the same qualification as the one-year route.</p>
+ <div class="statrow topstats">
+  <div class="stat"><b>3 yrs</b><span>Residency length</span></div>
+  <div class="stat"><b>${a.q[i]}</b><span>2026 national seats <span class="tag s">Sourced</span></span></div>
+  <div class="stat"><b>${fmtRatio(a.q[i] / a.f[i])}</b><span>Seats per first-choice applicant <span class="tag s">Sourced</span></span></div>
+  <div class="stat"><b>${fmtRatio(a.q[i] / a.t[i])}</b><span>Seats per applicant <span class="tag s">Sourced</span></span></div>
+  <div class="stat"><b>${schools.length}</b><span>Schools: ${schools.join(", ")}</span></div>
+ </div>
+ ${srcList(["carmssnap26", "carmsapps"])}
+
+ <h2>Two ways to become a CCFP-EM physician</h2>
+ <div class="grid-cards fmemroutes">
+  ${card("Integrated 2 + 1 (this residency)", `Chosen in the R-1 match, before residency starts. The emergency year is guaranteed.`, `${a.q[i]} seats at ${schools.length} schools, all at regional or community sites.`, "#res-fmem", "You are here")}
+  ${card("One-year enhanced skills", `Chosen in PGY2 of any family medicine residency, through the Family Medicine and Enhanced Skills match.`, `About ${CPD2["sub:fm|" + em].summary.seats} seats at ${CPD2["sub:fm|" + em].summary.schools} schools.`, "#sub-fm-" + em, "Open Emergency Medicine (CCFP-EM) →")}
+ </div>
+ <p class="note">Both end in the same certification and the same practice. The integrated route trades flexibility for certainty: you commit to emergency work and a regional site before seeing residency, but skip a second competitive match.</p>
+
+ ${appsSection(Object.assign({}, sp, { name: "integrated 2 + 1" }), "h2")}
+
+ <h2>Getting in</h2>
+ ${kvList([
+   "Every stream sits at a regional or community site: Cape Breton, Saint John and Sussex (Dalhousie), Sault Ste. Marie (NOSM) and Swift Current (Saskatchewan).",
+   "Most streams are reserved for Canadian medical graduates. Saskatchewan also offers a competitive stream open to all applicants.",
+   "Programs report hundreds of applications a year (401–600 at Dalhousie, over 600 at Saskatchewan) for one to three seats each.",
+   "Dalhousie and NOSM report inviting 76–100% of applicants they review to interview; Saskatchewan invites 26–50%.",
+   "Research is reviewed but not required: Saskatchewan asks for family medicine scholarly work, Dalhousie and NOSM for interest in research or scholarly activity. None require electives at their own school.",
+ ])}${srcList(["carmspd"])}
+ ${progCards("fmem", "the integrated 2 + 1")}
+ ${memberOnly(progTable("fmem", FMEM.short, "h3") + '<hr class="sep">', "<h3>Programs</h3>", "Program-by-program details", "Each stream’s seats, applications, interview rate and how research is assessed.")}
+
+ <h2>Year by year</h2>
+ <ol class="tl">
+  ${step("PGY1", 1, "Core family medicine", "Clinic-based family medicine at the regional site, plus hospital rotations in internal medicine, pediatrics, obstetrics, emergency and surgery.")}
+  ${step("PGY2", 2, "Senior family medicine", "More independent clinic time, rural blocks and extra emergency exposure. The CCFP exam is written at the end of family medicine training.")}
+  ${step("PGY3", 3, "Emergency medicine (CCFP-EM year)", "Resuscitation, trauma, pediatric emergencies, procedures and point-of-care ultrasound, with shifts in academic and community departments. Ends with the CCFP-EM exam.")}
+ </ol>
+ <p class="note">Typical structure from program descriptions; rotations vary by school. <span class="tag t">Typical</span> Salaries are PARO–CAHO rates effective July 1, 2025. <span class="tag s">Sourced</span> ${src("paro")}</p>
+
+ <h2>After residency</h2>
+ <p>Graduates practise as CCFP-EM physicians: emergency shifts, often combined with family practice, hospitalist or rural generalist work.</p>
+ <div class="grid-cards">
+  ${card("Emergency Medicine (CCFP-EM)", "Jobs, income, a typical week and the US option for CCFP-EM physicians.", "", "#sub-fm-" + em, "Family Medicine subspecialty →")}
+  ${card("Family Medicine", "The base specialty, its other enhanced skills years and family practice income.", "", "#fm", "Open specialty page →")}
+  ${card("Emergency Medicine (FRCPC)", "The five-year Royal College route, for comparison.", "", "#res-em", "Residency program →")}
+ </div>`;
+  const h = document.querySelector("[data-home-res]");
+  if (h) h.onclick = (e) => { e.preventDefault(); go("home"); setTimeout(() => { const t = [...document.querySelectorAll("h2.peek")].find((x) => /Residency programs/.test(x.textContent)); if (t) t.scrollIntoView(); }, 50); };
+}
+/* ============================================================
    RESIDENCY PAGE
    ============================================================ */
 const RQ = (id, i, how) => ({ t: "q", id, i, how });
@@ -15608,7 +15709,7 @@ function gettingIn(sp, H) {
   if (a) {
     const alt =
       id === "em"
-        ? `<div class="callout">An alternative 2 + 1 route through family medicine also exists. See <a href="#sub-fm-${window.FMEM_IDX}">Emergency Medicine (CCFP-EM)</a>.</div>`
+        ? `<div class="callout">Family medicine also leads to emergency practice (CCFP-EM): either the <a href="#res-fmem">integrated 2 + 1 residency</a> from the R-1 match, or a <a href="#sub-fm-${window.FMEM_IDX}">one-year enhanced skills program</a> after a family medicine residency.</div>`
         : "";
     return `${head}${alt}${progCards(id, sp.name)}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], ["Letters of reference: " + a.l], reports))}${srcList(sp.pos ? ["carms"] : FSRM[id] ? ["fsrm26"] : [])}${memberOnly(pubDegBoxes(sp, appProfile(sp)), "", "Competitive application profile", "Publications and research items of matched applicants, degrees that count, and what programs look for.")}`;
   }
@@ -15669,7 +15770,7 @@ function fellowTraining(sp, x, d, timelineSub, i) {
   const mrd = memberOnly(mrdSection("__none__", x.name, "h3", true), '<h3 id="mrd">Matched-resident research data</h3>', "Matched-fellow research data", "Confirmed publications of fellows who matched, where profiles have been published.");
   const progs = memberOnly(CPD2[key] ? progTable(key, x.name, "h3") + '<hr class="sep">' : progSection("__none__", x.name, "h3", true), "<h3>Programs</h3>", "Program-by-program details", "Each program’s seats, what it looks for and its selection criteria.");
   const after = isFmem
-    ? `${FELLOW_CALLOUT}${progCards("fmem", "integrated 2 + 1 programs")}${mrd}${progTable(key, x.name, "h3")}${progTable("fmem", "Integrated 2 + 1 programs", "h3").replace("<h3>Program breakdown</h3>", "").replace("Show the program-by-program table", "Show the integrated 2 + 1 R-1 programs")}<hr class="sep">`
+    ? `<div class="callout">Want to commit to emergency medicine at the R-1 match instead? The integrated 2 + 1 is its own residency: see <a href="#res-fmem">${FMEM.name}</a>.</div>${mrd}${progs}${FELLOW_CALLOUT}`
     : `${mrd}${progs}${FELLOW_CALLOUT}`;
   // Resident pay for the fellowship years
   const k = subYears(x),
@@ -17752,15 +17853,11 @@ function renderHome() {
   document.body.classList.add("is-home");
   const res = RESIDENCIES.map((id) => S.find((x) => x.id === id))
     .filter(Boolean)
+    .concat([FMEM])
     .sort(byName)
     .map((s) => {
       const comp = s.ratio == null ? 0 : Math.max(0, Math.min(1, (1.2 - s.ratio) / 0.8));
-      return (
-        `<button class="gc" data-res="${s.id}"><b>${s.name}</b><span>${s.len}${typeof s.len === "number" ? " years" : ""} · ${s.pos ?? "—"} seats in 2026</span><span class="meter wide" title="Match competitiveness"><i style="${compFill(comp)}"></i></span></button>` +
-        (s.id === "em"
-          ? `<button class="gc" id="fmemcard"><b>Emergency Medicine (CCFP-EM)</b><span>3 years · 11 seats in 2026</span><span class="meter wide" title="Match competitiveness"><i style="${compFill(0.6)}"></i></span></button>`
-          : "")
-      );
+      return `<button class="gc" data-res="${s.id}"><b>${s.id === "fmem" ? FMEM.short : s.name}</b><span>${s.len}${typeof s.len === "number" ? " years" : ""} · ${s.pos ?? "—"} seats in 2026</span><span class="meter wide" title="Match competitiveness"><i style="${compFill(comp)}"></i></span></button>`;
     })
     .join("");
   const cards = Object.entries(CMP)
@@ -17806,7 +17903,6 @@ function renderHome() {
  <div class="legend">Figures are sourced unless marked <span class="tag e">Estimate</span> or <span class="tag f">Forecast</span>.</div>
  <footer class="mini"><b>Tools:</b> <a href="#quiz">Specialty match quiz</a> · <a href="#vs">Head-to-head compare</a> · <a href="#tiers">Build your own tiers</a> · <a href="#calc">Take-home calculator</a></footer>`;
   document.querySelectorAll("[data-res]").forEach((b) => (b.onclick = () => go("res-" + b.dataset.res)));
-  document.getElementById("fmemcard").onclick = () => go("sub-fm-" + window.FMEM_IDX);
   wireVer();
   wireHomeSections();
   initNightVision();
@@ -19294,6 +19390,7 @@ function findIndex() {
   S.forEach((s) => {
     out.push({ k: "Specialty", t: s.name, ctx: s.group, h: "#" + s.id });
     if (RESIDENCIES.includes(s.id)) out.push({ k: "Residency", t: s.name + " residency", ctx: "CaRMS R-1 program", h: "#res-" + s.id });
+    if (s.id === "fm") out.push({ k: "Residency", t: FMEM.name, ctx: "CaRMS R-1 program", h: "#res-fmem" });
     (s.subs || []).forEach((x, i) => out.push({ k: "Subspecialty", t: x.name, ctx: s.name, h: subHref(s.id, i) }));
   });
   const G = guideLinks();

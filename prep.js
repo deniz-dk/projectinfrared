@@ -89,7 +89,7 @@ function prepProg(k) {
   const d = CPD2[sid];
   const pr = d && d.programs && d.programs[+i];
   const sp = S.find((x) => x.id === sid);
-  return pr ? { sid, sp, pr, name: sp ? sp.name : sid === "fmem" ? "Emergency Medicine (CCFP-EM)" : sid } : null;
+  return pr ? { sid, sp, pr, name: sp ? sp.name : sid === "fmem" ? "Family Medicine–Emergency Medicine (integrated 2 + 1)" : sid } : null;
 }
 const prepDay = (s) => new Date(s + "T12:00:00");
 const prepFmt = (s, o) => prepDay(s).toLocaleDateString("en-CA", o || { month: "short", day: "numeric" });
@@ -191,7 +191,7 @@ function renderPrep(into) {
   const pick = P.pick && CPD2[P.pick] ? P.pick : favs.find((k) => CPD2[k]) || "ophthalmology";
   const specOpts = Object.keys(CPD2)
     .filter((k) => !k.startsWith("sub:"))
-    .map((k) => [k, (S.find((x) => x.id === k) || {}).name || (k === "fmem" ? "Emergency Medicine (CCFP-EM)" : k)])
+    .map((k) => [k, (S.find((x) => x.id === k) || {}).name || (k === "fmem" ? "Family Medicine–Emergency Medicine (integrated 2 + 1)" : k)])
     .sort((a, b) => (favs.includes(b[0]) - favs.includes(a[0])) || a[1].localeCompare(b[1]));
   const progList = (CPD2[pick].programs || []).map((pr, i) => {
     const k = pick + "|" + i, on = P.progs.some((p) => p.k === k);
