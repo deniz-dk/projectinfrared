@@ -3638,6 +3638,21 @@ html.menu-open { overflow: hidden; }
 /* Breathing room before Residency programs */
 .hw ~ h2.peek{margin-top:64px}
 @media(max-width:620px){.hw ~ h2.peek{margin-top:44px}}
+.lockcard{display:flex;gap:14px;align-items:flex-start;margin:12px 0 18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(200,16,46,.06),rgba(255,74,92,.04)),var(--surface)}
+.lockico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(200,16,46,.1);color:var(--scrub)}
+.lockico svg{width:20px;height:20px}
+.lockbody b{display:block;font-size:1rem;margin-bottom:2px}
+.lockbody p{margin:0 0 10px;font-size:.9rem;color:var(--muted);max-width:62ch}
+.lockbtns{display:flex;flex-wrap:wrap;gap:8px}
+.lockbtn,.lockbtn2{min-height:40px;padding:8px 14px;border-radius:10px;font:600 .9rem var(--sans);cursor:pointer}
+.lockbtn{border:0;color:#fff;background:var(--scrub);background-image:linear-gradient(90deg,#c8102e,#ff4a5c)}
+.lockbtn2{border:1px solid var(--line);background:none;color:inherit}
+.lockbtn:focus-visible,.lockbtn2:focus-visible{outline:2px solid var(--scrub);outline-offset:2px}
+.pvmbar{position:fixed;left:12px;bottom:12px;z-index:65;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:#14070a;color:#fff;font:600 12px var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.pvmbar span{padding:0 8px 0 6px;opacity:.75}
+.pvmbar button{border:0;border-radius:999px;padding:7px 12px;background:none;color:#fff;font:inherit;cursor:pointer}
+.pvmbar button[aria-pressed="true"]{background:linear-gradient(90deg,#c8102e,#ff4a5c)}
+@media (max-width:860px){.pvmbar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}}
 </style>
 </head>
 <body>
@@ -11307,14 +11322,14 @@ function appsSection(sp, H) {
     const last = (p) => cappsI(p);
     const rows = a.parts.map((p) => { const i = last(p); return i < 0 ? "" : `<tr><td>${p.n}</td><td class="num">${p.q[i] ?? "—"}</td><td class="num">${p.t[i]}</td><td class="num">${p.f[i] ?? "—"}</td><td class="num">${p.q[i] != null && p.t[i] ? fmtRatio(p.q[i] / p.t[i]) : "—"}</td><td class="num">${p.q[i] != null && p.f[i] ? fmtRatio(p.q[i] / p.f[i]) : "—"}</td></tr>`; }).join("");
     const yrs = a.parts.map((p) => `<h4>${p.n}</h4>${cappsTable(p)}`).join("");
-    return `<${H} id="apps">Who applies</${H}><p>Each discipline is a separate CaRMS match, so applicants can't be added up across them (many apply to more than one).</p><div class="tw"><table><tr><th>2026 discipline</th><th class="num">Seats</th><th class="num">Applied</th><th class="num">Ranked it first</th><th class="num">Seats per applicant</th><th class="num">Seats per first-choice</th></tr>${rows}</table></div><details class="sub"><summary><span>Year by year, 2018–2026</span></summary><div class="in">${yrs}</div></details>${why}`;
+    return `<${H} id="apps">Who applies</${H}><p>Each discipline is a separate CaRMS match, so applicants can't be added up across them (many apply to more than one).</p><div class="tw"><table><tr><th>2026 discipline</th><th class="num">Seats</th><th class="num">Applied</th><th class="num">Ranked it first</th><th class="num">Seats per applicant</th><th class="num">Seats per first-choice</th></tr>${rows}</table></div>${memberOnly(`<details class="sub"><summary><span>Year by year, 2018–2026</span></summary><div class="in">${yrs}</div></details>`, "", "Year by year, 2018–2026", "Seats, applicants and first choices for every year since 2018.")}${why}`;
   }
   const i = cappsI(a);
   if (i < 0) return "";
   const y = CAPPS_YRS[i], first = a.f[i] ? fmtRatio(a.q[i] / a.f[i]) : "—";
   return `<${H} id="apps">Who applies</${H}>
  <div class="statrow"><div class="stat"><b>${a.t[i]}</b><span>Canadian graduates applied in ${y}, for ${a.q[i]} seats <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.f[i] ?? "—"}</b><span>Ranked it first <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtRatio(a.q[i] / a.t[i])}</b><span>Seats per applicant (${first} per first-choice applicant) <span class="tag s">Sourced</span></span></div><div class="stat"><b>${a.o[i] ?? "—"}</b><span>Applied to ${sp.name} only <span class="tag s">Sourced</span></span></div></div>
- <details class="sub"><summary><span>Year by year, 2018–2026</span></summary><div class="in">${cappsTable(a)}</div></details>${why}`;
+ ${memberOnly(`<details class="sub"><summary><span>Year by year, 2018–2026</span></summary><div class="in">${cappsTable(a)}</div></details>`, "", "Year by year, 2018–2026", "Seats, applicants and first choices for every year since 2018.")}${why}`;
 }
 /* Verified matched-resident research profiles (per program and year; auto = Project Infrared automated roster count; basis "found" = Project Infrared hand-checked research, averaged over residents with a paper found). */
 const MRD = [
@@ -15253,7 +15268,7 @@ function gettingIn(sp, H) {
       id === "em"
         ? `<div class="callout">An alternative 2 + 1 route through family medicine also exists. See <a href="#sub-fm-${window.FMEM_IDX}">Emergency Medicine (CCFP-EM)</a>.</div>`
         : "";
-    return `${head}${alt}${progCards(id, sp.name)}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], ["Letters of reference: " + a.l], reports))}${srcList(sp.pos ? ["carms"] : FSRM[id] ? ["fsrm26"] : [])}${pubDegBoxes(sp, appProfile(sp))}`;
+    return `${head}${alt}${progCards(id, sp.name)}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], ["Letters of reference: " + a.l], reports))}${srcList(sp.pos ? ["carms"] : FSRM[id] ? ["fsrm26"] : [])}${memberOnly(pubDegBoxes(sp, appProfile(sp)), "", "Competitive application profile", "Publications and research items of matched applicants, degrees that count, and what programs look for.")}`;
   }
   if (!ENTRYCOMP[id]) return `${head}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], reports))}${FSRM[id] ? srcList(["fsrm26"]) : ""}`;
   const isIM = IM_SUBS.includes(id);
@@ -15265,13 +15280,13 @@ function gettingIn(sp, H) {
       : "Entered after a base residency, through a Royal College subspecialty match, an Area of Focused Competence application, or a family medicine enhanced-skills match. See each residency page for which base specialties qualify.",
   );
   const est = `Typical totals by application: about ${f.pubs} publications and ${f.items} research items, including abstracts and posters <span class="tag e">Estimate</span>`;
-  return `${head}${progCards(id, sp.name)}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], ["Route: " + f.route, "Letters of reference: " + f.letters], reports))}${FSRM[id] ? srcList(["fsrm26"]) : ""}${pubDegBoxes(sp, f, est)}`;
+  return `${head}${progCards(id, sp.name)}${kvList((FSRM[id] ? [fsrmLine(id)] : []).concat(sp.getIn || [], ["Route: " + f.route, "Letters of reference: " + f.letters], reports))}${FSRM[id] ? srcList(["fsrm26"]) : ""}${memberOnly(pubDegBoxes(sp, f, est), "", "Competitive application profile", "Publications and research items of matched applicants, degrees that count, and what programs look for.")}`;
 }
 /* Residency tab (and the body of a residency page) */
 function residencyBody(sp, H) {
   const id = sp.id;
   const policy = APP[id] || ENTRYCOMP[id] ? (BASERES[id] ? SUBPOLICY(id) : POLICY) : "";
-  return `${gettingIn(sp, H)}${appsSection(sp, H)}${mrdSection(id, sp.name, H, false)}${progSection(id, sp.name, H, false)}${policy}<${H}>Year by year</${H}>${timeline(sp)}`;
+  return `${gettingIn(sp, H)}${appsSection(sp, H)}${memberOnly(mrdSection(id, sp.name, H, false), `<${H} id="mrd">Matched-resident research data</${H}>`, "Matched-resident research data", "Confirmed publications of residents who matched, program by program, from Residency Match Canada and Project Infrared’s own roster research.")}${memberOnly(progSection(id, sp.name, H, false), `<${H}>Programs</${H}>`, "Program-by-program details", "Every program’s seats, what it looks for, interview format and selection criteria from CaRMS program descriptions.")}${policy}<${H}>Year by year</${H}>${timeline(sp)}`;
 }
 /* Residency tab. For direct-entry residencies it also shows where graduates go and every path out of the residency. */
 function residencyTab(sp) {
@@ -15309,8 +15324,8 @@ function fellowTraining(sp, x, d, timelineSub, i) {
     : isFmem
       ? ""
       : `<div class="statrow topstats"><div class="stat"><b>${x.len}</b><span>Training length</span></div>${x.comp ? `<div class="stat"><b class="statword">${x.comp.charAt(0).toUpperCase() + x.comp.slice(1)}</b><span>Competition</span></div>` : ""}${(SUBMATCH[sp.id + "|" + i] || {}).pos ? `<div class="stat"><b>${SUBMATCH[sp.id + "|" + i].pos}</b><span>US match positions, 2026</span></div>` : ""}<div class="stat"><b>Not published</b><span>Canadian positions per year</span></div></div>`;
-  const mrd = mrdSection("__none__", x.name, "h3", true);
-  const progs = CPD2[key] ? progTable(key, x.name, "h3") + '<hr class="sep">' : progSection("__none__", x.name, "h3", true);
+  const mrd = memberOnly(mrdSection("__none__", x.name, "h3", true), '<h3 id="mrd">Matched-resident research data</h3>', "Matched-fellow research data", "Confirmed publications of fellows who matched, where profiles have been published.");
+  const progs = memberOnly(CPD2[key] ? progTable(key, x.name, "h3") + '<hr class="sep">' : progSection("__none__", x.name, "h3", true), "<h3>Programs</h3>", "Program-by-program details", "Each program’s seats, what it looks for and its selection criteria.");
   const after = isFmem
     ? `${FELLOW_CALLOUT}${progCards("fmem", "integrated 2 + 1 programs")}${mrd}${progTable(key, x.name, "h3")}${progTable("fmem", "Integrated 2 + 1 programs", "h3").replace("<h3>Program breakdown</h3>", "").replace("Show the program-by-program table", "Show the integrated 2 + 1 R-1 programs")}<hr class="sep">`
     : `${mrd}${progs}${FELLOW_CALLOUT}`;
@@ -15331,7 +15346,7 @@ function fellowTraining(sp, x, d, timelineSub, i) {
   }
   const um = SUBMATCH[sp.id + "|" + i];
   const usLine = um ? `<p class="note">Training in the US instead: the ${um.name} fellowship match offered ${um.pos} positions and filled ${um.pct.toFixed(0)}%${um.imgApps != null ? `; international graduates, which now includes Canadians, matched ${um.imgMatched} of ${um.imgApps} applicants` : ""}. ${src(um.src)} See the US Option tab for more.</p>` : "";
-  return `<h3>Getting the fellowship</h3>${cards}${list}${d.src ? srcList(d.src) : ""}${usLine}${pubDegBoxes(sp, f, est, x)}${after}<h3>The path</h3>${timelineSub}${d.train ? `<h3>What the training covers</h3><p>${d.train}</p>` : ""}`;
+  return `<h3>Getting the fellowship</h3>${cards}${list}${d.src ? srcList(d.src) : ""}${usLine}${memberOnly(pubDegBoxes(sp, f, est, x), "", "Competitive application profile", "Publications and research items of matched fellows, degrees that count, and what programs look for.")}${after}<h3>The path</h3>${timelineSub}${d.train ? `<h3>What the training covers</h3><p>${d.train}</p>` : ""}`;
 }
 function subSeatCard(k) {
   const m = ((SUBX[k] || {}).seats || {}).m;
@@ -15582,7 +15597,7 @@ function renderSub(sp, i) {
     ? ` The chart is built from the disclosed 25th, 50th and 75th percentile salaries, capped at the highest disclosed salary of ${fmtM(SB.sun.max)}.`
     : "";
   const money = `${ONTARIO_NOTE}<h3>What ${x.name} pays in Ontario</h3>${incomeTop(topCards, plot, `${SB ? SB.why + " " : ""}${subIncomeNote(sp, x, SB, P)}${distNote}${SB && SB.sun ? " The curve’s height is the share of physicians in each $50k income band; hover or drag across the chart to read any income level." : ""}`)}
-  <h3>Streams of income breakdown</h3>${streamsTable(SM, "Busy year")}${billTable(sp, SM, "OHIP billing code breakdown")}${subHours(sp, x, d, SM)}
+  ${memberOnly(`<h3>Streams of income breakdown</h3>${streamsTable(SM, "Busy year")}${billTable(sp, SM, "OHIP billing code breakdown")}${subHours(sp, x, d, SM)}`, "<h3>Streams of income breakdown</h3>", "Income breakdown", "How the income is made up: each stream, the OHIP fee codes and weekly volumes behind it, and hours per week.")}
   <p class="note">To estimate take-home pay after overhead and tax, try <a href="#calc">the take-home calculator</a>.</p>`;
   const us = `${subUsBreakdown(sp, x, i)}${x.us ? `<h2 class="ussec">More on the US route</h2><p>${x.us}</p>` : ""}<p><a href="#${sp.id}">See the full US Option tab for ${sp.name}, including visas and the step-by-step process →</a></p>`;
   const steps = ["Overview", "Training", "Jobs", "Income", "US Option"];
@@ -16271,9 +16286,9 @@ function moneyTab(sp) {
   // The Ontario-only note is only needed where the Compare provinces dropdown has no other provinces to show
   const pk = PROVPCT[sp.id] ? sp.id : PROVROW[sp.id], hasProv = !!(pk && PROVPCT[pk] && PROVPCT[pk].ON);
   return `${hasProv ? "" : ONTARIO_NOTE}<h3>What ${sp.name} pays in Ontario</h3>${provCompare(sp)}${reportedBlock(sp)}
- <h3>Streams of income breakdown</h3>${streamsTable(M, "Busy year")}
+ ${memberOnly(`<h3>Streams of income breakdown</h3>${streamsTable(M, "Busy year")}
  <p class="note">${I.src === "cihi" ? `The public total is the 80th percentile of Ontario billings. ` : I.src === "pub" ? `The public total is the 80th percentile of the published distribution. ` : I.src === "est" ? `The public total is the busy end of the estimated range. ` : ""}${sp.cihiNat && I.src === "cihi" ? `National per-FTE average (CIHI 2023–24): ${fmt(sp.cihiNat)} <span class="tag s">Sourced</span>. ` : ""}Typical overhead: ${sp.ovh[0]}–${sp.ovh[1]}% <span class="tag e">Estimate</span>.</p>
- ${billTable(sp, M, "OHIP billing code breakdown")}${shiftCalc(sp)}${hoursTable(sp, M)}${srcList([I.src === "cihi" ? "cihi2425" : null, "rel"].filter(Boolean).concat(SPEC_SRC[sp.id] || []))}${cmpaSection(sp)}${locumSection(sp)}${privateSection(sp)}
+ ${billTable(sp, M, "OHIP billing code breakdown")}${shiftCalc(sp)}${hoursTable(sp, M)}`, "<h3>Streams of income breakdown</h3>", "Income breakdown", "How the income is made up: each stream, the OHIP fee codes and weekly volumes behind it, and hours per week.")}${srcList([I.src === "cihi" ? "cihi2425" : null, "rel"].filter(Boolean).concat(SPEC_SRC[sp.id] || []))}${cmpaSection(sp)}${memberOnly(locumSection(sp) + privateSection(sp), "<h3>Locums and private work</h3>", "Locum and private work rates", "Locum demand and day rates, Ontario’s northern and rural locum programs, and the private and corporate routes with typical income.")}
  <p class="note">To estimate take-home pay after overhead and tax, try <a href="#calc">the take-home calculator</a>.</p>`;
 }
 function metrics(s) {
@@ -18664,6 +18679,7 @@ const fieldOf = (id) => GROUPS.find((g) => fieldId(g) === id);
 const fieldSpecs = (g) => S.filter((s) => s.group === g).sort(byName);
 const gEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const NICO = {
+  lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
   compass: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
   vs: '<rect x="3.5" y="5" width="7" height="14" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="5" width="7" height="14" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6 9.5h2M16 9.5h2M6 13h2M16 13h2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
   tiers: '<path d="M4 6h16M4 12h11M4 18h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
@@ -18700,6 +18716,29 @@ const nico = (k, cls = "") => `<svg class="nico ${cls}" viewBox="0 0 24 24" aria
 // On the hosted site the account module is added after the first render(), so until it has
 // loaded its names exist but can't be read yet; the try block treats that as "not loaded".
 const hosted = () => { try { return typeof Acct !== "undefined" && !!Acct.on; } catch (e) { return false; } };
+/* Free-account detail. Overviews, ratings, headline income and 2026 match numbers stay open to everyone; the detailed
+   breakdowns people come back to check (fee codes, income streams, hours, locum and private rates, program-by-program data,
+   matched-resident research, application profiles, year-by-year match history) need a free account. The Claude preview
+   has no accounts, so a switch at the bottom of the page shows it either way. */
+let PREVIEW_MEMBER = false;
+const isMember = () => (hosted() ? !!Acct.user : PREVIEW_MEMBER);
+function memberOnly(html, head, title, what) {
+  if (!html || isMember()) return html || "";
+  return `${head || ""}<div class="lockcard"><span class="lockico">${nico("lock")}</span><div class="lockbody"><b>${title}</b><p>${what} Free, and takes a minute.</p><div class="lockbtns"><button type="button" class="lockbtn" data-join="signup">Create a free account</button><button type="button" class="lockbtn2" data-join="login">Log in</button></div></div></div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-join]");
+  if (b) hosted() ? openAcct(b.dataset.join) : window.open("https://projectinfrared.org/#account", "_blank", "noopener");
+  const t = e.target.closest && e.target.closest("[data-pvm]");
+  if (t) { PREVIEW_MEMBER = t.dataset.pvm === "1"; pvmBar(); render(); }
+});
+// Preview only: switch between how a visitor and a member see the page
+function pvmBar() {
+  if (hosted()) return;
+  let b = document.getElementById("pvmbar");
+  if (!b) { document.body.insertAdjacentHTML("beforeend", '<div id="pvmbar" class="pvmbar" role="group" aria-label="Preview as"></div>'); b = document.getElementById("pvmbar"); }
+  b.innerHTML = `<span>Preview as</span><button type="button" data-pvm="0" aria-pressed="${!PREVIEW_MEMBER}">Visitor</button><button type="button" data-pvm="1" aria-pressed="${PREVIEW_MEMBER}">Member</button>`;
+}
 const subCount = (s) => (s.subs || []).length;
 const lenTxt = (s) => (typeof s.len === "number" ? s.len + " yr residency" : s.len ? String(s.len) : "");
 
@@ -18992,8 +19031,13 @@ function setTheme(t) {
 }
 
 /* ---------- account: always a Log in button, or your name and initial once you're logged in ---------- */
+let lastMember;
 function topAcct() {
   if (typeof homeJoinShow === "function") homeJoinShow();
+  pvmBar();
+  const mem = isMember();
+  if (lastMember !== undefined && lastMember !== mem) setTimeout(render, 0); // unlock or lock the detail sections
+  lastMember = mem;
   const w = $("#tbacct");
   if (!w) return;
   // Sign up shows only once we know nobody is signed in, and never for someone who has had an account in this browser
