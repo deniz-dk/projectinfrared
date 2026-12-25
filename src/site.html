@@ -3644,15 +3644,90 @@ html.menu-open { overflow: hidden; }
 .lockbody b{display:block;font-size:1rem;margin-bottom:2px}
 .lockbody p{margin:0 0 10px;font-size:.9rem;color:var(--muted);max-width:62ch}
 .lockbtns{display:flex;flex-wrap:wrap;gap:8px}
-.lockbtn,.lockbtn2{min-height:40px;padding:8px 14px;border-radius:10px;font:600 .9rem var(--sans);cursor:pointer}
-.lockbtn{border:0;color:#fff;background:var(--scrub);background-image:linear-gradient(90deg,#c8102e,#ff4a5c)}
-.lockbtn2{border:1px solid var(--line);background:none;color:inherit}
-.lockbtn:focus-visible,.lockbtn2:focus-visible{outline:2px solid var(--scrub);outline-offset:2px}
-.pvmbar{position:fixed;left:12px;bottom:12px;z-index:65;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:#14070a;color:#fff;font:600 12px var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+/* One button style for everything the free-account change added: same shape, red fill, glow and motion as the top bar's Sign up */
+.jbtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:10px;font:700 .95rem var(--sans);white-space:nowrap;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.jbtn.pri{border:0;color:#fff;background:var(--red-fill);box-shadow:var(--red-glow)}
+.jbtn.sec{border:1.5px solid var(--scrub);color:var(--scrub);background:transparent}
+.jbtn.big{min-height:52px;padding:0 26px;font-size:1.05rem;border-radius:12px}
+.jbtn.onred.pri{background:#fff;color:#c8102e;box-shadow:0 10px 26px -8px rgba(0,0,0,.35)}
+.jbtn.onred.sec{border-color:rgba(255,255,255,.75);color:#fff}
+@media (hover:hover){.jbtn:hover{transform:scale(1.04);box-shadow:var(--red-glow-up)}.jbtn.sec:hover{background:var(--red-fill);color:#fff;border-color:transparent}.jbtn.onred.pri:hover{box-shadow:0 14px 32px -8px rgba(0,0,0,.45)}.jbtn.onred.sec:hover{background:rgba(255,255,255,.16);color:#fff;border-color:#fff}}
+.jbtn:active{transform:scale(.95);transition-duration:.06s}
+.jbtn:focus-visible{outline:2px solid var(--scrub);outline-offset:2px}
+.jbtn.onred:focus-visible{outline-color:#fff}
+.pvmbar{position:fixed;left:12px;bottom:12px;z-index:65;display:flex;align-items:center;gap:4px;padding:5px;border-radius:14px;background:#14070a;color:#fff;font:600 12px var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .pvmbar span{padding:0 8px 0 6px;opacity:.75}
-.pvmbar button{border:0;border-radius:999px;padding:7px 12px;background:none;color:#fff;font:inherit;cursor:pointer}
-.pvmbar button[aria-pressed="true"]{background:linear-gradient(90deg,#c8102e,#ff4a5c)}
+.jbtn.pv{min-height:34px;padding:0 13px;font-size:.84rem;border:1.5px solid transparent;background:none;color:#fff;box-shadow:none}
+.jbtn.pv[aria-pressed="true"]{background:var(--red-fill);box-shadow:var(--red-glow)}
+@media (hover:hover){.jbtn.pv:hover{border-color:rgba(255,255,255,.35);background:none}.jbtn.pv[aria-pressed="true"]:hover{background:var(--red-fill)}}
 @media (max-width:860px){.pvmbar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}}
+@media (prefers-reduced-motion:reduce){.jbtn:hover,.jbtn:active{transform:none}}
+.hwjoin{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;align-items:center;overflow:hidden}
+.hjtext{position:relative;min-width:0}
+.hjlede{margin:0 0 16px;font-size:16px;line-height:1.55;color:#ffecee;max-width:58ch}
+.hjcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:0 0 20px}
+.hjlab{margin:0 0 8px;font:800 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#ffd0d6}
+.hjlist{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.hjlist li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4;color:#ffecee}
+.hjlist li b{display:block;color:#fff;font-size:14.5px}
+.hjlist svg{flex:none;width:18px;height:18px;margin-top:1px;padding:5px;box-sizing:content-box;border-radius:8px;background:rgba(255,255,255,.16);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hjctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.hjctas small{color:#ffe3e8;font-size:13px}
+.hjphones{position:relative;height:500px;min-width:0;perspective:1400px}
+.phone{position:absolute;top:50%;left:50%;width:224px;height:456px;border-radius:38px;padding:9px;background:linear-gradient(145deg,#2a2a2e,#0c0c0e);box-shadow:0 30px 60px -18px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.14);transform-style:preserve-3d}
+.phone.pc{transform:translate(-50%,-50%) rotateY(-14deg) rotateX(6deg) rotateZ(-3deg);z-index:3}
+.phone.pl{transform:translate(-112%,-47%) rotateY(-24deg) rotateX(6deg) rotateZ(-8deg) scale(.88);z-index:1;opacity:.96}
+.phone.pr{transform:translate(12%,-53%) rotateY(-10deg) rotateX(6deg) rotateZ(5deg) scale(.88);z-index:2;opacity:.96}
+.pscreen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#f6f3f4;color:#1a1214;font:500 9.5px/1.3 var(--sans);padding:30px 11px 10px;box-sizing:border-box}
+.pisland{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:62px;height:17px;border-radius:999px;background:#0c0c0e}
+.pbar{display:flex;align-items:center;gap:5px;margin:0 0 7px}
+.pbar i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#c8102e,#ff4a5c)}
+.pbar b{font-size:8.5px;letter-spacing:.06em}
+.ptitle{font:800 15px/1.05 var(--serif);font-stretch:70%;text-transform:uppercase;margin:0 0 6px}
+.ptabs{display:flex;gap:4px;margin:0 0 8px}
+.ptabs span{padding:3px 7px;border-radius:999px;background:#fff;border:1px solid #ece4e6;font-size:8.5px;font-weight:600}
+.ptabs span.on{background:linear-gradient(90deg,#c8102e,#ff4a5c);color:#fff;border-color:transparent}
+.psec{background:#fff;border:1px solid #ece4e6;border-radius:10px;padding:8px 9px;margin:0 0 7px}
+.psec h5{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 6px;font:800 9.5px var(--sans);text-transform:uppercase;letter-spacing:.03em}
+.ptag{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:999px;background:#fde8eb;color:#b00d29;font:700 7.5px var(--sans);text-transform:none;letter-spacing:0;white-space:nowrap}
+.ptag svg{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.prow{display:flex;justify-content:space-between;gap:6px}
+.prow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow em{font-style:normal;font-weight:700;white-space:nowrap}
+.pbarv{height:5px;border-radius:3px;background:#f3e9eb;margin:2px 0 6px}
+.pbarv i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c8102e,#ff4a5c)}
+.pcode{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:5px;padding:4px 0;border-top:1px solid #f3eef0}
+.pcode:first-of-type{border-top:0}
+.pcode b{color:#c8102e}
+.pcode span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcode em{font-style:normal;font-weight:700}
+.pchart{display:flex;align-items:flex-end;gap:3px;height:92px}
+.pcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%}
+.pstack{position:relative;flex:1;width:100%}
+.pstack i{position:absolute;bottom:0;left:0;right:0;border-radius:3px 3px 0 0}
+.pstack i.ap,.pkey i.ap{background:#f4bfc7}
+.pstack i.se,.pkey i.se{background:linear-gradient(180deg,#ff4a5c,#c8102e)}
+.pcol span{font-size:7.5px;color:#8a7f83}
+.pkey{display:flex;gap:9px;margin:6px 0 3px;font-size:8px;color:#4e4448}
+.pkey span{display:inline-flex;align-items:center;gap:3px}
+.pkey i{display:inline-block;width:8px;height:8px;border-radius:2px}
+.pcap{margin:0;font-weight:700}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pgrid span{display:block;padding:6px;border-radius:7px;background:#faf6f7;font-size:8.5px;color:#4e4448}
+.pgrid b{display:block;font:800 15px var(--sans);color:#1a1214}
+.pprog{padding:5px 0;border-top:1px solid #f3eef0}
+.pprog:first-of-type{border-top:0}
+.pprog b{display:block}
+.pprog span{color:#8a7f83}
+@media (max-width:980px){.hwjoin{grid-template-columns:1fr!important}.hjphones{height:470px;max-width:520px;width:100%;margin:0 auto}}
+@media (max-width:600px){.hjcols{grid-template-columns:1fr}.hjphones{height:380px}.phone{width:180px;height:366px;border-radius:31px;padding:7px}.pscreen{border-radius:25px;font-size:7.8px;padding:24px 9px 8px}.ptitle{font-size:12px}.psec{padding:6px 7px}.pchart{height:70px}.phone.pl{transform:translate(-104%,-47%) rotateY(-24deg) rotateX(6deg) rotateZ(-8deg) scale(.86)}.phone.pr{transform:translate(4%,-53%) rotateY(-10deg) rotateX(6deg) rotateZ(5deg) scale(.86)}.hjctas .jbtn{flex:1}}
+.hwjoin{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;grid-template-areas:"head phones" "rest phones";align-items:start}
+.hjhead{grid-area:head;position:relative;min-width:0}
+.hjrest{grid-area:rest;position:relative;min-width:0}
+.hjphones{grid-area:phones;align-self:center}
+.hjlist li small{display:block;font-size:13.5px;color:#ffecee}
+@media (max-width:980px){.hwjoin{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"head" "phones" "rest"}}
+@media (max-width:600px){.hjcols{grid-template-columns:1fr 1fr;gap:12px 14px;margin-bottom:16px}.hjlist{gap:7px}.hjlist li{gap:7px}.hjlist li small{display:none}.hjlist li b{font-size:13px;line-height:1.25}.hjlist svg{width:14px;height:14px;padding:4px}.hjlede{font-size:15px;margin-bottom:6px}.hjphones{height:360px}.pbusy{display:none}}
 </style>
 </head>
 <body>
@@ -17495,15 +17570,63 @@ function homeSections() {
   </div>
   <p class="hwsrc">Programs: 2027 R-1 match listings, counted by CdnMD. Matched: Canadian medical graduates in the 2026 R-1 match, from CaRMS.</p>
  </section>`;
+  const lk = HW_SVG('<rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>');
   const join = `<section class="hw hwjoin" id="homejoin" aria-labelledby="hwjoin">
-  <div>
+  <div class="hjhead">
    <p class="hwkick">Free account</p>
-   <h2 class="hwh" id="hwjoin">Medicine keeps changing. Don't be the last to know.</h2>
-   <div class="hwchips"><span>${HW_SVG(HW_ICO.news)}Live news for your specialties</span><span>${HW_SVG(HW_ICO.star)}Page changes tracked</span><span>${HW_SVG(HW_ICO.mail)}The Sunday newsletter</span><span>${HW_SVG(HW_ICO.bell)}CaRMS reminders</span><span>${HW_SVG(HW_ICO.dev)}Your work on any device</span></div>
+   <h2 class="hwh" id="hwjoin">The detail behind every number</h2>
+   <p class="hjlede">Every overview, rating and headline figure stays open to everyone. A free account adds the specifics people come back to check, and keeps you current as each field changes.</p>
   </div>
-  <div class="hwctas"><button type="button" class="hwgo" id="hwsignup">Create a free account</button><small>Free, takes 30 seconds. Have one? <button type="button" id="hwlogin">Log in</button></small></div>
+  ${hwPhones()}
+  <div class="hjrest">
+   <div class="hjcols">
+    <div><p class="hjlab">Opens up</p><ul class="hjlist">
+     <li>${lk}<span><b>Income breakdowns</b><small>Each income stream, the OHIP fee codes behind it and hours per week</small></span></li>
+     <li>${lk}<span><b>Locum and private work</b><small>Day rates, Ontario’s locum programs and private routes</small></span></li>
+     <li>${lk}<span><b>Matched-resident research</b><small>Confirmed publications of matched residents, program by program</small></span></li>
+     <li>${lk}<span><b>Program details</b><small>What each program looks for, its interviews and selection criteria</small></span></li>
+     <li>${lk}<span><b>Application profiles</b><small>Publications, research and degrees of matched applicants</small></span></li>
+     <li>${lk}<span><b>Match history</b><small>Seats, applicants and first choices for every year since 2018</small></span></li>
+    </ul></div>
+    <div><p class="hjlab">Keeps you current</p><ul class="hjlist">
+     <li>${HW_SVG(HW_ICO.news)}<span><b>News for your specialties</b><small>On each page and in My News</small></span></li>
+     <li>${HW_SVG(HW_ICO.star)}<span><b>Page changes tracked</b><small>When seats, fees or income figures change</small></span></li>
+     <li>${HW_SVG(HW_ICO.mail)}<span><b>The Sunday newsletter</b><small>The week in Canadian medicine</small></span></li>
+     <li>${HW_SVG(HW_ICO.bell)}<span><b>CaRMS reminders</b><small>Deadlines and interview dates</small></span></li>
+     <li>${HW_SVG(HW_ICO.dev)}<span><b>Favorites and notes</b><small>On any device</small></span></li>
+    </ul></div>
+   </div>
+   <div class="hjctas"><button type="button" class="jbtn pri onred big" id="hwsignup">Create a free account</button><button type="button" class="jbtn sec onred big" id="hwlogin">Log in</button><small>Free, and takes a minute.</small></div>
+  </div>
  </section>`;
   return why + nums + join;
+}
+/* Home sign-up section: three angled phones showing real member-only detail from the orthopedic surgery page */
+function hwPhones() {
+  const sp = S.find((x) => x.id === "orthopedics");
+  if (!sp) return "";
+  let M;
+  try { M = specModel(sp); } catch (e) { return ""; }
+  const k = (v) => "$" + Math.round(v / 1000) + "k";
+  const st = M.streams.map((r, i) => ({ n: r[0], v: M.alloc[i].val, p: M.alloc[i].priv })).filter((x) => !x.p && x.v).sort((a, b) => b.v - a.v).slice(0, 4);
+  const smax = st.length ? st[0].v : 1;
+  const codes = M.rows.filter((r) => r[0] && r[0] !== "—" && !r[5]).sort((a, b) => b[2] - a[2]).slice(0, 3);
+  const a = CAPPS.orthopedics, yrs = CAPPS_YRS;
+  const amax = Math.max(...a.t.filter((v) => v != null));
+  const mr = MRD.filter((r) => r.spec === "orthopedics" && !r.basis && !r.auto).sort((x, y) => y.pubs - x.pubs).slice(0, 5);
+  const mmax = mr.length ? mr[0].pubs : 1;
+  const lock = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>`;
+  const top = (tab) => `<div class="pbar"><i></i><b>PROJECT INFRARED</b></div><div class="ptitle">${sp.name}</div><div class="ptabs">${["Overview", "Residency", "Income"].map((t) => `<span${t === tab ? ' class="on"' : ""}>${t}</span>`).join("")}</div>`;
+  const tag = `<span class="ptag">${lock}Free account</span>`;
+  const p1 = `${top("Income")}<div class="psec"><h5>Streams of income ${tag}</h5>${st.map((x) => `<div class="prow"><span>${x.n}</span><em>${k(x.v)}</em></div><div class="pbarv"><i style="width:${Math.max(6, (100 * x.v) / smax).toFixed(0)}%"></i></div>`).join("")}</div>
+   <div class="psec"><h5>OHIP fee codes ${tag}</h5>${codes.map((r) => `<div class="pcode"><b>${r[0]}</b><span>${r[1]}</span><em>$${r[2].toFixed(2)}</em></div>`).join("")}</div>
+   <div class="psec pbusy"><h5>Busy year ${tag}</h5><div class="pgrid"><span><b>${fmt(modelTotal(M))}</b>public income</span><span><b>~${Math.round((W[sp.id] && W[sp.id].h) || sp.hrs)} hrs</b>a week</span></div></div>`;
+  const p2 = `${top("Residency")}<div class="psec"><h5>Match history ${tag}</h5><div class="pchart">${yrs.map((y, i) => (a.t[i] == null ? "" : `<div class="pcol"><div class="pstack"><i class="ap" style="height:${((100 * a.t[i]) / amax).toFixed(0)}%"></i><i class="se" style="height:${((100 * a.q[i]) / amax).toFixed(0)}%"></i></div><span>${String(y).slice(2)}</span></div>`)).join("")}</div><div class="pkey"><span><i class="ap"></i>Applied</span><span><i class="se"></i>Seats</span></div><p class="pcap">${a.t[a.t.length - 1]} applied for ${a.q[a.q.length - 1]} seats in ${yrs[yrs.length - 1]}</p></div>
+   <div class="psec"><h5>Application profile ${tag}</h5><div class="pgrid"><span><b>${(mr.reduce((x, r) => x + r.pubs * r.n, 0) / Math.max(1, mr.reduce((x, r) => x + r.n, 0))).toFixed(1)}</b>papers, top programs</span><span><b>${a.o[a.o.length - 1]}</b>applied only here</span></div></div>`;
+  const p3 = `${top("Residency")}<div class="psec"><h5>Matched-resident research ${tag}</h5>${mr.map((r) => `<div class="prow"><span>${r.school}</span><em>${r.pubs.toFixed(1)} papers</em></div><div class="pbarv"><i style="width:${((100 * r.pubs) / mmax).toFixed(0)}%"></i></div>`).join("")}</div>
+   <div class="psec"><h5>Programs ${tag}</h5><div class="pprog"><b>Interviews</b><span>Format, dates and what each program weighs</span></div><div class="pprog"><b>Selection criteria</b><span>From CaRMS program descriptions</span></div></div>`;
+  const ph = (cls, body) => `<div class="phone ${cls}"><div class="pscreen"><div class="pisland"></div>${body}</div></div>`;
+  return `<div class="hjphones" role="img" aria-label="Three phones showing member-only detail on the orthopedic surgery page: income streams and OHIP fee codes, match history since 2018, and matched-resident research by program">${ph("pl", p2)}${ph("pr", p3)}${ph("pc", p1)}</div>`;
 }
 function wireHomeSections() {
   const su = document.getElementById("hwsignup"), li = document.getElementById("hwlogin");
@@ -18724,7 +18847,7 @@ let PREVIEW_MEMBER = false;
 const isMember = () => (hosted() ? !!Acct.user : PREVIEW_MEMBER);
 function memberOnly(html, head, title, what) {
   if (!html || isMember()) return html || "";
-  return `${head || ""}<div class="lockcard"><span class="lockico">${nico("lock")}</span><div class="lockbody"><b>${title}</b><p>${what} Free, and takes a minute.</p><div class="lockbtns"><button type="button" class="lockbtn" data-join="signup">Create a free account</button><button type="button" class="lockbtn2" data-join="login">Log in</button></div></div></div>`;
+  return `${head || ""}<div class="lockcard"><span class="lockico">${nico("lock")}</span><div class="lockbody"><b>${title}</b><p>${what} Free, and takes a minute.</p><div class="lockbtns"><button type="button" class="jbtn pri" data-join="signup">Create a free account</button><button type="button" class="jbtn sec" data-join="login">Log in</button></div></div></div>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-join]");
@@ -18737,7 +18860,7 @@ function pvmBar() {
   if (hosted()) return;
   let b = document.getElementById("pvmbar");
   if (!b) { document.body.insertAdjacentHTML("beforeend", '<div id="pvmbar" class="pvmbar" role="group" aria-label="Preview as"></div>'); b = document.getElementById("pvmbar"); }
-  b.innerHTML = `<span>Preview as</span><button type="button" data-pvm="0" aria-pressed="${!PREVIEW_MEMBER}">Visitor</button><button type="button" data-pvm="1" aria-pressed="${PREVIEW_MEMBER}">Member</button>`;
+  b.innerHTML = `<span>Preview as</span><button type="button" class="jbtn pv" data-pvm="0" aria-pressed="${!PREVIEW_MEMBER}">Visitor</button><button type="button" class="jbtn pv" data-pvm="1" aria-pressed="${PREVIEW_MEMBER}">Member</button>`;
 }
 const subCount = (s) => (s.subs || []).length;
 const lenTxt = (s) => (typeof s.len === "number" ? s.len + " yr residency" : s.len ? String(s.len) : "");
