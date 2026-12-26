@@ -3903,6 +3903,15 @@ details.ptoggle.readmore[open] > summary::after { font-size: .82rem; }
 details.ptoggle.readmore[open] > summary::before { content: "Show less"; font-size: .82rem; order: -1; margin-right: 5px; }
 details.ptoggle.readmore > p.note { margin: 6px 0 0; }
 
+
+/* Locums: a little colour without extra cards */
+.locmeter{display:flex;gap:4px;margin:6px 0 6px;max-width:150px}
+.locmeter i{display:block;flex:1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--muted) 18%,transparent)}
+.locmeter i.on{background:linear-gradient(90deg,#c8102e,#ff4a5c)}
+.locdesc{margin-bottom:8px}
+.locchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.locchips span{font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--scrub-soft)}
+.locchips b{font-weight:700;color:var(--scrub);margin-right:6px}
 </style>
 </head>
 <body>
@@ -17038,12 +17047,11 @@ function locumPanel(id, opts = {}) {
   const l = LOC[id];
   if (!l) return "";
   const P = !opts.compact && LOC_PROG[(LOCX[id] || [])[2]];
-  const stats = [
-    `<div class="stat"><b>${LOC_WORD[l[0]]}</b><span>Locum demand (${l[0]} of 5)</span></div>`,
-    `<div class="stat"><b>${locIncome(l[2])}</b><span>Typical locum income a year <span class="tag e">Estimate</span></span></div>`,
-    P && P.stat ? `<div class="stat"><b>${P.stat[0]}</b><span>${P.stat[1]}, 2026 <span class="tag s">Sourced</span></span></div>` : "",
-  ].join("");
-  return `<div class="statrow">${stats}</div><p>${l[1]}</p>${P ? `<p class="note">${P.line}</p>${srcList(P.src)}` : ""}`;
+  const x = LOCX[id] || [];
+  const meter = `<div class="locmeter" role="img" aria-label="${l[0]} of 5">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= l[0] ? "on" : ""}"></i>`).join("")}</div>`;
+  const stats = `<div class="stat"><b>${LOC_WORD[l[0]]}</b>${meter}<span>Locum demand</span></div><div class="stat"><b>${locIncome(l[2])}</b><span>Typical locum income a year <span class="tag e">Estimate</span></span></div>`;
+  const chips = x[0] && x[0] !== "Rare" ? `<div class="locchips"><span><b>Where</b>${x[0]}</span><span><b>Usually</b>${x[1]}</span></div>` : "";
+  return `<div class="statrow">${stats}</div><p class="locdesc">${l[1]}</p>${chips}${P ? `<p class="note">${P.line}</p>${srcList(P.src)}` : ""}`;
 }
 /* Subspecialty pages: locum demand isn't published per subspecialty, so show the specialty it sits in
    (or its own specialty page, for subspecialties that have one), compactly. */
