@@ -3892,6 +3892,16 @@ td.barcell{white-space:nowrap}
   .phonly{display:block;margin:6px 0 4px!important}
   table.streams tr.grp td { white-space: normal; line-height: 1.35; }
 }
+
+details.ptoggle.readmore { margin: 0 0 12px; padding: 0; border: 0; background: none; box-shadow: none; }
+details.ptoggle.readmore > summary { display: inline-flex; align-items: center; gap: 5px; font-size: .82rem; font-weight: 600; color: var(--scrub); padding: 0; }
+details.ptoggle.readmore > summary::before { content: none; }
+details.ptoggle.readmore > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+details.ptoggle.readmore[open] > summary::after { transform: rotate(225deg) translate(-1px, -1px); }
+details.ptoggle.readmore[open] > summary { font-size: 0; gap: 0; }
+details.ptoggle.readmore[open] > summary::after { font-size: .82rem; }
+details.ptoggle.readmore[open] > summary::before { content: "Show less"; font-size: .82rem; order: -1; margin-right: 5px; }
+details.ptoggle.readmore > p.note { margin: 6px 0 0; }
 </style>
 </head>
 <body>
@@ -14690,14 +14700,17 @@ window.addEventListener("resize", markOverflow);
 /* Long notes under charts and tables: keep the first sentence and the sources; the rest opens on demand */
 function condenseNotes(root) {
   (root || document).querySelectorAll(root ? "p.note" : "#main .panel p.note").forEach((p) => {
-    if (p.dataset.cn || p.closest(".rdblock,.callout")) return;
+    // One toggle per paragraph: notes that carry their own Read more (briefNote) are left as written
+    if (p.dataset.cn || p.dataset.fold === "0" || p.closest(".rdblock,.callout")) return;
     p.dataset.cn = "1";
     if (p.textContent.length < 230) return;
+    const before = p.innerHTML;
     const links = [...p.querySelectorAll("a.src")];
     links.forEach((a) => a.remove());
-    const html = p.innerHTML.replace(/\s+/g, " ").trim();
+    // Removing a link mid-sentence leaves a gap before the punctuation that followed it ("2017–18 , and")
+    const html = p.innerHTML.replace(/\s+/g, " ").replace(/\s+([,.;:)])/g, "$1").trim();
     const m = /^(.{40,260}?[.!?])\s+(?=[A-Z0-9“])/.exec(html);
-    if (!m) return links.forEach((a) => p.appendChild(a));
+    if (!m) { p.innerHTML = before; return; }
     const rest = html.slice(m[0].length).trim();
     p.innerHTML = `${m[1]}${links.length ? ` <span class="cnsrc">${links.map((a) => a.outerHTML).join(" · ")}</span>` : ""} <button type="button" class="cnmore" aria-expanded="false">How it’s worked out</button><span class="cnrest" hidden> ${rest}</span>`;
     const b = p.querySelector(".cnmore"), r = p.querySelector(".cnrest");
@@ -14896,9 +14909,13 @@ function foldLong(root) {
   root.querySelectorAll("p:not([data-fold])").forEach((p) => {
     if (p.classList.contains("clamp") || p.classList.contains("srcs") || p.closest("details, .vbdet, .vlpop, .callout, .stat, .gc, .hw, .nv, .lockcard, .mlock, .qzdet, .tl")) return; // .clamp intros have their own More toggle
     if (!p.offsetParent || p.innerText.trim().length < FOLD_AT) return; // hidden or short: check again on the next redraw
+    const nx = p.nextElementSibling;
+    if (nx && nx.matches && nx.matches("details.readmore, .foldbtn")) return; // already has its own Read more
+    if (p.querySelector(".cnmore")) return; // already condensed to its first sentence
     p.classList.add("fold");
-    // Fold only when the clamp actually hides something
-    if (p.scrollHeight <= p.clientHeight + 4) {
+    // Fold only when the clamp hides at least two more lines; hiding one line isn't worth a button
+    const lh = parseFloat(getComputedStyle(p).lineHeight) || 22;
+    if (p.scrollHeight - p.clientHeight < lh * 1.8) {
       p.classList.remove("fold");
       return;
     }
@@ -16827,7 +16844,10 @@ const noDist = (name) => `<figure class="dist nodist"><div class="nodata"><b>No 
 /* Explanations stay brief: anything after <!--more--> folds into a Read more toggle */
 const briefNote = (note) => {
   const [b, m] = String(note).split("<!--more-->");
-  return `<p class="note">${b}</p>${m ? `<details class="ptoggle readmore"><summary>Read more</summary><p class="note">${m.trim()}</p></details>` : ""}`;
+  const rest = (m || "").trim();
+  // Under about two lines of text, a toggle costs more than it saves: show it
+  if (rest && rest.replace(/<[^>]+>/g, "").length < 180) return `<p class="note" data-fold="0">${b} ${rest}</p>`;
+  return `<p class="note" data-fold="0">${b}</p>${rest ? `<details class="ptoggle readmore"><summary>Read more</summary><p class="note">${rest}</p></details>` : ""}`;
 };
 const incomeTop = (cards, plot, note) => `<div class="inctop${plot ? "" : " noplot"}"><div class="statrow">${cards}</div>${plot}</div>${briefNote(note)}`;
 /* Shown at the top of Income tabs that have no province comparison */
