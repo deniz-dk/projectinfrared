@@ -15409,7 +15409,7 @@ const RTRACK = Object.fromEntries(Object.entries(RTRACK_D).map(([id, rows]) => [
    ============================================================ */
 const RESONLY = {
   hempath: {
-    name: "Hematological Pathology", parent: "pathology", part: "Hematological Pathology", len: 4, filled: 2,
+    name: "Hematological Pathology", parent: "pathology", part: "Hematological Pathology", len: 4, filled: 2, seats: 4,
     meta: "Laboratory medicine",
     lede: "A four-year Royal College residency in the laboratory side of blood disease: blood and marrow diagnosis, lymphoma, flow cytometry, coagulation and transfusion medicine. Entered straight from medical school, separate from the main pathology residency.",
     getIn: [
@@ -15428,7 +15428,7 @@ const RESONLY = {
     cards: [["sub-pathology-3", "Hematopathology", "Jobs, income and the US option for this work.", "Pathology subspecialty →"], ["heme", "Hematology", "The clinical side: an internal medicine subspecialty.", "Open specialty page →"], ["pathology", "Pathology and Laboratory Medicine", "The wider field and its other residencies.", "Open specialty page →"]],
   },
   micro: {
-    name: "Medical Microbiology", parent: "pathology", part: "Medical Microbiology", len: 5, filled: 1, sub: 2,
+    name: "Medical Microbiology", parent: "pathology", part: "Medical Microbiology", len: 5, filled: 1, seats: 6, sub: 2,
     meta: "Laboratory medicine and infection",
     lede: "A five-year Royal College residency in diagnosing infection and running microbiology labs, infection prevention and antimicrobial stewardship. Entered straight from medical school.",
     getIn: [
@@ -15448,7 +15448,7 @@ const RESONLY = {
     cards: [["id", "Infectious Diseases", "The clinical counterpart, and the other route into microbiology.", "Open specialty page →"], ["pathology", "Pathology and Laboratory Medicine", "The wider field and its other residencies.", "Open specialty page →"]],
   },
   dcp: {
-    name: "Diagnostic and Clinical Pathology", parent: "pathology", part: "Diagnostic and Clinical Pathology", len: 5, filled: 4,
+    name: "Diagnostic and Clinical Pathology", parent: "pathology", part: "Diagnostic and Clinical Pathology", len: 5, filled: 4, seats: 10,
     meta: "Laboratory medicine",
     lede: "A five-year Royal College residency, formerly called General Pathology, that covers both tissue diagnosis and the clinical lab: chemistry, hematology, microbiology and transfusion. It suits pathologists who want to cover a whole hospital lab.",
     getIn: [
@@ -15474,7 +15474,7 @@ const RESONLY = {
     if (p) {
       CAPPS[k] = p;
       const i = p.q.length - 1;
-      r.pos = p.q[i];
+      r.pos = r.seats ?? p.q[i];
       r.ratio = p.f[i] ? p.q[i] / p.f[i] : null;
     }
   });
@@ -15489,11 +15489,11 @@ function renderResOnly(key) {
  <p class="lede">${r.lede}</p>
  <div class="statrow topstats">
   <div class="stat"><b>${r.len} yrs</b><span>Residency length</span></div>
-  <div class="stat"><b>${a.q[i]}</b><span>2026 national seats <span class="tag s">Sourced</span></span></div>
+  <div class="stat"><b>${r.pos}</b><span>2026 seats, all streams <span class="tag s">Sourced</span></span></div>
   <div class="stat"><b>${a.f[i] ? fmtRatio(a.q[i] / a.f[i]) : "—"}</b><span>Seats per first choice <span class="tag s">Sourced</span></span></div>
-  <div class="stat"><b>${r.filled} of ${a.q[i]}</b><span>Seats filled, first iteration <span class="tag s">Sourced</span></span></div>
+  <div class="stat"><b>${r.filled} of ${a.q[i]}</b><span>Canadian-graduate seats filled, first iteration <span class="tag s">Sourced</span></span></div>
  </div>
- ${srcList(["carmsapps"])}
+ ${srcList(["carms", "carmsapps"])}
  ${appsSection({ id: key, name: r.name }, "h2")}
  <h2>Getting in</h2>
  ${kvList(r.getIn)}${srcList(["carmsapps"].concat(r.getSrc))}
@@ -18017,7 +18017,7 @@ function renderHome() {
     .map((s) => {
       if (s.id !== "pathology") return s;
       const p = CAPPS.pathology.parts[0], i = p.q.length - 1;
-      return { id: "pathology", name: p.n, len: s.len, pos: p.q[i], ratio: p.f[i] ? p.q[i] / p.f[i] : null };
+      return { id: "pathology", name: p.n, len: s.len, pos: 41, ratio: p.f[i] ? p.q[i] / p.f[i] : null };
     })
     .concat([FMEM], Object.entries(RESONLY).map(([id, r]) => ({ id, name: r.name, len: r.len, pos: r.pos, ratio: r.ratio })))
     .sort(byName)
