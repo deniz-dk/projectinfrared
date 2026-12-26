@@ -3903,28 +3903,6 @@ details.ptoggle.readmore[open] > summary::after { font-size: .82rem; }
 details.ptoggle.readmore[open] > summary::before { content: "Show less"; font-size: .82rem; order: -1; margin-right: 5px; }
 details.ptoggle.readmore > p.note { margin: 6px 0 0; }
 
-/* Locums */
-.locpanel{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px 18px;margin:8px 0 14px}
-.lochead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
-.loclab{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.locdem b,.locinc b{display:block;font:800 1.35rem/1.15 var(--serif);font-stretch:70%;letter-spacing:.01em}
-.locmeter{display:flex;gap:4px;margin:2px 0 6px;max-width:170px}
-.locmeter i{flex:1;height:7px;border-radius:4px;background:color-mix(in srgb,var(--muted) 18%,transparent)}
-.locmeter i.on{background:linear-gradient(90deg,#c8102e,#ff4a5c)}
-.locinc small{display:block;margin-top:3px;font-size:.8rem;color:var(--muted);line-height:1.4}
-.locdesc{margin:14px 0 0;line-height:1.5}
-.locchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-.locchips span{font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--scrub-soft);color:var(--text,inherit)}
-.locchips b{font-weight:700;color:var(--scrub);margin-right:6px}
-.locprog{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-.lockick{margin:0 0 8px;font-weight:700}
-.lockick span{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
-.loctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 8px}
-.loctiles div{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--muted) 8%,transparent)}
-.loctiles b{display:block;font:800 1.1rem/1.15 var(--serif);font-stretch:70%;font-variant-numeric:tabular-nums}
-.loctiles span{display:block;font-size:.76rem;color:var(--muted);margin-top:2px;line-height:1.35}
-.locprog .note{margin:0 0 4px}
-@media (max-width:600px){.lochead{grid-template-columns:1fr;gap:12px}.locpanel{padding:14px}}
 </style>
 </head>
 <body>
@@ -17042,63 +17020,37 @@ const LOCX = {
   sportsmed: ["Rare", "Rare", ""],
 };
 const LOC_WORD = ["", "Rare", "Low", "Moderate", "High", "Very high"];
-// Ontario Health's published locum rates (assignments from April 1, 2026)
+// Ontario Health's published locum rates (assignments from April 1, 2026): one headline figure and one line each
 const LOC_PROG = {
-  nslp: {
-    name: "Northern Specialist Locum Programs",
-    tiles: [["$713.51", "per 3–4-hour session"], ["$2,140.53", "a full day (3 sessions, the daily cap)"], ["$1,773.75", "per 24 hours on call"]],
-    note: "On days your OHIP billings would be higher, you bill OHIP instead; you can’t claim both for the same day. Travel time is paid, up to 4 days per assignment.",
-    src: ["nslp"],
-  },
-  rfmlp: {
-    name: "Rural Family Medicine Locum Program",
-    tiles: [["$809.88–1,079.84", "daily stipend, depending on the practice’s payment model"], ["+$67.48–134.96", "a day in the most rural communities"], ["$404.94–674.90", "travel stipend per assignment"]],
-    note: "Not every community has a stipend arrangement, so the rate depends on where you go.",
-    src: ["rfmlp"],
-  },
-  edlp: {
-    name: "Emergency Department Locum Program",
-    tiles: [],
-    note: "Ontario Health’s urgent, last-resort coverage for designated hospitals struggling to fill emergency shifts. Rates aren’t published; they’re set with each hospital.",
-    src: ["edlp"],
-  },
+  nslp: { stat: ["$2,140.53", "Northern specialist locum day rate"], line: "Ontario’s Northern Specialist Locum Programs pay $713.51 per 3–4-hour session (up to 3 a day) and $1,773.75 per 24 hours on call, plus travel time; on days your OHIP billings would be higher, you bill OHIP instead.", src: ["nslp"] },
+  rfmlp: { stat: ["$809.88–1,079.84", "Rural family medicine locum stipend, per day"], line: "The Rural Family Medicine Locum Program’s daily stipend depends on the practice’s payment model, with up to $134.96 more a day in the most rural communities and a travel stipend of $404.94–674.90.", src: ["rfmlp"] },
+  edlp: { stat: null, line: "Ontario Health’s Emergency Department Locum Program provides last-resort coverage for hospitals struggling to fill emergency shifts; its rates aren’t published.", src: ["edlp"] },
 };
 function locIncome(t) {
   const m = String(t).match(/\$[\d,.]+k?[–-][\d,.]+k?/);
-  if (m) {
-    // Keep only what the sentence adds beyond the range: how much locum work it assumes, or a closing remark
-    const after = (t.split(/;\s*/)[1] || "").replace(/\.$/, "");
-    const basis = /^A week a month/i.test(t) ? "With a week a month of locums" : /^Regular (rural ED )?locums/i.test(t) ? "With regular locums" : /^Regular (northern clinic weeks|visits)/i.test(t) ? "With regular visits" : /for those who take it/.test(t) ? "For those who take locum work" : /in rural Ontario/.test(t) ? "Working as a locum in rural Ontario" : /^Remote reading/.test(t) ? "Reading remotely for other hospitals" : "";
-    return { big: m[0] + " a year", small: [basis, after ? after.charAt(0).toUpperCase() + after.slice(1) : ""].filter(Boolean).join(". ") };
-  }
-  if (/negligible/i.test(t)) return { big: "Negligible", small: "" };
-  if (/under \$\d+k/i.test(t)) return { big: t.match(/under \$\d+k/i)[0].replace(/^u/, "U") + " a year", small: /^Occasional/i.test(t) ? "Occasional locum work" : "" };
+  if (m) return m[0];
+  if (/negligible/i.test(t)) return "Negligible";
+  if (/under \$\d+k/i.test(t)) return t.match(/under \$\d+k/i)[0].replace(/^u/, "U");
   const w = t.replace(/\.$/, "").replace(/^Usually /, "");
-  return { big: w.charAt(0).toUpperCase() + w.slice(1), small: "" };
+  return w.charAt(0).toUpperCase() + w.slice(1);
 }
 function locumPanel(id, opts = {}) {
   const l = LOC[id];
   if (!l) return "";
-  const x = LOCX[id] || ["", "", ""], inc = locIncome(l[2]), P = LOC_PROG[x[2]];
-  const seg = [1, 2, 3, 4, 5].map((n) => `<i class="${n <= l[0] ? "on" : ""}"></i>`).join("");
-  const chips = x[0] && x[0] !== "Rare" ? `<div class="locchips"><span><b>Where</b>${x[0]}</span><span><b>Usually</b>${x[1]}</span></div>` : "";
-  const prog = P && !opts.compact
-    ? `<div class="locprog"><p class="lockick">${P.name} <span>Ontario Health rates, from April 1, 2026</span></p>${P.tiles.length ? `<div class="loctiles">${P.tiles.map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>` : ""}<p class="note">${P.note} <span class="tag s">Sourced</span></p>${srcList(P.src)}</div>`
-    : P && opts.compact ? `<p class="note">${P.name} rates are on <a href="#${id}/income">the ${opts.parentName} Income tab</a>.</p>` : "";
-  return `<div class="locpanel">
-  <div class="lochead">
-   <div class="locdem"><span class="loclab">Locum demand</span><span class="locmeter" role="img" aria-label="${l[0]} of 5">${seg}</span><b>${LOC_WORD[l[0]]}</b></div>
-   <div class="locinc"><span class="loclab">Typical locum income <span class="tag e">Estimate</span></span><b>${inc.big}</b>${inc.small && inc.small !== inc.big ? `<small>${inc.small}</small>` : ""}</div>
-  </div>
-  <p class="locdesc">${l[1]}</p>${chips}${prog}
- </div>`;
+  const P = !opts.compact && LOC_PROG[(LOCX[id] || [])[2]];
+  const stats = [
+    `<div class="stat"><b>${LOC_WORD[l[0]]}</b><span>Locum demand (${l[0]} of 5)</span></div>`,
+    `<div class="stat"><b>${locIncome(l[2])}</b><span>Typical locum income a year <span class="tag e">Estimate</span></span></div>`,
+    P && P.stat ? `<div class="stat"><b>${P.stat[0]}</b><span>${P.stat[1]}, 2026 <span class="tag s">Sourced</span></span></div>` : "",
+  ].join("");
+  return `<div class="statrow">${stats}</div><p>${l[1]}</p>${P ? `<p class="note">${P.line}</p>${srcList(P.src)}` : ""}`;
 }
 /* Subspecialty pages: locum demand isn't published per subspecialty, so show the specialty it sits in
    (or its own specialty page, for subspecialties that have one), compactly. */
 function subLocum(sp, i) {
   const own = SUBREDIR[sp.id + "|" + i], T = own && S.find((s) => s.id === own) && LOC[own] ? S.find((s) => s.id === own) : sp;
   if (!LOC[T.id]) return "";
-  return memberOnly(`<h3>Locums</h3><p class="note">Locum figures aren’t published for this subspecialty on its own. This is ${T.name} as a whole.</p>${locumPanel(T.id, { compact: true, parentName: T.name })}`, "<h3>Locums</h3>", "Locum demand and income", "How much locum work there is, where it is and what it typically adds a year.");
+  return memberOnly(`<h3>Locums</h3>${locumPanel(T.id, { compact: true })}<p class="note">Figures for ${T.name} as a whole; they aren’t published for this subspecialty on its own.</p>`, "<h3>Locums</h3>", "Locum demand and income", "How much locum work there is, where it is and what it typically adds a year.");
 }
 function locumSection(sp) {
   const l = LOC[sp.id];
