@@ -49,13 +49,13 @@ function renderAccount() {
   const picks = validKeys(P.top_picks).filter((k) => sl.includes(k));
   const notes = P.notes || {};
   const nNotes = Object.keys(notes).filter((k) => (notes[k] || "").trim()).length;
-  const qz = P.quiz && P.quiz.a && P.quiz.v === QZ_VER ? qzResults(P.quiz.a) : null;
+  const qz = P.quiz && P.quiz.a && P.quiz.v === QZ_VER ? qzResults(P.quiz.a, P.quiz.ed) : null;
   const reports = Acct.reports || [];
   const label = (k) => {
     const L = slLabel(k);
     return L ? `${acctEsc(L.name)}${L.parent ? `<small>${acctEsc(L.parent)}</small>` : ""}` : acctEsc(k);
   };
-  const tierOfKey = (k) => (S.find((x) => x.id === k) ? tierDots(tierOf(k), k) : `<span class="hubtag">Fellowship</span>`);
+  const tierOfKey = (k) => (S.find((x) => x.id === k) ? tierDots(tierOf(k), k) : typeof RES_PAGES !== "undefined" && RES_PAGES[k] ? `<span class="hubtag">Residency</span>` : `<span class="hubtag">Fellowship</span>`);
 
   // --- profile header
   const head = `<div class="hubcard hubhead"><svg class="hubdeco" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="36"/></svg><button type="button" class="hublogout" data-hub-logout>Log out</button>

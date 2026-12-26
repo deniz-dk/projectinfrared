@@ -17719,16 +17719,40 @@ function qzScore(u, p) {
   const pct = Math.round(100 * Math.max(0, Math.min(1, (raw - 0.45) / 0.5)) ** 0.85);
   return { pct: Math.max(1, Math.min(99, pct)), raw, parts };
 }
-function qzResults(ans) {
+/* Result editions. A saved quiz keeps only its answers, and results are worked out again each time they're shown,
+   so every saved quiz is scored against the options of the edition it was taken in:
+   1 (no "ed" saved): the original list, subspecialties as they were, no residency-only pages.
+   2 (from Dec 25, 2026): Medical Microbiology leaves the pathology fellowships, and the four direct-entry
+     residencies with their own pages join the ranking. Never change what edition 1 returns. */
+const QZ_ED = 2;
+// Residency-only pages in edition 2: a profile built from the quiz's existing parent profile and modifiers
+const QZ_RESP = [
+  ["fmem", () => qzProf("fm", 7)],
+  ["micro", () => qzProf("pathology", 2)],
+  ["hempath", () => qzProf("pathology", 3)],
+  ["dcp", () => {
+    const p = qzProf("pathology"), d = qzFx("B+3 Z+2 L+1");
+    for (const k in d) p[k] = Math.max(0, Math.min(10, p[k] + d[k]));
+    return p;
+  }],
+];
+function qzResults(ans, ed) {
+  ed = ed || 1;
   const u = qzUser(ans);
   const list = S.filter((s) => QZ_P[s.id]).map((s) => {
     const base = qzScore(u, qzProf(s.id));
-    const subs = (s.subs || []).map((x, i) => (x.hide ? null : { i, name: x.name, ...qzScore(u, qzProf(s.id, i)) })).filter(Boolean).sort((a, b) => b.raw - a.raw);
+    const subs = (s.subs || []).map((x, i) => (ed >= 2 && x.hide ? null : { i, name: x.name, ...qzScore(u, qzProf(s.id, i)) })).filter(Boolean).sort((a, b) => b.raw - a.raw);
     const best = subs[0];
     const raw = best ? 0.55 * base.raw + 0.45 * best.raw : base.raw;
     const pct = best ? Math.round(0.55 * base.pct + 0.45 * best.pct) : base.pct;
-    return { id: s.id, name: s.name, base, subs, best, raw, pct };
+    return { id: s.id, name: s.name, base, subs, best, raw, pct, ed };
   });
+  if (ed >= 2 && typeof RES_PAGES !== "undefined")
+    QZ_RESP.forEach(([k, prof]) => {
+      const base = qzScore(u, prof());
+      const R = RESONLY[k], F = k === "fmem";
+      list.push({ id: k, name: RES_PAGES[k].name, base, subs: [], best: null, raw: base.raw, pct: base.pct, ed, res: true, ov: { does: F ? "A direct-entry R-1 residency: two years of family medicine, then the CCFP-EM emergency year, chosen in the match from the start." : R.lede } });
+    });
   list.sort((a, b) => b.raw - a.raw);
   return { u, list };
 }
@@ -17930,8 +17954,8 @@ function qzFinish() {
     st.i = missing;
     return qzAsk();
   }
-  const r = qzResults(st.a);
-  const o = { v: QZ_VER, at: new Date().toISOString(), a: st.a, top: r.list.slice(0, 5).map((x) => ({ id: x.id, pct: x.pct, sub: x.best ? x.best.i : null })) };
+  const r = qzResults(st.a, QZ_ED);
+  const o = { v: QZ_VER, ed: QZ_ED, at: new Date().toISOString(), a: st.a, top: r.list.slice(0, 5).map((x) => ({ id: x.id, pct: x.pct, sub: x.best ? x.best.i : null })) };
   QZ.save(o);
   QZ.setDraft(null);
   QZ_STATE = null;
@@ -17939,7 +17963,7 @@ function qzFinish() {
   render();
 }
 function qzShowResults(done, openId) {
-  const r = qzResults(done.a);
+  const r = qzResults(done.a, done.ed);
   const arch = qzArch(r.u);
   const nm = QZ.name();
   const top = r.list.slice(0, 5);
@@ -17985,7 +18009,7 @@ function qzShowResults(done, openId) {
 }
 function qzDetail(x) {
   const w = qzWhy(x.base, x.name);
-  const ov = OV[x.id] || {};
+  const ov = x.ov || OV[x.id] || {};
   const T = Object.fromEntries(QZ_T.map((t) => [t[0], t]));
   const shown = x.base.parts
     .slice()
@@ -18004,7 +18028,7 @@ function qzDetail(x) {
     : "";
   // Direct-entry residencies in the same field, which the quiz doesn't rank as fellowships
   const QZ_RES = { pathology: ["hempath", "micro", "dcp"], em: ["fmem"], fm: ["fmem"] };
-  const resAlso = QZ_RES[x.id] && typeof RES_PAGES !== "undefined"
+  const resAlso = x.ed >= 2 && QZ_RES[x.id] && typeof RES_PAGES !== "undefined"
     ? `<p class="qzres">${x.id === "pathology" ? "Also entered straight from medical school, as their own residencies" : "Also a direct-entry residency"}: ${QZ_RES[x.id].map((k) => `<a href="#res-${k}">${qzEsc(RES_PAGES[k].name)}</a>`).join(", ")}.</p>`
     : "";
   // What makes the best fellowship suit you better than the specialty as a whole
@@ -18029,7 +18053,7 @@ function qzDetail(x) {
     <div><h3 class="qzh3 warn">Possible friction</h3>${w.rubs.length ? `<ul class="qzwhy rub">${w.rubs.map((f) => `<li><b>${qzEsc(f.title)}.</b> ${qzEsc(f.text)}</li>`).join("")}</ul>` : `<p class="qznone">Nothing major. Your answers don’t clash with how this specialty works.</p>`}</div></div>
     <h3 class="qzh3">You vs. ${qzEsc(x.name)}</h3><div class="qzlegend"><span><i class="qzyou"></i>You</span><span><i class="qzthem"></i>${qzEsc(x.name)}</span></div><ul class="qzbars">${bars}</ul>
     ${subs}${resAlso}${bestWhy.length ? `<p class="qzbestwhy"><b>Why ${qzEsc(x.best.name)}:</b> ${qzEsc(bestWhy[0].text)}</p>` : ""}
-    <div class="qzrow qzbtns"><a class="btn" href="#${x.id}" title="Open ${qzEsc(x.name)}">Open specialty</a>${x.best ? `<a class="qzbtn2" href="#sub-${x.id}-${x.best.i}" title="Open ${qzEsc(x.best.name)}">Open best fit</a>` : ""}</div></div>`;
+    <div class="qzrow qzbtns"><a class="btn" href="#${x.res ? "res-" + x.id : x.id}" title="Open ${qzEsc(x.name)}">${x.res ? "Open residency" : "Open specialty"}</a>${x.best ? `<a class="qzbtn2" href="#sub-${x.id}-${x.best.i}" title="Open ${qzEsc(x.best.name)}">Open best fit</a>` : ""}</div></div>`;
 }
 
 /* QUIZ-JS-END */
