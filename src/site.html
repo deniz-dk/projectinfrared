@@ -17722,9 +17722,18 @@ function qzScore(u, p) {
 /* Result editions. A saved quiz keeps only its answers, and results are worked out again each time they're shown,
    so every saved quiz is scored against the options of the edition it was taken in:
    1 (no "ed" saved): the original list, subspecialties as they were, no residency-only pages.
-   2 (from Dec 25, 2026): Medical Microbiology leaves the pathology fellowships, and the four direct-entry
-     residencies with their own pages join the ranking. Never change what edition 1 returns. */
-const QZ_ED = 2;
+   2 (Dec 25, 2026, briefly live): Medical Microbiology leaves the pathology fellowships, and the four pages in
+     QZ_RESP join the ranking.
+   3 (from Dec 25, 2026): as 2, but only specialties are ranked: Hematological Pathology, Medical Microbiology and
+     Diagnostic and Clinical Pathology are Royal College specialties; Integrated CCFP-EM is a route to CCFP-EM,
+     which the quiz already ranks as a Family Medicine fellowship, so it's left out.
+   Never change what an earlier edition returns. */
+const QZ_ED = 3;
+const QZ_DOES = {
+  hempath: "Hematological pathologists diagnose blood cancers and blood disorders, and run the hematology, coagulation and transfusion labs. A Royal College specialty with its own four-year residency.",
+  micro: "Medical microbiologists run microbiology labs, lead infection prevention and control, and guide antibiotic use across a hospital. A Royal College specialty with its own five-year residency.",
+  dcp: "General pathologists cover both tissue diagnosis and the clinical lab, often as the pathologist for a community or regional hospital. A Royal College specialty with its own five-year residency.",
+};
 // Residency-only pages in edition 2: a profile built from the quiz's existing parent profile and modifiers
 const QZ_RESP = [
   ["fmem", () => qzProf("fm", 7)],
@@ -17749,9 +17758,10 @@ function qzResults(ans, ed) {
   });
   if (ed >= 2 && typeof RES_PAGES !== "undefined")
     QZ_RESP.forEach(([k, prof]) => {
+      if (ed >= 3 && k === "fmem") return;
       const base = qzScore(u, prof());
       const R = RESONLY[k], F = k === "fmem";
-      list.push({ id: k, name: RES_PAGES[k].name, base, subs: [], best: null, raw: base.raw, pct: base.pct, ed, res: true, ov: { does: F ? "A direct-entry R-1 residency: two years of family medicine, then the CCFP-EM emergency year, chosen in the match from the start." : R.lede } });
+      list.push({ id: k, name: RES_PAGES[k].name, base, subs: [], best: null, raw: base.raw, pct: base.pct, ed, res: true, ov: { does: F ? "A direct-entry R-1 residency: two years of family medicine, then the CCFP-EM emergency year, chosen in the match from the start." : ed >= 3 ? QZ_DOES[k] : R.lede } });
     });
   list.sort((a, b) => b.raw - a.raw);
   return { u, list };
@@ -18029,7 +18039,7 @@ function qzDetail(x) {
   // Direct-entry residencies in the same field, which the quiz doesn't rank as fellowships
   const QZ_RES = { pathology: ["hempath", "micro", "dcp"], em: ["fmem"], fm: ["fmem"] };
   const resAlso = x.ed >= 2 && QZ_RES[x.id] && typeof RES_PAGES !== "undefined"
-    ? `<p class="qzres">${x.id === "pathology" ? "Also entered straight from medical school, as their own residencies" : "Also a direct-entry residency"}: ${QZ_RES[x.id].map((k) => `<a href="#res-${k}">${qzEsc(RES_PAGES[k].name)}</a>`).join(", ")}.</p>`
+    ? `<p class="qzres">${x.id === "pathology" ? (x.ed >= 3 ? "Related laboratory specialties, each with its own residency" : "Also entered straight from medical school, as their own residencies") : "Also a direct-entry residency"}: ${QZ_RES[x.id].map((k) => `<a href="#res-${k}">${qzEsc(RES_PAGES[k].name)}</a>`).join(", ")}.</p>`
     : "";
   // What makes the best fellowship suit you better than the specialty as a whole
   let bestWhy = [];
@@ -18053,7 +18063,7 @@ function qzDetail(x) {
     <div><h3 class="qzh3 warn">Possible friction</h3>${w.rubs.length ? `<ul class="qzwhy rub">${w.rubs.map((f) => `<li><b>${qzEsc(f.title)}.</b> ${qzEsc(f.text)}</li>`).join("")}</ul>` : `<p class="qznone">Nothing major. Your answers don’t clash with how this specialty works.</p>`}</div></div>
     <h3 class="qzh3">You vs. ${qzEsc(x.name)}</h3><div class="qzlegend"><span><i class="qzyou"></i>You</span><span><i class="qzthem"></i>${qzEsc(x.name)}</span></div><ul class="qzbars">${bars}</ul>
     ${subs}${resAlso}${bestWhy.length ? `<p class="qzbestwhy"><b>Why ${qzEsc(x.best.name)}:</b> ${qzEsc(bestWhy[0].text)}</p>` : ""}
-    <div class="qzrow qzbtns"><a class="btn" href="#${x.res ? "res-" + x.id : x.id}" title="Open ${qzEsc(x.name)}">${x.res ? "Open residency" : "Open specialty"}</a>${x.best ? `<a class="qzbtn2" href="#sub-${x.id}-${x.best.i}" title="Open ${qzEsc(x.best.name)}">Open best fit</a>` : ""}</div></div>`;
+    <div class="qzrow qzbtns"><a class="btn" href="#${x.res ? "res-" + x.id : x.id}" title="Open ${qzEsc(x.name)}">${x.res && x.ed < 3 ? "Open residency" : "Open specialty"}</a>${x.best ? `<a class="qzbtn2" href="#sub-${x.id}-${x.best.i}" title="Open ${qzEsc(x.best.name)}">Open best fit</a>` : ""}</div></div>`;
 }
 
 /* QUIZ-JS-END */
