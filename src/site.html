@@ -3902,6 +3902,29 @@ details.ptoggle.readmore[open] > summary { font-size: 0; gap: 0; }
 details.ptoggle.readmore[open] > summary::after { font-size: .82rem; }
 details.ptoggle.readmore[open] > summary::before { content: "Show less"; font-size: .82rem; order: -1; margin-right: 5px; }
 details.ptoggle.readmore > p.note { margin: 6px 0 0; }
+
+/* Locums */
+.locpanel{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px 18px;margin:8px 0 14px}
+.lochead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.loclab{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.locdem b,.locinc b{display:block;font:800 1.35rem/1.15 var(--serif);font-stretch:70%;letter-spacing:.01em}
+.locmeter{display:flex;gap:4px;margin:2px 0 6px;max-width:170px}
+.locmeter i{flex:1;height:7px;border-radius:4px;background:color-mix(in srgb,var(--muted) 18%,transparent)}
+.locmeter i.on{background:linear-gradient(90deg,#c8102e,#ff4a5c)}
+.locinc small{display:block;margin-top:3px;font-size:.8rem;color:var(--muted);line-height:1.4}
+.locdesc{margin:14px 0 0;line-height:1.5}
+.locchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.locchips span{font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--scrub-soft);color:var(--text,inherit)}
+.locchips b{font-weight:700;color:var(--scrub);margin-right:6px}
+.locprog{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.lockick{margin:0 0 8px;font-weight:700}
+.lockick span{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+.loctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 8px}
+.loctiles div{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--muted) 8%,transparent)}
+.loctiles b{display:block;font:800 1.1rem/1.15 var(--serif);font-stretch:70%;font-variant-numeric:tabular-nums}
+.loctiles span{display:block;font-size:.76rem;color:var(--muted);margin-top:2px;line-height:1.35}
+.locprog .note{margin:0 0 4px}
+@media (max-width:600px){.lochead{grid-template-columns:1fr;gap:12px}.locpanel{padding:14px}}
 </style>
 </head>
 <body>
@@ -8521,6 +8544,7 @@ const SRC = {
     "Ontario Health: Northern Specialist Locum remuneration (from April 1, 2026)",
     "https://ontariohealth.ca/system/hhr/locum/northern-specialist/remuneration"
   ],
+  edlp: ["Ontario Health: Locum programs, including the Emergency Department Locum Program", "https://ontariohealth.ca/system/hhr/locum"],
   rfmlp: [
     "Ontario Health: Rural Family Medicine Locum remuneration (from April 1, 2026)",
     "https://ontariohealth.ca/system/hhr/locum/rural-family-medicine/remuneration"
@@ -10698,12 +10722,12 @@ const LOC = {
   ],
   em: [
     5,
-    "Emergency medicine has Ontario’s largest locum market. The Emergency Department Locum Program funds coverage for rural EDs at risk of closing, and many emergency physicians work full time as locums. Ontario Health doesn’t publish the EDLP rate.",
+    "Emergency medicine has one of Ontario’s busiest locum markets: rural emergency departments rely on visiting physicians to stay open, and many emergency physicians work full time as locums.",
     "Regular rural ED locums can add $100k–300k a year."
   ],
   fm: [
     5,
-    "Family medicine locums are everywhere: covering vacations, parental leaves and rural practices. The Rural Family Medicine Locum Program pays a daily stipend on top of OHIP billings for approved rural coverage.",
+    "Family medicine locums are everywhere: covering vacations, parental leaves and rural practices, often with emergency and inpatient shifts in smaller communities.",
     "Locum family physicians commonly earn $250k–450k a year in rural Ontario."
   ],
   radonc: [1,"Radiation oncology locums are rare.","Negligible."],
@@ -16229,6 +16253,7 @@ function renderSub(sp, i) {
     : "";
   const money = `${ONTARIO_NOTE}<h3>What ${x.name} pays in Ontario</h3>${incomeTop(topCards, plot, `${SB ? SB.why + " " : ""}${subIncomeNote(sp, x, SB, P)}${distNote}${SB && SB.sun ? " The curve’s height is the share of physicians in each $50k income band; hover or drag across the chart to read any income level." : ""}`)}
   ${memberOnly(`<h3>Streams of income breakdown</h3>${streamsTable(SM, "Busy year")}${billTable(sp, SM, "OHIP billing code breakdown")}${subHours(sp, x, d, SM)}`, "<h3>Streams of income breakdown</h3>", "Income breakdown", "How the income is made up: each stream, the OHIP fee codes and weekly volumes behind it, and hours per week.")}
+  ${subLocum(sp, i)}
   <p class="note">To estimate take-home pay after overhead and tax, try <a href="#calc">the take-home calculator</a>.</p>`;
   const us = `${subUsBreakdown(sp, x, i)}${x.us ? `<h2 class="ussec">More on the US route</h2><p>${x.us}</p>` : ""}<p><a href="#${sp.id}">See the full US Option tab for ${sp.name}, including visas and the step-by-step process →</a></p>`;
   const steps = ["Overview", "Training", "Jobs", "Income", "US Option"];
@@ -16967,6 +16992,114 @@ function metrics(s) {
     len: s.len,
   };
 }
+/* Locum detail per specialty: where the work is, how it's usually booked, and the Ontario program that applies.
+   prog: nslp (Northern Specialist Locum Programs), rfmlp (Rural Family Medicine Locum Program), edlp (Emergency Department Locum Program), or none. */
+const LOCX = {
+  neurosurgery: ["Regional centres with neurosurgery call", "Short call blocks", "nslp"],
+  orthopedics: ["Northern and regional hospitals", "1-week blocks with trauma call", "nslp"],
+  plastics: ["Northern hospitals", "Hand and trauma call", "nslp"],
+  ophthalmology: ["Northern clinics", "Clinic and cataract days", "nslp"],
+  ent: ["Northern hospitals", "Clinic, minor surgery and call", "nslp"],
+  urology: ["Northern and regional hospitals", "Clinic, cystoscopy and stone call", "nslp"],
+  gensurg: ["Rural and northern hospitals", "1–2-week blocks with call", "nslp"],
+  cardiacsurg: ["Cardiac surgery centres only", "Very rare", ""],
+  vascular: ["Regional hospitals", "Call coverage", "nslp"],
+  obgyn: ["Rural and northern L&D units", "1-week blocks with 24-hour call", "nslp"],
+  im: ["Community and northern hospitals", "1-week ward and consult blocks", "nslp"],
+  cardiology: ["Northern and regional hospitals", "Clinics and echo reading", "nslp"],
+  gi: ["Northern hospitals", "Endoscopy days", "nslp"],
+  respirology: ["Regional hospitals", "Clinic and ICU coverage", "nslp"],
+  nephrology: ["Regional dialysis programs", "Vacation and vacancy cover", "nslp"],
+  endo: ["Outreach clinics", "Often virtual", ""],
+  rheum: ["Northern outreach clinics", "Occasional clinic days", ""],
+  heme: ["Regional cancer centres", "Occasional", ""],
+  medonc: ["Northern regional cancer centres", "Clinic blocks", "nslp"],
+  id: ["Regional hospitals", "Occasional consult cover", ""],
+  geri: ["Rural outreach clinics", "Occasional clinic days", ""],
+  allergy: ["Rare", "Rare", ""],
+  neurology: ["Northern communities", "Clinics and EEG reading", "nslp"],
+  derm: ["Northern and rural communities", "Clinic days", "nslp"],
+  psych: ["Northern hospitals and virtual care", "In person or virtual", "nslp"],
+  pmr: ["Rehab hospitals", "Occasional", ""],
+  peds: ["Rural and northern hospitals", "1-week newborn and inpatient blocks", "nslp"],
+  pedsneuro: ["Rare", "Rare", ""],
+  genetics: ["Mostly virtual outreach", "Rare", ""],
+  anesthesia: ["Rural and northern ORs and L&D", "Blocks with call", "nslp"],
+  radiology: ["Other hospitals, remotely", "Teleradiology reading", ""],
+  em: ["Rural emergency departments", "Shift blocks", "edlp"],
+  fm: ["Rural practices and community EDs", "Days to months", "rfmlp"],
+  radonc: ["Rare", "Rare", ""],
+  nucmed: ["Rare", "Rare", ""],
+  neuropath: ["Rare", "Cases are sent between centres", ""],
+  pathology: ["Small hospital labs", "On site or digital reading", ""],
+  phpm: ["Public health units", "Acting MOH roles", ""],
+  occmed: ["Rare", "Rare", ""],
+  critcare: ["Community ICUs", "1-week blocks", "nslp"],
+  pain: ["Pain clinics", "Occasional", ""],
+  sleep: ["Rare", "Rare", ""],
+  palliative: ["Rural and home palliative programs", "Coverage blocks", ""],
+  addiction: ["Rural and virtual clinics", "In person or virtual", ""],
+  sportsmed: ["Rare", "Rare", ""],
+};
+const LOC_WORD = ["", "Rare", "Low", "Moderate", "High", "Very high"];
+// Ontario Health's published locum rates (assignments from April 1, 2026)
+const LOC_PROG = {
+  nslp: {
+    name: "Northern Specialist Locum Programs",
+    tiles: [["$713.51", "per 3–4-hour session"], ["$2,140.53", "a full day (3 sessions, the daily cap)"], ["$1,773.75", "per 24 hours on call"]],
+    note: "On days your OHIP billings would be higher, you bill OHIP instead; you can’t claim both for the same day. Travel time is paid, up to 4 days per assignment.",
+    src: ["nslp"],
+  },
+  rfmlp: {
+    name: "Rural Family Medicine Locum Program",
+    tiles: [["$809.88–1,079.84", "daily stipend, depending on the practice’s payment model"], ["+$67.48–134.96", "a day in the most rural communities"], ["$404.94–674.90", "travel stipend per assignment"]],
+    note: "Not every community has a stipend arrangement, so the rate depends on where you go.",
+    src: ["rfmlp"],
+  },
+  edlp: {
+    name: "Emergency Department Locum Program",
+    tiles: [],
+    note: "Ontario Health’s urgent, last-resort coverage for designated hospitals struggling to fill emergency shifts. Rates aren’t published; they’re set with each hospital.",
+    src: ["edlp"],
+  },
+};
+function locIncome(t) {
+  const m = String(t).match(/\$[\d,.]+k?[–-][\d,.]+k?/);
+  if (m) {
+    // Keep only what the sentence adds beyond the range: how much locum work it assumes, or a closing remark
+    const after = (t.split(/;\s*/)[1] || "").replace(/\.$/, "");
+    const basis = /^A week a month/i.test(t) ? "With a week a month of locums" : /^Regular (rural ED )?locums/i.test(t) ? "With regular locums" : /^Regular (northern clinic weeks|visits)/i.test(t) ? "With regular visits" : /for those who take it/.test(t) ? "For those who take locum work" : /in rural Ontario/.test(t) ? "Working as a locum in rural Ontario" : /^Remote reading/.test(t) ? "Reading remotely for other hospitals" : "";
+    return { big: m[0] + " a year", small: [basis, after ? after.charAt(0).toUpperCase() + after.slice(1) : ""].filter(Boolean).join(". ") };
+  }
+  if (/negligible/i.test(t)) return { big: "Negligible", small: "" };
+  if (/under \$\d+k/i.test(t)) return { big: t.match(/under \$\d+k/i)[0].replace(/^u/, "U") + " a year", small: /^Occasional/i.test(t) ? "Occasional locum work" : "" };
+  const w = t.replace(/\.$/, "").replace(/^Usually /, "");
+  return { big: w.charAt(0).toUpperCase() + w.slice(1), small: "" };
+}
+function locumPanel(id, opts = {}) {
+  const l = LOC[id];
+  if (!l) return "";
+  const x = LOCX[id] || ["", "", ""], inc = locIncome(l[2]), P = LOC_PROG[x[2]];
+  const seg = [1, 2, 3, 4, 5].map((n) => `<i class="${n <= l[0] ? "on" : ""}"></i>`).join("");
+  const chips = x[0] && x[0] !== "Rare" ? `<div class="locchips"><span><b>Where</b>${x[0]}</span><span><b>Usually</b>${x[1]}</span></div>` : "";
+  const prog = P && !opts.compact
+    ? `<div class="locprog"><p class="lockick">${P.name} <span>Ontario Health rates, from April 1, 2026</span></p>${P.tiles.length ? `<div class="loctiles">${P.tiles.map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>` : ""}<p class="note">${P.note} <span class="tag s">Sourced</span></p>${srcList(P.src)}</div>`
+    : P && opts.compact ? `<p class="note">${P.name} rates are on <a href="#${id}/income">the ${opts.parentName} Income tab</a>.</p>` : "";
+  return `<div class="locpanel">
+  <div class="lochead">
+   <div class="locdem"><span class="loclab">Locum demand</span><span class="locmeter" role="img" aria-label="${l[0]} of 5">${seg}</span><b>${LOC_WORD[l[0]]}</b></div>
+   <div class="locinc"><span class="loclab">Typical locum income <span class="tag e">Estimate</span></span><b>${inc.big}</b>${inc.small && inc.small !== inc.big ? `<small>${inc.small}</small>` : ""}</div>
+  </div>
+  <p class="locdesc">${l[1]}</p>${chips}${prog}
+ </div>`;
+}
+/* Subspecialty pages: locum demand isn't published per subspecialty, so show the specialty it sits in
+   (or its own specialty page, for subspecialties that have one), compactly. */
+function subLocum(sp, i) {
+  const own = SUBREDIR[sp.id + "|" + i], T = own && S.find((s) => s.id === own) && LOC[own] ? S.find((s) => s.id === own) : sp;
+  if (!LOC[T.id]) return "";
+  return memberOnly(`<h3>Locums</h3><p class="note">Locum figures aren’t published for this subspecialty on its own. This is ${T.name} as a whole.</p>${locumPanel(T.id, { compact: true, parentName: T.name })}`, "<h3>Locums</h3>", "Locum demand and income", "How much locum work there is, where it is and what it typically adds a year.");
+}
 function locumSection(sp) {
   const l = LOC[sp.id];
   if (!l) return "";
@@ -16975,9 +17108,7 @@ function locumSection(sp) {
       ? `<p><b>Rural and northern family medicine.</b> Rural family medicine in Ontario pays well, because family physicians there usually combine a clinic with emergency shifts, hospital inpatients and sometimes obstetrics or anesthesia. Comprehensive rural family physicians commonly gross $450k–600k a year. <span class="tag e">Estimate</span></p>
  <ul class="b"><li>The Rural and Northern Physician Group Agreement standardizes compensation and funds office overhead in many rural and northern communities, and Ontario is putting significant new money into it.</li><li>The Northern and Rural Recruitment and Retention Initiative pays a taxable recruitment grant over four years to physicians who set up full-time practice in eligible communities, on a sliding scale of roughly $85k–$125k depending on the community.</li><li>After those four years, the Northern Physician Retention Initiative pays $8,304.88 a year to physicians on most alternate payment plans who keep practising full time in Northern Ontario.</li><li>The Canada Student Loan Forgiveness program forgives up to $8,000 a year for family physicians working in under-served rural communities.</li></ul>${srcList(["rnpga", "nrrri", "nrrriamt", "npri"])}`
       : "";
-  return `<h3>Locums</h3><div class="rgrid"><div class="rcard">${rateBar(`Locum demand`, l[0])}</div></div>
- <p>${l[1]}</p><p><b>Typical locum income:</b> ${l[2]} <span class="tag e">Estimate</span></p>
- <div class="callout"><b>Ontario’s locum programs (2026 rates):</b> northern specialist locums pay $713.51 per 3–4-hour session (up to $2,140.53 a day) and $1,773.75 per 24 hours of call; rural family medicine locums pay $809.88–1,079.84 a day plus OHIP billings. Travel and accommodation are usually covered.</div>${srcList(["nslp", "rfmlp"])}${fmRural}`;
+  return `<h3>Locums</h3>${locumPanel(sp.id)}${fmRural}`;
 }
 function privateSection(sp, title) {
   const p = PRV[sp.id];
