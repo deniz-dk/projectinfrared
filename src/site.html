@@ -3848,6 +3848,7 @@ p.fold:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-c
 .hjlist.hj3 li{flex-direction:row!important;align-items:center;gap:12px!important;padding:10px 14px!important}
 .hjlist.hj3 li small{display:block!important;margin-top:1px}
 .statsub{display:block;margin-top:2px;font-size:.76rem;color:var(--muted)}
+.qzres{margin:8px 0 0;font-size:.85rem;color:var(--muted)}.qzres a{color:var(--scrub);font-weight:600}
 </style>
 </head>
 <body>
@@ -16381,7 +16382,7 @@ function reportedBlock(sp) {
   const I = income(sp);
   if (I.src === "cihi")
     return incomeTop(
-      `<div class="stat"><b>${fmt(I.med)}</b><span>Median, every Ontario ${sp.name.toLowerCase()} physician who billed <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtRange(I.p40, I.p60)}</b><span>Full-time band (CIHI’s 40th–60th percentile) <span class="tag s">Sourced</span></span></div>`,
+      `<div class="stat"><b>${fmt(I.med)}</b><span>Median, every Ontario ${sp.name.toLowerCase()} physician who billed <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtRange(I.p40, I.p60)}</b><span>Full-time band (CIHI’s 40th–60th percentile) <span class="tag s">Sourced</span></span></div><div class="stat"><b>${fmtM(I.busy)}</b><span>Busy Ontario gross (80th percentile) <span class="tag s">Sourced</span></span></div>`,
       distPlot(sp.id, [[20, I.p20], [40, I.p40], [50, I.med], [60, I.p60], [80, I.p80]], { tag: '<span class="tag s">Sourced</span>' }),
       `CIHI’s 2024–25 Ontario payments for ${I.n.toLocaleString()} physicians. The median sits below full-time income because CIHI counts everyone who billed, including part-time, semi-retired and newly started physicians. The 80th percentile is ${fmtM(I.p80)}. These are OHIP clinical payments only, before overhead; private and uninsured work, facility ownership, IMEs, non-OHIP stipends and corporate income are listed separately below. The chart is built from CIHI’s published 20th, 40th, 50th, 60th and 80th percentiles and extended smoothly beyond them; the curve’s height is the share of physicians in each $50k income band; hover or drag across it to read any income level. ${CIHI_NOTE[sp.id] || ""} ${src("cihi2425")}`,
     );
@@ -16392,7 +16393,7 @@ function reportedBlock(sp) {
       last = P.pts[P.pts.length - 1],
       yr = adj ? "adjusted to 2024–25" : P.year;
     return incomeTop(
-      `<div class="stat"><b>${fmt(P.pts.find((x) => x[0] === 50)[1])}</b><span>Median, ${yr} ${adj ? "" : TS}</span></div><div class="stat"><b>${fmtM(last[1])}</b><span>${last[0]}th percentile, ${yr} ${adj ? "" : TS}</span></div>`,
+      `<div class="stat"><b>${fmt(P.pts.find((x) => x[0] === 50)[1])}</b><span>Median, ${yr} ${adj ? "" : TS}</span></div><div class="stat"><b>${fmtM(last[1])}</b><span>${last[0]}th percentile, ${yr} ${adj ? "" : TS}</span></div><div class="stat"><b>${fmtM(I.busy)}</b><span>Busy Ontario gross (80th percentile) ${TS}</span></div>`,
       distPlot(sp.id, P.pts, { tag: adj ? TS : `<span class="tag s">Sourced · ${P.year}</span>`, cap: P.max }),
       sp.id === "radiology"
         ? `CIHI leaves imaging and laboratory specialists out of its payment figures, but Ontario’s own billing data has been published: OHIP billings released under freedom of information showed a median of $622,281 and a 90th percentile of $1.10M for diagnostic radiologists in 2017–18 ${src("starrad19")}, and the Auditor General reported a median of $580,200 and a 90th percentile of $1.04M in its 2016 audit ${src("agbill16")}. In 2016 the health minister said 154 diagnostic radiologists billed over $1.00M ${src("cbc1m16")}. To bring the 2017–18 figures to 2024–25, both are multiplied by ${P.k.toFixed(2)}: the typical rise in medians over seven years, taken from the ${AG_ADJ.toFixed(2)}× rise over ten years across the 19 specialties that appear in both the Auditor General’s table and CIHI’s 2024–25 data (the middle half rose 1.33–1.55×). That gives a median of ${fmtM(P.pts[0][1])} and a 90th percentile of ${fmtM(P.pts[1][1])}; the full-time and busy figures used elsewhere on this page are its 60th (${fmtM(I.ft)}) and 80th (${fmtM(I.busy)}) percentiles. These are gross billings before overhead, which the radiologists’ association puts at 70% or more for those who own imaging facilities ${src("oarvalue")}. Ontario has held radiology fee growth below other specialties (2.67% in 2026 ${src("rel")}), so the adjustment may overstate current billings slightly.`
@@ -18001,6 +18002,11 @@ function qzDetail(x) {
         .map((s, j) => `<li${j ? "" : ' class="best"'}><a href="#sub-${x.id}-${s.i}">${qzEsc(s.name)}</a><span class="qzsubbar"><i style="width:${s.pct}%"></i></span><b>${s.pct}%</b></li>`)
         .join("")}</ol>`
     : "";
+  // Direct-entry residencies in the same field, which the quiz doesn't rank as fellowships
+  const QZ_RES = { pathology: ["hempath", "micro", "dcp"], em: ["fmem"], fm: ["fmem"] };
+  const resAlso = QZ_RES[x.id] && typeof RES_PAGES !== "undefined"
+    ? `<p class="qzres">${x.id === "pathology" ? "Also entered straight from medical school, as their own residencies" : "Also a direct-entry residency"}: ${QZ_RES[x.id].map((k) => `<a href="#res-${k}">${qzEsc(RES_PAGES[k].name)}</a>`).join(", ")}.</p>`
+    : "";
   // What makes the best fellowship suit you better than the specialty as a whole
   let bestWhy = [];
   if (x.best) {
@@ -18022,7 +18028,7 @@ function qzDetail(x) {
     <div class="qzcols"><div><h3 class="qzh3 good">Why it fits</h3>${w.fits.length ? `<ul class="qzwhy">${w.fits.map((f) => `<li><b>${qzEsc(f.title)}.</b> ${qzEsc(f.text)}</li>`).join("")}</ul>` : `<p class="qznone">A balanced fit: no single trait stands out, and nothing clashes.</p>`}</div>
     <div><h3 class="qzh3 warn">Possible friction</h3>${w.rubs.length ? `<ul class="qzwhy rub">${w.rubs.map((f) => `<li><b>${qzEsc(f.title)}.</b> ${qzEsc(f.text)}</li>`).join("")}</ul>` : `<p class="qznone">Nothing major. Your answers don’t clash with how this specialty works.</p>`}</div></div>
     <h3 class="qzh3">You vs. ${qzEsc(x.name)}</h3><div class="qzlegend"><span><i class="qzyou"></i>You</span><span><i class="qzthem"></i>${qzEsc(x.name)}</span></div><ul class="qzbars">${bars}</ul>
-    ${subs}${bestWhy.length ? `<p class="qzbestwhy"><b>Why ${qzEsc(x.best.name)}:</b> ${qzEsc(bestWhy[0].text)}</p>` : ""}
+    ${subs}${resAlso}${bestWhy.length ? `<p class="qzbestwhy"><b>Why ${qzEsc(x.best.name)}:</b> ${qzEsc(bestWhy[0].text)}</p>` : ""}
     <div class="qzrow qzbtns"><a class="btn" href="#${x.id}" title="Open ${qzEsc(x.name)}">Open specialty</a>${x.best ? `<a class="qzbtn2" href="#sub-${x.id}-${x.best.i}" title="Open ${qzEsc(x.best.name)}">Open best fit</a>` : ""}</div></div>`;
 }
 
