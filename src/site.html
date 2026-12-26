@@ -14592,8 +14592,8 @@ function render() {
   if (id === "quiz") renderQuiz();
   else if (id === "tiers") renderTiers();
   else if (id === "vs" || id.startsWith("vs-")) renderVs(id.slice(3).split("-").filter((k) => S.find((x) => x.id === k)));
-  else if (id === "res-fmem") renderFmemRes();
-  else if (id.startsWith("res-") && RESONLY[id.slice(4)]) renderResOnly(id.slice(4));
+  else if (id === "res-fmem" || id === "fmem") renderFmemRes();
+  else if ((id.startsWith("res-") && RESONLY[id.slice(4)]) || RESONLY[id]) renderResOnly(RESONLY[id] ? id : id.slice(4));
   else if (id.startsWith("res-") && S.find((s) => s.id === id.slice(4))) {
     tab = 1;
     renderSpec(S.find((s) => s.id === id.slice(4)));
@@ -15479,6 +15479,23 @@ const RESONLY = {
     }
   });
 })();
+/* Residency-only pages share one key each ("fmem", "hempath", …) for favorites, news, the newsletter and admin.
+   rel: the specialty or subspecialty pages whose news also belongs here. */
+const RES_PAGES = {
+  fmem: { name: "Integrated CCFP-EM", parent: "Family Medicine", rel: ["sub-fm-7", "em"] },
+  hempath: { name: "Hematological Pathology", parent: "Pathology and Laboratory Medicine", rel: ["sub-pathology-3", "pathology"] },
+  micro: { name: "Medical Microbiology", parent: "Pathology and Laboratory Medicine", rel: ["sub-pathology-2", "pathology"] },
+  dcp: { name: "Diagnostic and Clinical Pathology", parent: "Pathology and Laboratory Medicine", rel: ["pathology"] },
+};
+window.RES_PAGES = RES_PAGES;
+// The page's own News section: stories and page changes tagged for it, then for the pages it belongs with
+function resNews(key) {
+  if (typeof newsTab !== "function") return "";
+  const rel = RES_PAGES[key].rel;
+  let body = '<div class="nempty">Loading news…</div>'; // news.js loads after the page draws; newsRefresh fills this in
+  try { body = newsTab(key, rel[rel.length - 1]); } catch (e) {}
+  return `<h2 id="resnews">News</h2><div class="resnews" data-reskey="${key}">${body}</div>`;
+}
 function renderResOnly(key) {
   const r = RESONLY[key], a = CAPPS[key], i = a.t.length - 1, P = S.find((s) => s.id === r.parent);
   const pgy = (k) => (PGYPAY[k - 1] ? pay$(PGYPAY[k - 1]) + " a year" : "");
@@ -15502,7 +15519,7 @@ function renderResOnly(key) {
  <p class="note">Typical structure from program descriptions; rotations vary by school. <span class="tag t">Typical</span> Salaries are PARO–CAHO rates effective July 1, 2025. <span class="tag s">Sourced</span></p>${srcList(r.yearSrc.concat(["paro"]))}
  <h2>After residency</h2>
  <p>${r.after}</p>${r.afterSrc ? srcList(r.afterSrc) : ""}
- <div class="grid-cards">${r.cards.map(([href, h, t, cta]) => card(h, t, "", "#" + href, cta)).join("")}</div>`;
+ <div class="grid-cards">${r.cards.map(([href, h, t, cta]) => card(h, t, "", "#" + href, cta)).join("")}</div>${resNews(key)}`;
 }
 /* ============================================================
    INTEGRATED FAMILY MEDICINE–EMERGENCY MEDICINE (2 + 1)
@@ -15571,7 +15588,7 @@ function renderFmemRes() {
   ${card("Emergency Medicine (CCFP-EM)", "Jobs, income, a typical week and the US option for CCFP-EM physicians.", "", "#sub-fm-" + em, "Family Medicine subspecialty →")}
   ${card("Family Medicine", "The base specialty, its other enhanced skills years and family practice income.", "", "#fm", "Open specialty page →")}
   ${card("Emergency Medicine (FRCPC)", "The five-year Royal College route, for comparison.", "", "#res-em", "Residency program →")}
- </div>`;
+ </div>${resNews("fmem")}`;
   const h = document.querySelector("[data-home-res]");
   if (h) h.onclick = (e) => { e.preventDefault(); go("home"); setTimeout(() => { const t = [...document.querySelectorAll("h2.peek")].find((x) => /Residency programs/.test(x.textContent)); if (t) t.scrollIntoView(); }, 50); };
 }
@@ -18905,8 +18922,14 @@ function slLabel(k) {
   const m = /^sub-([a-z]+)-(\d+)$/.exec(k);
   if (m) {
     const p = S.find((x) => x.id === m[1]);
-    if (p && p.subs && p.subs[+m[2]]) return { name: p.subs[+m[2]].name, parent: p.name };
+    if (p && p.subs && p.subs[+m[2]]) {
+      const x = p.subs[+m[2]];
+      // A subspecialty that became its own residency page answers with that page's name
+      if (x.hide && RES_PAGES[x.hide.replace(/^res-/, "")]) return { name: RES_PAGES[x.hide.replace(/^res-/, "")].name, parent: "Residency program", hidden: true };
+      return { name: x.name, parent: p.name };
+    }
   }
+  if (RES_PAGES[k]) return { name: RES_PAGES[k].name, parent: "Residency program" };
   return null;
 }
 const TICO = {
@@ -18921,7 +18944,9 @@ function pageKey() {
   const id = hashParts()[0];
   if (S.find((x) => x.id === id)) return id;
   if (id.startsWith("res-") && S.find((x) => x.id === id.slice(4))) return id.slice(4);
-  if (/^sub-[a-z]+-\d+$/.test(id) && slLabel(id)) return id;
+  if (/^sub-[a-z]+-\d+$/.test(id) && slLabel(id) && !slLabel(id).hidden) return id;
+  const rk = id.startsWith("res-") ? id.slice(4) : id;
+  if (RES_PAGES[rk]) return rk;
   return null;
 }
 function addPageTools() {

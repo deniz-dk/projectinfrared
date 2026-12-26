@@ -50,6 +50,11 @@ for n in ['og-image.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'
 # The email function needs the site's page names: write them into the copy-paste version of the function
 import subprocess
 names = subprocess.run(['node', '-e', '''const fs=require("fs");const s=fs.readFileSync(process.argv[1],"utf8");const a=s.indexOf("const S = [");const b=s.indexOf("\\n];\\n",a);const S=eval(s.slice(a+10,b+3));const o={};for(const x of S){o[x.id]=x.name;(x.subs||[]).forEach((y,i)=>o["sub-"+x.id+"-"+i]=y.name+" ("+x.name+")");}process.stdout.write(JSON.stringify(o));''', str(SRC)], capture_output=True, text=True, check=True).stdout
+import json as _json
+_n = _json.loads(names)
+# Residency-only pages (see RES_PAGES in src/site.html)
+_n.update({"fmem": "Integrated CCFP-EM", "hempath": "Hematological Pathology", "micro": "Medical Microbiology", "dcp": "Diagnostic and Clinical Pathology"})
+names = _json.dumps(_n, ensure_ascii=False)
 (out / 'names.json').write_text(names, encoding='utf-8')  # page names for the email functions
 for fname, outname in [('notify', 'notify-function.txt'), ('news-publish', 'news-publish-function.txt')]:
     (HERE / 'emails' / outname).write_text((HERE / 'emails' / fname / 'index.ts').read_text(encoding='utf-8'), encoding='utf-8')

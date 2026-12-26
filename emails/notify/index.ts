@@ -181,7 +181,9 @@ async function weekData() {
 
 // Does a story or change tagged with "specs" belong to favorite f? Exact page, a subspecialty of a starred
 // specialty, or the parent specialty of a starred subspecialty.
-const touches = (specs: string[], f: string) => specs.some((s) => s === f || baseOf(s) === f || s === baseOf(f));
+// Residency-only pages (integrated CCFP-EM and three pathology residencies) also take news from the pages they belong with
+const REL: Record<string, string[]> = { fmem: ["sub-fm-7", "em"], hempath: ["sub-pathology-3", "pathology"], micro: ["sub-pathology-2", "pathology"], dcp: ["pathology"] };
+const touches = (specs: string[], f: string) => specs.some((s) => s === f || baseOf(s) === f || s === baseOf(f) || (REL[f] || []).includes(s) || (REL[s] || []).includes(f));
 
 const sum1 = (t: string, n = 120) => (t.length > n ? t.slice(0, t.lastIndexOf(" ", n)).replace(/[,;:]$/, "") + "…" : t);
 // Same layout as Project UltraViolet's Sunday email: a dark header band, a white body, and one card per story

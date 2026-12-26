@@ -24,7 +24,8 @@ const nDate = (d) => new Date(String(d).slice(0, 10) + "T12:00:00").toLocaleDate
 const nEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const nUrl = (u) => (/^https:\/\//i.test(u || "") ? u : "");
 // Does something tagged with these pages belong to page k? The page itself, its subspecialties, or (for a subspecialty) its parent.
-const nTouches = (specs, k) => (specs || []).some((s) => s === k || nBase(s) === k || s === nBase(k));
+const nRel = (k) => ((window.RES_PAGES || {})[k] || {}).rel || [];
+const nTouches = (specs, k) => (specs || []).some((s) => s === k || nBase(s) === k || s === nBase(k) || nRel(k).includes(s) || nRel(s).includes(k));
 const nName = (k) => {
   const L = typeof slLabel === "function" ? slLabel(k) : null;
   return L ? L.name : k;
@@ -70,6 +71,9 @@ function newsRefresh() {
   }
   const sel = document.querySelector('.path button[aria-selected="true"]');
   if (sel && sel.textContent === "News") sel.click();
+  // Residency-only pages carry their news in a section rather than a tab
+  const rn = document.querySelector(".resnews[data-reskey]"), RP = window.RES_PAGES || {};
+  if (rn && RP[rn.dataset.reskey]) { const rel = RP[rn.dataset.reskey].rel; rn.innerHTML = newsTab(rn.dataset.reskey, rel[rel.length - 1]); }
 }
 
 function newsCard(x, tag) {
