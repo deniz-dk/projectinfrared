@@ -274,6 +274,7 @@ function wireHub() {
         return;
       }
       Acct.prefs.username = v;
+      await nickPublish(v); // the same nickname on Project UltraViolet and Project Gamma
       renderAccount();
       acctBar();
     };

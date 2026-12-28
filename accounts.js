@@ -227,6 +227,19 @@ async function acctEnter() {
   acctPull();
   if (typeof adminCheck === "function") adminCheck();
 }
+/* ---------- nickname: one per account, kept in the shared sign-in (user_metadata.nickname), so a change on
+   Project Infrared, Project UltraViolet or Project Gamma shows on all three. user_prefs.username follows it. ---------- */
+const nickClean = (v) => String(v || "").replace(/\s+/g, " ").trim().slice(0, 30);
+async function nickShared() {
+  try {
+    const { data } = await Acct.sb.auth.getUser();
+    if (data && data.user) return nickClean((data.user.user_metadata || {}).nickname);
+  } catch (e) {}
+  return nickClean(Acct.user && (Acct.user.user_metadata || {}).nickname);
+}
+function nickPublish(v) {
+  return Acct.sb.auth.updateUser({ data: { nickname: nickClean(v) || null } }).then(() => {}, () => {});
+}
 async function acctPull() {
   Acct.pulling = true;
   try {
@@ -245,6 +258,12 @@ async function acctPull() {
       prep: (data && data.prep && typeof data.prep === "object" && data.prep) || null,
       created_at: (data && data.created_at) || null,
     };
+    // The nickname set on any sister site wins; a name set here before nicknames were shared becomes the shared one
+    const shared = await nickShared();
+    if (shared && shared !== Acct.prefs.username) {
+      Acct.prefs.username = shared;
+      if (data) Acct.sb.from("user_prefs").update({ username: shared }).eq("user_id", Acct.user.id).then(() => {}, () => {});
+    } else if (!shared && Acct.prefs.username) nickPublish(Acct.prefs.username);
     const local = shortlist();
     const remote = data && Array.isArray(data.shortlist) ? data.shortlist : [];
     setShortlist([...new Set(remote.concat(local))].filter((k) => slLabel(k)));
