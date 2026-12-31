@@ -1,0 +1,14 @@
+// Cloudflare Workers hosting for projectinfrared.org (replaces Netlify).
+// Cloudflare runs "python3 build.py" on every push, then "npx wrangler deploy"
+// uploads the deploy/ folder. The _headers file that build.py writes is applied as before.
+{
+  "name": "infrared",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./deploy",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
